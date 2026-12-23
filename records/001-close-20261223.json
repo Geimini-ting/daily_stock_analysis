@@ -1,0 +1,162 @@
+{
+  "issue": "001",
+  "symbol": "600036.SH",
+  "kind": "post_close_revision",
+  "analysisAsOf": "2026-12-23T17:27:38+08:00",
+  "source": "current-chat",
+  "timezone": "Asia/Shanghai",
+  "baseDate": "2026-12-23",
+  "baseClose": 43.92,
+  "inputCutoff": "2026-12-23",
+  "inputHash": "f9f8af207298a8cccc8d5e2a825f1c28e54e732faf4b4d45316dd94241a3e42b",
+  "inputHashScope": "61 个交易日的未复权收盘价，按日期升序，每行 YYYY-MM-DD,整数分 后接 LF，UTF-8，SHA-256。量能另按同源日成交量比较。",
+  "sources": [
+    {
+      "name": "英为财情 · 招商银行 A 股历史行情",
+      "url": "https://cn.investing.com/equities/merchants-bank-historical-data",
+      "scope": "核对 12 月 21 日至 23 日收盘价及成交量变化，成交量为网页显示的近似值。"
+    },
+    {
+      "name": "腾讯证券 · 招商银行 A 股",
+      "url": "https://qt.gtimg.cn/q=sh600036",
+      "scope": "2026-12-23 16:14:51 行情快照，核对当日收盘价、前收和最高价。链接随行情滚动。"
+    }
+  ],
+  "prior": {
+    "record": "001-outlook-20261223.json",
+    "original": "context.json",
+    "inputCutoff": "2026-12-18",
+    "commit": "96185fb015afe1c9a9d57ffe5e8439bc42897b2f",
+    "priorDirectionsUnchanged": true,
+    "independentTrial": false
+  },
+  "confidence": "low",
+  "observations": {
+    "dailyPct": 2.31,
+    "volumeChangePctApprox": 55.1,
+    "closeVsDailyHighYuan": -0.02,
+    "returnPct": {
+      "sessions5": 4.3,
+      "sessions20": 1.67,
+      "sessions60": 7.59
+    },
+    "maYuan": {
+      "sessions5": 42.878,
+      "sessions20": 42.5205,
+      "sessions60": 42.52283
+    },
+    "prior60SessionHighClose": 44,
+    "previousReportBreakout": 43.52,
+    "previousClose": 42.93
+  },
+  "horizons": [
+    {
+      "days": 3,
+      "end": "2026-12-26",
+      "observe": "2026-12-25",
+      "trend": "震荡偏涨",
+      "direction": "up",
+      "reason": "放量收在日内高点附近，短线有望再试 44 元。",
+      "status": "pending"
+    },
+    {
+      "days": 15,
+      "end": "2027-01-07",
+      "observe": "2027-01-07",
+      "trend": "高位整理",
+      "direction": null,
+      "reason": "接近前高，关注回落时能否守住 43.52 元。",
+      "status": "pending",
+      "scoring": "仅作定性观察，不计涨跌命中率。"
+    },
+    {
+      "days": 30,
+      "end": "2027-01-22",
+      "observe": "2027-01-22",
+      "trend": "震荡偏弱",
+      "direction": "down",
+      "reason": "股价高于 20 日均线约 3.3%，历史类似突破后一个月回落略多。",
+      "status": "pending"
+    }
+  ],
+  "scoring": "以各观察日北京时间 15:00 未复权收盘价与 43.92 元比较。3 天期末为周六，按原约定观察周五。偏涨须高于基准，偏弱须低于基准，平盘计错，缺价待查。联动窗口和新旧版本不合并计分。",
+  "interpretation": "突破原观察位 43.52 元。若连续两个交易日收在 44 元以上，30 天偏弱判断的依据减弱。若收盘低于 42.93 元，当日涨幅已全部回吐。仍按本版原方向复核。",
+  "historicalReuse": true,
+  "historicalAnalogs": {
+    "period": [
+      "2013-01-04",
+      "2026-12-16"
+    ],
+    "historyRows": 3377,
+    "rule": "未复权日涨幅至少 2%，成交量至少为前一日的 1.3 倍，收盘高于此前 20 个交易日所有收盘价，且处于当日振幅顶部 20%。剔除无振幅和前日零量。只选有完整 30 日观察窗口的起点。按日期先后保留首次及其后间隔超过 30 个自然日的信号。周末期末回到周五，其他缺价不替代。",
+    "columns": [
+      "calendarDays",
+      "positiveCount",
+      "observedCount",
+      "medianChangePct"
+    ],
+    "spacedEvents": 43,
+    "spaced": [
+      [
+        3,
+        20,
+        39,
+        0.67
+      ],
+      [
+        15,
+        21,
+        40,
+        0.396
+      ],
+      [
+        30,
+        19,
+        43,
+        -2.642
+      ]
+    ],
+    "allEvents": 67,
+    "includingOverlaps": [
+      [
+        3,
+        30,
+        63,
+        -0.152
+      ],
+      [
+        15,
+        28,
+        63,
+        -1.034
+      ],
+      [
+        30,
+        33,
+        65,
+        0.349
+      ]
+    ],
+    "spacedSince2020": [
+      [
+        3,
+        7,
+        18,
+        -0.739
+      ],
+      [
+        15,
+        9,
+        19,
+        -2.879
+      ],
+      [
+        30,
+        8,
+        20,
+        -3.492
+      ]
+    ],
+    "limits": "按本次行情选择相似条件，样本少，重叠与否会使中位数方向改变。未复权价格受除息影响。仅作历史描述，不能作为独立胜率。"
+  }
+}
