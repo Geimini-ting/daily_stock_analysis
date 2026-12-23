@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.3-astra",
+  "symbol": "600036.SH",
+  "registeredAt": "2026-12-23T14:46:30+08:00",
+  "inputCutoff": "2026-12-18",
+  "inputHash": "6799875802cd4d7fdd6a0bf816f9c2b0861ab735edff68f5c917904bbd6a3d26",
+  "masked": "UUUDUUDDDDDDDDDDUUUUUDDUUUUUUUUUUUDDDDUUUUUUDDUUDUUD",
+  "historicalReuse": true,
+  "method": "One shuffled batch, date and future labels hidden, 5/20/60 returns, gap to MA20, close position and daily volatility. No cross-row inference requested.",
+  "prospective": {
+    "base": "2026-12-23",
+    "week": "2026-12-30",
+    "fortnight": "2027-01-06",
+    "directions": "UU",
+    "confidence": "low",
+    "benchmark": "Unadjusted 15:00 Asia/Shanghai close. Score as registered even if range breaks.",
+    "referenceRange": [
+      41.99,
+      43.52
+    ],
+    "support": [
+      42.41,
+      42.55
+    ]
+  }
+}
