@@ -84,6 +84,22 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 .pc-note a{white-space:nowrap;margin-left:5px}
 @media(max-width:1050px){.pc-grid article{padding:0 16px}.pc-value{font-size:26px}.pc-value span{font-size:12px}.pc-grid p{font-size:12px}}
 @media(max-width:800px){.pc{margin-top:20px;padding-bottom:18px}.pc-grid{grid-template-columns:1fr;padding:0 18px;margin-top:12px}.pc-grid article{padding:15px 0}.pc-grid article+article{border-left:0;border-top:1px solid var(--line)}.pc-value{margin-top:3px}.pc-range{margin:14px 0 10px}.pc-head h2{font-size:21px}.pc-ref,.pc-note{font-size:13px}.pc-key{gap:5px 13px}.pc-key span{gap:5px}}
+.bp{margin-top:30px;padding-bottom:24px;border-bottom:1px solid #d8e1ec;scroll-margin-top:16px}
+.bp .pc-head{flex-wrap:wrap;gap:6px 12px}.bp .pc-head time{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:auto}
+.bp-box{display:grid;grid-template-columns:32% 1fr;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 24px #18365c08,0 0 0 1px #13284b0d;margin:15px 0 12px}
+.bp-lead{background:linear-gradient(135deg,#10284f,#1c4078);padding:26px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.bp-lead h3{font-size:22px;line-height:1.4}.bp-lead p{font-size:14px;line-height:1.8;color:#e1ebfc;margin:10px 0 18px}
+.bp-limit{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding-top:14px;border-top:1px solid #ffffff38;font-size:13px;color:#dae7ff}
+.bp-limit b{font-size:27px;line-height:1.35;color:var(--gold)}.bp-limit small{font-size:14px;margin-left:3px}
+.bp-steps{list-style:none;margin:0;padding:4px 26px;display:grid}
+.bp-steps li{display:grid;align-items:baseline;grid-template-columns:26px 5em 1fr;gap:10px;padding:16px 0;line-height:1.75}
+.bp-steps li+li{border-top:1px solid var(--line)}
+.bp-steps span{font-size:12px;color:#325fb3;background:#eff4ff;font-weight:650;border-radius:7px;line-height:25px;text-align:center}
+.bp-steps h3{font-size:15px}.bp-steps p{font-size:14px;color:#455b78}.bp-steps strong{color:var(--ink);white-space:nowrap;font-weight:600}
+.bp-note{font-size:13px;color:var(--muted);line-height:1.75}.bp-note b{color:#284267}
+@media(max-width:1000px){.bp-box{grid-template-columns:31% 1fr}.bp-lead{padding:20px}.bp-steps{padding:2px 18px}.bp-steps li{grid-template-columns:23px 4.3em 1fr;gap:8px}.bp-lead h3{font-size:20px}}
+@media(max-width:800px){.bp{margin-top:20px;padding-bottom:18px}.bp-box{grid-template-columns:1fr;margin-top:12px}.bp-lead{padding:19px}.bp-lead p{margin:7px 0 11px;font-size:13px}.bp-limit{justify-content:space-between;padding-top:10px}.bp-limit b{font-size:23px}.bp-steps li{grid-template-columns:25px 1fr;gap:4px 9px;padding:13px 0}.bp-steps p{grid-column:2;font-size:13px}.bp .pc-head time{font-size:12px}}
+@media(max-width:490px){.bp .pc-head time{width:100%}}
 </style>
 </head>
 <body>
@@ -166,6 +182,22 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 </div>
 <div class="pc-key"><span>预计收盘价</span><span>基准价</span><span>历史中间 50% 区间</span></div>
 <p class="pc-note">按相似行情的涨跌幅中位数折算，3、15、30 天分别有 39、40、43 个有效样本。区间仅描述历史波动，实际价格可能超出范围。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-prices-20261223.json">查看测算记录 ↗</a></p>
+</section>
+<section class="bp" id="buy-plan" aria-labelledby="bp-title">
+<div class="pc-head"><h2 id="bp-title">购买计划建议</h2><span>未建仓 · 保守示例</span><time datetime="2026-12-23">2026.12.23 收盘后制定</time></div>
+<div class="bp-box">
+<div class="bp-lead">
+<h3>先观望，等回落企稳</h3>
+<p>以 43.92 元收盘价计算，15 天估价仅高出 0.17 元，30 天估价低了 1.16 元。现价附近不追涨。</p>
+<div class="bp-limit">试买价格上限<b>43.31<small>元</small></b></div>
+</div>
+<ol class="bp-steps">
+<li><span aria-hidden="true">01</span><h3>等信号</h3><p>12 月 24 日至 30 日，回落后，若收盘价<strong>高于前一交易日</strong>且落在 <strong>42.94–43.31 元</strong>，再考虑下一步。没有信号就跳过。</p></li>
+<li><span aria-hidden="true">02</span><h3>只试一次</h3><p>次一交易日若价格不低于信号日收盘价，且未超过 <strong>43.31 元</strong>，可考虑试买，金额不超过招行预留资金的 <strong>10%</strong>。超出范围就放弃，不加仓。</p></li>
+<li><span aria-hidden="true">03</span><h3>退出条件</h3><p>计划期内一旦收盘 ≤ <strong>42.93 元</strong>，取消试买，已买则考虑次一交易日退出。若先触及 <strong>44.09 元</strong>，未买则取消计划，已买可考虑止盈。<strong>2027 年 1 月 7 日</strong>到期重评。</p></li>
+</ol>
+</div>
+<p class="bp-note"><b>上限怎么算？</b> 用 15 天估价 44.09 元和 12 月 22 日收盘价 42.93 元作参考。以 43.31 元买入，到上方相差 0.78 元，到下方相差 0.38 元，满足本示例至少 2 比 1 的价差要求。未计交易费用，跳空或延迟成交可能使每股损失超过 0.38 元。价格和仓位规则未经回测。</p>
 </section>
 </main>
 <footer class="wrap"><span>潮汐研究室　/　招商银行走势观察</span><span>仅供研究，不构成投资建议</span></footer>
