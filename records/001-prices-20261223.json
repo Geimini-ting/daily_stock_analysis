@@ -1,0 +1,81 @@
+{
+  "symbol": "600036.SH",
+  "issue": "001",
+  "kind": "post_close_price_estimates",
+  "recordedAt": "2026-12-23T17:43:40+08:00",
+  "timezone": "Asia/Shanghai",
+  "baseDate": "2026-12-23",
+  "baseClose": 43.92,
+  "currency": "CNY",
+  "confidence": "low",
+  "sourceRecord": "001-close-20261223.json",
+  "sourceCommit": "b375963dea17c9eaba5efeb66aa24a1c07c43c97",
+  "inputHash": "f9f8af207298a8cccc8d5e2a825f1c28e54e732faf4b4d45316dd94241a3e42b",
+  "sourceDirectionsUnchanged": true,
+  "independentTrial": false,
+  "historicalReuse": true,
+  "method": "按收盘版预先记录的 43 次相似行情及相同观察日规则，分期限排除缺价。对未复权涨跌幅从小到大排序，取 25%、50%、75% 分位数（零起点索引 (n−1)×p，线性插值）。以 43.92 元分别乘以 1 加对应收益率，四舍五入至分，取中位数折算值作为预计收盘价。涨跌额和涨跌幅按取整后的预计价格计算。",
+  "interpretation": "仅估计各观察日北京时间 15:00 的未复权收盘价，不预测期间最高价。历史中间 50% 折算区间不代表未来概率或保证。样本有限，除息及样本间隔会影响结果。15 天仍只作定性观察，不纳入方向命中率。",
+  "horizons": [
+    {
+      "days": 3,
+      "end": "2026-12-26",
+      "observe": "2026-12-25",
+      "trend": "震荡偏涨",
+      "estimatedClose": 44.21,
+      "changeYuan": 0.29,
+      "changePct": 0.66,
+      "historicalIqrYuan": [
+        43.36,
+        44.57
+      ],
+      "observations": 39,
+      "returnQuantilesPct": [
+        -1.268990444,
+        0.670391061,
+        1.478030793
+      ],
+      "status": "pending"
+    },
+    {
+      "days": 15,
+      "end": "2027-01-07",
+      "observe": "2027-01-07",
+      "trend": "高位整理",
+      "estimatedClose": 44.09,
+      "changeYuan": 0.17,
+      "changePct": 0.39,
+      "historicalIqrYuan": [
+        42.25,
+        45.94
+      ],
+      "observations": 40,
+      "returnQuantilesPct": [
+        -3.807968572,
+        0.395686175,
+        4.591922195
+      ],
+      "status": "pending"
+    },
+    {
+      "days": 30,
+      "end": "2027-01-22",
+      "observe": "2027-01-22",
+      "trend": "震荡偏弱",
+      "estimatedClose": 42.76,
+      "changeYuan": -1.16,
+      "changePct": -2.64,
+      "historicalIqrYuan": [
+        41.68,
+        44.9
+      ],
+      "observations": 43,
+      "returnQuantilesPct": [
+        -5.102073453,
+        -2.641860465,
+        2.240799448
+      ],
+      "status": "pending"
+    }
+  ]
+}
