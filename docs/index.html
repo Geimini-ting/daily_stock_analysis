@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>招商银行 600036 · 双周趋势 | 潮汐研究室</title>
-<meta name="description" content="招商银行 A 股第 001 期双周趋势。查看 2027 年 1 月 6 日方向判断、关键收盘价位与历史复核。行情截至 2026 年 12 月 18 日。">
+<title>招商银行 600036 · 3 天、15 天、30 天走势预测 | 潮汐研究室</title>
+<meta name="description" content="招商银行 A 股未来 3 天、15 天和 30 天的走势预测、观察日期与关键价位。预测日 2026 年 12 月 23 日，行情截至 12 月 18 日。">
 <meta name="theme-color" content="#f6f8fc">
 <style>
 :root{--ink:#102443;--muted:#52657f;--line:#e0e7ef;--blue:#265bdd;--red:#c13d2b;--green:#087457;--gold:#ffbe91}
@@ -19,16 +19,22 @@ header{border-bottom:1px solid var(--line);background:white}header .wrap{height:
 header a{font-size:14px;color:var(--muted)}.ticker{justify-content:flex-start;gap:14px}
 .bar{margin:35px 0 22px}h1{font-size:32px;line-height:1.3;letter-spacing:.02em}
 .code{color:var(--muted);font:600 14px/1.65 ui-monospace,monospace;letter-spacing:.04em}.issue{color:var(--muted);font-size:14px}
-.hero{display:grid;grid-template-columns:43% minmax(0,1fr);border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 34px #18365c0b,0 0 0 1px #13284b0a}
+.hero{display:grid;grid-template-columns:46% minmax(0,1fr);border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 34px #18365c0b,0 0 0 1px #13284b0a}
 .outlook{isolation:isolate;position:relative;overflow:hidden;padding:36px 36px 30px;background:radial-gradient(ellipse at 110% 0%,#254e94,transparent 70%),#10284f;color:white;display:flex;flex-direction:column}
 .waves{position:absolute;width:66%;right:-10%;top:-8%;z-index:-1;pointer-events:none}
 .tags{justify-content:flex-start;gap:14px;color:#e6efff;font-weight:600;font-size:15px;letter-spacing:.05em}
 .badge{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.04em;border:1px solid #ffffff45;background:#ffffff0e;color:#e5eeff;border-radius:6px;padding:2px 8px}
-.outlook h2{font-size:clamp(44px,4.1vw,60px);line-height:1.2;letter-spacing:.02em;margin:18px 0 13px;display:flex;gap:14px;align-items:center}
-.outlook h2 svg{width:1em;color:var(--gold)}.thesis{font-size:17px;line-height:1.75;color:#f0f5ff;max-width:23em;margin-bottom:26px}
-.targets{margin-top:auto;border-top:1px solid #ffffff38;padding-top:15px}.targets .row{gap:8px;justify-content:flex-start;margin:6px 0}.targets time{font:600 16px/1.5 ui-monospace,monospace}
-.targets span{font-size:14px;color:#cddcf6;min-width:5em}.targets b{color:var(--gold);margin-left:auto}
-.basis{font-size:13px;color:#c7d8f3;line-height:1.8;margin-top:12px}
+.outlook h2{font-size:26px;letter-spacing:.04em;color:white;line-height:1.4}
+.horizons{display:grid;flex:1;grid-template-rows:repeat(3,1fr);margin-top:12px}
+.horizons article{display:grid;grid-template-columns:105px 1fr;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff2f}
+.period h3,.view strong{font-size:21px;line-height:1.5;font-weight:650}
+.period time{font-size:13px;display:block;color:#cadbf5;font-variant-numeric:tabular-nums}
+.view strong{display:flex;align-items:center;gap:9px;color:var(--gold)}
+.neutral strong{color:#c2defe}
+.view p{font-size:13px;line-height:1.65;color:#e0ebff}
+.basis{font-size:13px;color:#ccddf8;line-height:1.7;margin-top:14px}
+@media(max-width:1000px){.horizons article{grid-template-columns:88px 1fr;gap:8px}.view p{font-size:12px}.period time{font-size:12px}.outlook h2{font-size:23px}}
+@media(max-width:560px){.horizons article{padding:12px 0;grid-template-columns:81px 1fr}.period h3,.view strong{font-size:18px}.view strong{gap:7px}.view svg{width:21px}.outlook h2{font-size:22px}.horizons{margin-top:6px}.basis{margin-top:12px}}
 .chart{padding:32px 36px 23px;min-width:0;display:flex;flex-direction:column}
 .caption{font-size:13px;color:var(--muted)}.quote{font-size:29px;font-weight:700;letter-spacing:-.02em}
 .quote small{font-size:14px;margin-left:4px;font-weight:500}.chart h2{font-size:17px}.tabs{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin:14px 0 5px}
@@ -52,9 +58,9 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-si
 .info{font-size:14px;color:var(--muted);max-width:850px;padding-bottom:22px}
 .info p{margin-bottom:12px}.info b{color:var(--ink)}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
-@media(max-width:1000px){.outlook,.chart{padding:26px}.tabs{gap:9px}.tabs button{gap:5px}.levels b{font-size:23px}.wrap{width:93%}.thesis{font-size:16px}}
-@media(max-width:800px){.wrap{max-width:610px;width:91%}.hero{grid-template-columns:1fr;border-radius:19px}.levels{display:block;margin:15px 0}.levels article,.levels article:first-child,.levels article:last-child{display:grid;grid-template-columns:7em auto;align-items:center;gap:4px;padding:14px 0}.levels article+article{border-left:0;border-top:1px solid var(--line)}.levels b{margin:0;font-size:21px}.levels p{grid-column:2}.thesis{max-width:100%;margin-bottom:18px}.outlook h2{margin:13px 0 8px}.plot{height:172px}.basis{margin-top:8px}.waves{width:52%}}
-@media(max-width:560px){header .wrap{height:56px}.logo{font-size:16px;gap:7px}.logo svg{width:29px}.bar{margin:19px 0 15px;gap:6px;align-items:center}.ticker{gap:9px}h1{font-size:24px}.code,.issue{font-size:12px;letter-spacing:0}.issue span{display:none}.outlook,.chart{padding:21px}.outlook h2{font-size:39px}.tags{font-size:14px}.thesis{font-size:15px}.basis,.caption{font-size:12px}.targets time{font-size:15px}.targets span{font-size:13px}.chart h2{font-size:16px}.quote{font-size:25px}.tabs{gap:8px;margin-top:8px}.tabs button{font-size:12px;gap:4px}.tabs b{font-size:14px}.plot{height:166px}.levels article,.levels article:first-child,.levels article:last-child{grid-template-columns:6.3em auto}.levels h3,.levels p,header a{font-size:13px}.levels b{font-size:19px}.evidence{font-size:13px}footer{font-size:12px;gap:4px 14px}}
+@media(max-width:1000px){.outlook,.chart{padding:26px}.tabs{gap:9px}.tabs button{gap:5px}.levels b{font-size:23px}.wrap{width:93%}}
+@media(max-width:800px){.wrap{max-width:610px;width:91%}.hero{grid-template-columns:1fr;border-radius:19px}.levels{display:block;margin:15px 0}.levels article,.levels article:first-child,.levels article:last-child{display:grid;grid-template-columns:7em auto;align-items:center;gap:4px;padding:14px 0}.levels article+article{border-left:0;border-top:1px solid var(--line)}.levels b{margin:0;font-size:21px}.levels p{grid-column:2}.plot{height:172px}.basis{margin-top:8px}.waves{width:52%}}
+@media(max-width:560px){header .wrap{height:56px}.logo{font-size:16px;gap:7px}.logo svg{width:29px}.bar{margin:19px 0 15px;gap:6px;align-items:center}.ticker{gap:9px}h1{font-size:24px}.code,.issue{font-size:12px;letter-spacing:0}.issue span{display:none}.outlook,.chart{padding:21px}.tags{font-size:14px}.basis,.caption{font-size:12px}.chart h2{font-size:16px}.quote{font-size:25px}.tabs{gap:8px;margin-top:8px}.tabs button{font-size:12px;gap:4px}.tabs b{font-size:14px}.plot{height:166px}.levels article,.levels article:first-child,.levels article:last-child{grid-template-columns:6.3em auto}.levels h3,.levels p,header a{font-size:13px}.levels b{font-size:19px}.evidence{font-size:13px}footer{font-size:12px;gap:4px 14px}}
 @media(max-width:370px){.chart,.outlook{padding:17px}.tabs button{flex-direction:column;align-items:center;gap:0}.issue{font-size:11px}.ticker{gap:6px}h1{font-size:21px}}
 </style>
 </head>
@@ -64,21 +70,29 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 <a href="https://github.com/Geimini-ting/daily_stock_analysis">GitHub ↗</a>
 </div></header>
 <main class="wrap" id="trend">
-<div class="bar"><div class="ticker"><h1>招商银行</h1><span class="code">600036.SH</span></div><div class="issue"><span>第 001 期　·　</span><time datetime="2026-12-23">2026.12.23</time></div></div>
+<div class="bar" id="forecast"><div class="ticker"><h1>招商银行</h1><span class="code">600036.SH</span></div><div class="issue"><span>第 001 期　·　</span>预测日 <time datetime="2026-12-23">2026.12.23</time></div></div>
 <div class="hero">
-<section class="outlook" aria-label="未来两周预测">
+<section class="outlook" aria-labelledby="future-heading">
 <svg class="waves" viewBox="0 0 320 280" aria-hidden="true" fill="none" stroke="#97c3ff" stroke-opacity=".25"></svg>
-<div class="tags">未来两周<span class="badge">低置信度</span></div>
-<h2>震荡偏强<svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.2" aria-hidden="true"><path d="m4 35 14-14 9 8L45 10m-14 0h14v14"/></svg></h2>
-<p class="thesis">预计 1 月 6 日收盘高于 12 月 23 日。短线反弹已收复均线，但还没突破前高。</p>
-<div class="targets">
-<div class="row"><span>一周观察</span><time datetime="2026-12-30">2026-12-30</time><b>偏涨</b></div>
-<div class="row"><span>两周预测</span><time datetime="2027-01-06">2027-01-06</time><b>偏涨</b></div>
+<div class="tags"><h2 id="future-heading">未来走势预测</h2><span class="badge">低置信度</span></div>
+<div class="horizons">
+<article>
+<div class="period"><h3>3 天</h3><time datetime="2026-12-25">2026-12-25</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l7-7 4 4L23 3m-7 0h7v7"/></svg>震荡偏涨</strong><p>近 2 个交易日涨 1.59%，短线反弹。</p></div>
+</article>
+<article class="neutral">
+<div class="period"><h3>15 天</h3><time datetime="2027-01-07">2027-01-07</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h21m-6-6 6 6-6 6"/></svg>震荡整理</strong><p>近 20 日跌 2.77%，反弹未明显放量。</p></div>
+</article>
+<article>
+<div class="period"><h3>30 天</h3><time datetime="2027-01-22">2027-01-22</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l7-7 4 4L23 3m-7 0h7v7"/></svg>震荡偏涨</strong><p>近 60 日涨 5.37%，中期趋势仍有支撑。</p></div>
+</article>
 </div>
-<p class="basis">均与 12 月 23 日收盘价比较。基准价暂缺，待核验。</p>
+<p class="basis">以 12 月 23 日收盘为基准，基准价暂缺。<br>按自然日计算，第三天为周六，观察前一日收盘。</p>
 </section>
 <section class="chart" aria-label="历史收盘走势">
-<div class="row"><div><h2>近期走势</h2><div class="caption">行情截至 2026 年 12 月 18 日</div></div><div class="quote" aria-label="12 月 18 日收盘 42.78 元">42.78<small>元</small></div></div>
+<div class="row"><div><h2>历史收盘走势</h2><div class="caption">行情截至 2026 年 12 月 18 日</div></div><div class="quote" aria-label="12 月 18 日收盘 42.78 元">42.78<small>元</small></div></div>
 <div class="tabs" role="group" aria-label="选择交易日涨跌幅区间">
 <button data-n="5" aria-pressed="false">5 日<b class="up">+0.64%</b></button>
 <button data-n="20" aria-pressed="true">20 日<b class="down">−2.77%</b></button>
@@ -93,15 +107,16 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 <article><h3>均线支撑</h3><b>42.41–42.55 元</b><p>收盘跌破均线带下沿，反弹转弱。</p></article>
 <article><h3>判断失效</h3><b>41.99 元</b><p>收盘跌破区间低点，偏强判断失效。</p></article>
 </section>
-<details id="results"><summary>历史表现与核验规则</summary>
+<details id="results"><summary>原双周预测、历史表现与核验规则</summary>
 <div class="info" id="method">
-<p><b>前瞻待核验。</b>第 001 期由 GPT-6.3 Astra 于北京时间 2026 年 12 月 23 日 14:46 登记。本次复核沿用原方向，不增加样本。以各指定日 15:00 未复权收盘价比较，两周为主，一周只作观察。平盘计错，缺价不替代，跌破失效位也按原判断计分。</p>
+<p><b>三期观察。</b>均以 2026 年 12 月 23 日北京时间 15:00 的未复权收盘价为基准。12 月 26 日为周六，3 天期观察 12 月 25 日收盘。15 天期只描述走势，未设振幅阈值，不计入涨跌命中率。各期窗口重叠，缺价待核验。</p>
+<p><b>原双周预测。</b>GPT-6.3 Astra 于 2026 年 12 月 23 日 14:46 登记，预计 12 月 30 日与 2027 年 1 月 6 日收盘均高于 12 月 23 日。两周为主，一周仅作观察。平盘计错，缺价不替代，判断失效也保留原方向。新列出的三个期限单独记录。</p>
 <p><b>历史回放。</b>原 52 期指标判断命中 28 期（53.85%）。用 17 项量价信息复核，早段命中 78/154（50.65%），同期始终看涨为 90/154。后段命中 87/154（56.49%），同期始终看涨为 80/154。两段各缺 2 期。历史样本有复用，不能据此认定准确率达到 80%，也不能把回放成绩当成本期上涨概率。</p>
 <p>图中百分比以所选区间首个收盘价为基准。关键价位取截至 12 月 18 日的近 20 个收盘价上下沿及 5、20、60 日均线。未复权价格会受除息影响。</p>
-<div class="links"><a href="./archive-001.html#results">52 期明细与导出 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/a0c22dd5fe6c05d9f8617f62d6e1c95e557efa14/records/context.json">原始预测 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-review-20261223.json">本次复核 ↗</a></div>
+<div class="links"><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-outlook-20261223.json">三期预测记录 ↗</a><a href="./archive-001.html#results">52 期明细与导出 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/a0c22dd5fe6c05d9f8617f62d6e1c95e557efa14/records/context.json">原始预测 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-review-20261223.json">本次复核 ↗</a></div>
 </div></details>
 </main>
-<footer class="wrap"><span>潮汐研究室　/　招商银行双周观察</span><span>仅供研究，不构成投资建议</span></footer>
+<footer class="wrap"><span>潮汐研究室　/　招商银行走势观察</span><span>仅供研究，不构成投资建议</span></footer>
 <script>
 const returns=[0.0,-0.02463,1.08374,0.54187,0.0,0.22167,0.09852,-0.22167,1.62562,2.73399,2.0197,5.3202,5.41872,5.09852,5.07389,4.55665,6.03448,4.72906,4.13793,3.00493,2.88177,4.6798,5.8867,3.76847,5.76355,7.26601,6.35468,5.14778,4.77833,4.77833,5.61576,5.93596,5.93596,4.82759,5.0,5.73892,6.89655,7.0197,6.2069,6.69951,8.37438,6.55172,7.19212,6.40394,6.84729,4.87685,3.42365,4.28571,3.42365,3.57143,3.89163,4.53202,4.1133,4.82759,4.60591,4.70443,5.54187,4.18719,3.71921,4.03941,5.36946];
 const days='09-17 09-18 09-21 09-22 09-23 09-24 09-28 09-29 09-30 10-08 10-09 10-12 10-13 10-14 10-15 10-16 10-19 10-20 10-21 10-22 10-23 10-26 10-27 10-28 10-29 10-30 11-02 11-03 11-04 11-05 11-06 11-09 11-10 11-11 11-12 11-13 11-16 11-17 11-18 11-19 11-20 11-23 11-24 11-25 11-26 11-27 11-30 12-01 12-02 12-03 12-04 12-07 12-08 12-09 12-10 12-11 12-14 12-15 12-16 12-17 12-18'.split(' ');
