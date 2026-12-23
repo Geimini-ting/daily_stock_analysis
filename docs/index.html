@@ -64,6 +64,26 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 @media(max-width:370px){.chart,.outlook{padding:17px}.tabs button{flex-direction:column;align-items:center;gap:0}.issue{font-size:11px}.ticker{gap:6px}h1{font-size:21px}}
 .lower strong{color:#89ecd2}.today{font-size:14px;margin-left:8px;white-space:nowrap}.issue time{font-weight:600;color:var(--ink)}.revision{margin-top:14px;font-size:14px;color:#435a74;line-height:1.75}.revision strong{color:var(--ink);font-weight:650}.levels{margin-top:24px}.caption{letter-spacing:0}.links a{display:inline-block}
 @media(max-width:560px){.today{display:block;text-align:right;font-size:12px;line-height:1.15}.revision{font-size:13px;margin-top:16px}.view p{line-height:1.55}.view strong{margin-bottom:2px}.levels{margin-top:10px}.issue{white-space:nowrap}.chart .row{gap:4px}.quote{line-height:1.35}}
+.pc{margin-top:30px;scroll-margin-top:16px;padding-bottom:24px;border-bottom:1px solid #d8e1ec}
+.pc-head,.pc-top,.pc-value,.pc-key,.pc-key span{display:flex;align-items:center}
+.pc-head{gap:12px}.pc-head h2{font-size:23px}.pc-head span{font-size:12px;color:#52657f;border:1px solid #cbd6e6;border-radius:6px;padding:1px 7px}
+.pc-ref,.pc-note,.pc-key,.pc-grid p,.pc-top time{color:var(--muted);font-size:13px}
+.pc-ref{font-size:14px;margin-top:4px}.pc b{color:var(--ink);font-weight:600}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:18px;box-shadow:0 6px 24px #18365c08,0 0 0 1px #13284b0d;padding:22px 0;margin-top:16px}
+.pc-grid article{padding:0 24px}.pc-grid article+article{border-left:1px solid var(--line)}
+.pc-top{justify-content:space-between;gap:8px}.pc-top h3{font-size:17px}
+.pc-value{font-size:30px;line-height:1.35;font-weight:700;margin-top:9px;align-items:baseline;flex-wrap:wrap}
+.pc-value small{font-size:14px;margin-left:4px;font-weight:500}.pc-value span{font-size:13px;font-weight:600;margin-left:auto;white-space:nowrap}
+.pc-range{position:relative;background:#edf1f7;height:6px;border-radius:4px;margin:19px 0 13px}
+.pc-range i,.pc-range:after,.pc-range:before{position:absolute;display:block;content:""}
+.pc-range i{left:var(--start);right:calc(100% - var(--stop));height:100%;background:#9bbafa;border-radius:4px}
+.pc-range:before{left:50.42%;border-left:1.5px dashed #5d708a;top:-6px;bottom:-6px;z-index:1}
+.pc-range:after{top:50%;left:var(--mid);transform:translate(-50%,-50%);height:10px;width:10px;border-radius:50%;background:#265bdd;border:2px solid white;box-shadow:0 0 0 1px #265bdd30;z-index:2}
+.pc-grid p{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.pc-key{gap:10px 22px;flex-wrap:wrap;margin:16px 0 6px;font-size:12px}.pc-key span{gap:7px}.pc-key span:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}.pc-key span:nth-child(2):before{background:none;width:0;height:13px;border-radius:0;border-left:1.5px dashed #5d708a}.pc-key span:last-child:before{border-radius:3px;width:17px;height:6px;background:#9bbafa}
+.pc-note a{white-space:nowrap;margin-left:5px}
+@media(max-width:1050px){.pc-grid article{padding:0 16px}.pc-value{font-size:26px}.pc-value span{font-size:12px}.pc-grid p{font-size:12px}}
+@media(max-width:800px){.pc{margin-top:20px;padding-bottom:18px}.pc-grid{grid-template-columns:1fr;padding:0 18px;margin-top:12px}.pc-grid article{padding:15px 0}.pc-grid article+article{border-left:0;border-top:1px solid var(--line)}.pc-value{margin-top:3px}.pc-range{margin:14px 0 10px}.pc-head h2{font-size:21px}.pc-ref,.pc-note{font-size:13px}.pc-key{gap:5px 13px}.pc-key span{gap:5px}}
 </style>
 </head>
 <body>
@@ -121,6 +141,32 @@ footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
 <p>图中百分比以所选区间首个收盘价为基准。5 日均价 42.88 元，20 日和 60 日均价均约 42.52 元。行情来源为 <a href="https://cn.investing.com/equities/merchants-bank-historical-data">英为财情历史行情</a> 和 <a href="https://qt.gtimg.cn/q=sh600036">腾讯证券</a>，行情链接随日期滚动。</p>
 <div class="links"><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-close-20261223.json">收盘版记录 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-outlook-20261223.json">初版三期预测 ↗</a><a href="./archive-001.html#results">52 期明细与导出 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/a0c22dd5fe6c05d9f8617f62d6e1c95e557efa14/records/context.json">原始预测 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-review-20261223.json">初版复核 ↗</a></div>
 </div></details>
+<section class="pc" id="prices" aria-labelledby="pc-title">
+<div class="pc-head"><h2 id="pc-title">预计收盘价</h2><span>低置信度</span></div>
+<p class="pc-ref">相对 2026 年 12 月 23 日收盘价 <b>43.92 元</b> 计算涨跌。下列价格为观察日收盘估计，不代表期间最高价。</p>
+<div class="pc-grid">
+<article>
+<div class="pc-top"><h3>3 天</h3><time datetime="2026-12-25">2026-12-25</time></div>
+<div class="pc-value">44.21<small>元</small><span class="up">+0.29 元　+0.66%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:38.75%;--stop:63.96%;--mid:56.46%"><i></i></div>
+<p>历史参考区间 <b>43.36–44.57 元</b></p>
+</article>
+<article>
+<div class="pc-top"><h3>15 天</h3><time datetime="2027-01-07">2027-01-07</time></div>
+<div class="pc-value">44.09<small>元</small><span class="up">+0.17 元　+0.39%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:15.63%;--stop:92.50%;--mid:53.96%"><i></i></div>
+<p>历史参考区间 <b>42.25–45.94 元</b></p>
+</article>
+<article>
+<div class="pc-top"><h3>30 天</h3><time datetime="2027-01-22">2027-01-22</time></div>
+<div class="pc-value">42.76<small>元</small><span class="down">−1.16 元　−2.64%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:3.75%;--stop:70.83%;--mid:26.25%"><i></i></div>
+<p>历史参考区间 <b>41.68–44.90 元</b></p>
+</article>
+</div>
+<div class="pc-key"><span>预计收盘价</span><span>基准价</span><span>历史中间 50% 区间</span></div>
+<p class="pc-note">按相似行情的涨跌幅中位数折算，3、15、30 天分别有 39、40、43 个有效样本。区间仅描述历史波动，实际价格可能超出范围。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-prices-20261223.json">查看测算记录 ↗</a></p>
+</section>
 </main>
 <footer class="wrap"><span>潮汐研究室　/　招商银行走势观察</span><span>仅供研究，不构成投资建议</span></footer>
 <script>
