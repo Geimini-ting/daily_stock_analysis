@@ -1,0 +1,44 @@
+{
+  "symbol": "600036.SH",
+  "issue": "001",
+  "kind": "additional_horizons",
+  "source": "current-chat",
+  "forecastDate": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "inputCutoff": "2026-12-18",
+  "inputHash": "6799875802cd4d7fdd6a0bf816f9c2b0861ab735edff68f5c917904bbd6a3d26",
+  "baseDate": "2026-12-23",
+  "baseClose": null,
+  "confidence": "low",
+  "calendar": "自然日。按北京时间 15:00 未复权收盘价与基准日比较。3 天期末为周六，事先指定周五为观察日。其他缺价不替代。",
+  "horizons": [
+    {
+      "days": 3,
+      "end": "2026-12-26",
+      "observe": "2026-12-25",
+      "trend": "震荡偏涨",
+      "reason": "近 2 个交易日涨 1.59%，短线反弹。",
+      "status": "pending"
+    },
+    {
+      "days": 15,
+      "end": "2027-01-07",
+      "observe": "2027-01-07",
+      "trend": "震荡整理",
+      "reason": "近 20 日跌 2.77%，反弹未明显放量。",
+      "status": "pending",
+      "scoring": "定性观察，未设涨跌幅阈值，不计入方向命中率。"
+    },
+    {
+      "days": 30,
+      "end": "2027-01-22",
+      "observe": "2027-01-22",
+      "trend": "震荡偏涨",
+      "reason": "近 60 日涨 5.37%，中期趋势仍有支撑。",
+      "status": "pending"
+    }
+  ],
+  "originalForecast": "context.json",
+  "notes": "三个期限使用同一批历史信息，观察期相互重叠，单独记录。原 7 天和 14 天预测不作改动。",
+  "historicalReuse": true
+}
