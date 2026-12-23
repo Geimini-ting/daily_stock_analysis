@@ -1,0 +1,83 @@
+{
+  "symbol": "600036.SH",
+  "issue": "001",
+  "kind": "review_of_existing_call",
+  "reviewDate": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "reviewer": "current-chat",
+  "original": "context.json",
+  "registeredAt": "2026-12-23T14:46:30+08:00",
+  "inputCutoff": "2026-12-18",
+  "inputHash": "6799875802cd4d7fdd6a0bf816f9c2b0861ab735edff68f5c917904bbd6a3d26",
+  "extraIndependentForecast": false,
+  "prospective": {
+    "base": "2026-12-23",
+    "week": "2026-12-30",
+    "fortnight": "2027-01-06",
+    "directions": "UU",
+    "confidence": "low",
+    "benchmark": "Unadjusted 15:00 Asia/Shanghai close. Score as registered even if range breaks.",
+    "referenceRange": [
+      41.99,
+      43.52
+    ],
+    "support": [
+      42.41,
+      42.55
+    ],
+    "baseClose": null,
+    "weekStatus": "pending",
+    "fortnightStatus": "pending",
+    "primaryHorizonDays": 14
+  },
+  "summary": "震荡偏强，低置信度。短线反弹尚未得到明显放量确认。保留原方向，到期按原规则计分。",
+  "observations": {
+    "closeAsOfCutoff": 42.78,
+    "changePct": {
+      "sessions5": 0.635,
+      "sessions20": -2.773,
+      "sessions60": 5.369
+    },
+    "movingAverages": {
+      "sessions5": 42.456,
+      "sessions20": 42.551,
+      "sessions60": 42.407
+    },
+    "lastSessionVolumeChangePct": 0.24,
+    "volumeComparison": "2026-12-18 vs 2026-12-17, same data source",
+    "volumeCaveat": "跨来源成交量计量单位有差异，量能判断只比较同一来源的最后两个交易日。"
+  },
+  "interpretation": {
+    "strengthening": "收盘突破 43.52 元，反弹走强。",
+    "weakening": "收盘跌破 42.41 元，失守均线带。",
+    "invalidating": "收盘跌破 41.99 元，偏强判断失效，仍按原方向复核。"
+  },
+  "historicalReuse": true,
+  "history": [
+    {
+      "method": "原登记匿名历史指标",
+      "hit": 28,
+      "n": 52,
+      "alwaysUp": 27
+    },
+    {
+      "method": "17 项量价，前段",
+      "first": "2014-12-05",
+      "last": "2020-11-27",
+      "hit": 78,
+      "n": 154,
+      "alwaysUp": 90,
+      "planned": 156
+    },
+    {
+      "method": "17 项量价，后段",
+      "first": "2020-12-16",
+      "last": "2026-12-09",
+      "hit": 87,
+      "n": 154,
+      "alwaysUp": 80,
+      "planned": 156
+    }
+  ],
+  "limits": "各组日期有重叠，不合并计分。过往回放不代表未来概率。缺少基准收盘价，不能用邻日替代。"
+}
