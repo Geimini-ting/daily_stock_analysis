@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科技股隔日观察 · 潮汐研究室</title>
+<meta name="description" content="从 30 只沪深科技及金融科技股中观察五只，跟踪下一交易日收盘涨跌和估价误差。">
+<style>
+:root{--ink:#102643;--muted:#586d86;--blue:#1856bd;--line:#e1e9f2;--up:#c23a3d;--down:#007660}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7fb;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1100px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+nav,.logo,.between,.title,.links,.numbers,.meta{display:flex;align-items:center;gap:14px}nav,.between,.title,footer{justify-content:space-between}nav{height:68px}.logo{font-size:18px;font-weight:680;gap:10px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.links{font-size:14px;gap:22px}
+.title{margin:32px 0 18px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,34px);letter-spacing:.02em;line-height:1.25}h2{font-size:19px}
+small,.muted,.hint,footer{font-size:13px;color:var(--muted)}select{font:inherit;color:var(--ink);padding:8px 12px;background:white;border:1px solid #c8d6e7;border-radius:9px;cursor:pointer}
+.hero{position:relative;overflow:hidden;background:linear-gradient(106deg,#102e5e,#174b99);color:white;border-radius:19px;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.wave{position:absolute;right:-12px;bottom:-15px;opacity:.23;width:65%;pointer-events:none}.hero>div{position:relative}.hero p{font-size:14px;color:#cbdffb}.hero b{font-size:29px;line-height:1.55;letter-spacing:.01em}.numbers{gap:32px}.numbers div+div{border-left:1px solid #ffffff42;padding-left:28px}
+.card{background:white;box-shadow:0 6px 24px #173b7206;border:1px solid var(--line);border-radius:18px;margin-top:18px;overflow:hidden}.pad{padding:20px 26px}.hint{margin-top:8px}
+.grid{display:grid;grid-template-columns:36px 1.22fr .94fr 1.03fr 1.35fr 1.6fr .82fr;gap:12px;align-items:center;padding:17px 26px}.grid+.grid{border-top:1px solid var(--line)}.grid .rank{font-size:15px;color:#567390;font-weight:600;letter-spacing:.04em}.first .rank{color:var(--blue)}.first{background:#f7faff}
+.grid.head{background:#f1f5fa;color:#536983;font-size:13px;padding-block:11px}.grid strong{display:block;font-size:17px}.grid small{display:block;margin-top:2px}.price,.estimate,.real,.right{text-align:right}.estimate{font-weight:650}.price,.estimate,.real{font-size:17px}.delta{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-weight:700;font-size:17px}.bar{width:40%;height:6px;border-radius:9px;background:#e6ecf3;overflow:hidden}.bar i{height:100%;background:currentColor;display:block;border-radius:9px}.pos{color:var(--up)}.neg{color:var(--down)}.signal{padding-left:14px;font-size:13px;color:#415970}.mob{display:none}.notice{color:#865000;font-size:14px;margin-top:10px}.notice:empty{display:none}
+#review{background:#eaf2ff;border-radius:12px;padding:13px 18px;margin-top:16px;font-size:14px}#review a{font-weight:600}
+details{border-top:1px solid var(--line);padding:14px 26px;font-size:14px;color:#465e78}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin-top:10px;max-width:72em}footer{display:flex;flex-wrap:wrap;gap:12px;padding:22px 0 30px}.card>.hint{margin:0;padding:14px 26px;border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:880px){.grid{padding:15px;grid-template-columns:24px 1.3fr 1fr 1fr 1fr 1.5fr .92fr;gap:8px}.bar{display:none}.hero{padding:20px}.numbers{gap:16px}.numbers div+div{padding-left:16px}.signal{padding-left:4px}.grid strong,.delta,.estimate,.price,.real{font-size:15px}}
+@media(max-width:700px){nav{height:58px}.logo{font-size:16px;gap:6px}.logo svg{width:28px}.links{gap:12px;font-size:13px}.title{margin:21px 0 14px;gap:10px}.title .muted{display:none}select{font-size:13px;padding:7px}.hero{display:block;padding:17px 19px;border-radius:14px}.hero b{font-size:24px}.hero p{font-size:13px}.numbers{margin-top:12px;gap:21px}.numbers b{font-size:20px}.numbers div+div{padding-left:19px}.wave{width:96%}.pad{padding:16px}.grid.head{display:none}.grid{grid-template-columns:20px 1.1fr 1.12fr 1fr;gap:8px 6px;padding:14px 16px}.rank{grid-area:1/1}.company{grid-area:1/2/2/4;display:flex;gap:9px;align-items:center}.grid strong{font-size:17px}.delta{grid-area:1/4;font-size:19px}.price{grid-area:2/2}.estimate{grid-area:2/3}.real{grid-area:2/4}.signal{grid-area:3/2/4/5;padding:0}.signal small{display:inline}.signal small:before{content:'　'}.price,.estimate{text-align:left}.mob{display:block;font-size:12px;font-weight:400;color:var(--muted)}.card>.hint,details{padding:12px 16px}.hint{line-height:1.7}.grid small{font-size:12px}.meta{gap:8px}h1{font-size:23px}h2{font-size:17px}footer{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1b51c2"/><path d="M6 13q5-5 11-1t11-1M6 18q5-5 11-1t11-1M6 23q5-5 11-1t11-1" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>潮汐研究室</div><div class="links"><a href="./">招行研究</a><a href="https://github.com/Geimini-ting/daily_stock_analysis">GitHub ↗</a></div></nav></header>
+<main>
+<div class="title"><h1>科技股隔日观察</h1><label class="meta"><span class="muted">收盘日期</span><select aria-label="选择收盘日期" id="dates"></select></label></div>
+<section class="hero" aria-live="polite">
+<svg class="wave" aria-hidden="true" viewBox="0 0 700 180" fill="none" stroke="#80dbff" stroke-width="1.6"><path id="w" d="M0 150Q100 170 180 112T360 100T520 70T720 46"/><use href="#w" y="11"/><use href="#w" y="22"/><use href="#w" y="33"/><use href="#w" y="44"/><use href="#w" y="55"/></svg>
+<div><p id="from">正在核对收盘日期</p><b id="to">下一个交易日</b><p>北京时间 15:00 · A 股未复权收盘价</p></div>
+<div class="numbers"><div><p>有效样本</p><b id="coverage">—</b></div><div><p>基准日上涨</p><b id="breadth">—</b></div><div><p>入选后上涨</p><b id="hits">待核验</b></div></div>
+</section>
+<p role="status" id="warning" class="notice"></p>
+<div id="review" hidden></div>
+<section class="card">
+<div class="pad"><h2>隔日候选 5 只</h2><p class="hint">按量价强弱排序。预计涨跌幅从基准收盘价算起，红涨绿跌。点击股票名称查看日线。</p></div>
+<div class="grid head"><span>序</span><span>名称 / 代码</span><span class="right">基准收盘</span><span class="right">预计收盘</span><span class="right">预计涨跌</span><span class="signal">入选依据</span><span class="right">实际收盘</span></div>
+<div id="rows"></div>
+<p class="hint" id="status">正在读取记录…</p>
+<details><summary>怎么选股、估价和复盘</summary>
+<p>从固定的 30 只沪深科技及金融科技股中筛选。至少有 25 只具备当日完整收盘价和足够日线才发新一期。停牌、无成交、全天同价或数据异常的股票不入选。只预测下一个交易日，周末和节假日顺延。</p>
+<p>评分由收盘在当日高低区间的位置（35 分）、当日涨跌（25 分）、较前五日均量的成交量（20 分）和较五日均价的偏离（20 分）组成。分数仅用于池内排序，未经概率校准。弱市中排名靠前也可能下跌。</p>
+<p>以近 20 次日涨跌幅绝对值的中位数衡量波动，乘以（评分 − 50）÷ 50，估算涨跌幅上限为 ±1.5%。预计收盘价四舍五入到分后再计算展示的涨跌幅，实际波动可能更大。未单独调整除息和公告冲击。</p>
+<p>只按指定交易日收盘价核验。收盘高于基准计为上涨，平盘不算上涨，缺价待查。五只股票可能同涨同跌。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/next_day.py">筛选规则与股票池 ↗</a></p>
+</details>
+<details><summary>历史回放与风险</summary><p>首期上线时用相同规则回放 2026 年 11 月 30 日至 12 月 25 日的 20 个目标交易日，100 个入选席位中有 44 个上涨，同期全池为 260 / 600（43.3%）。入选后平均涨跌幅为 −0.22%。按 Stock Analysis 未复权日线重算，量能口径可能与日常数据有细微差异。样本短且已复用，尚无可靠证据说明策略具备稳定优势。</p></details>
+</section>
+</main>
+<footer><span>潮汐研究室 · 仅供研究，低置信度</span><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/docs/tech.json">查看逐日记录 ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id), fixed=n=>n.toFixed(2), pct=n=>(n>0?'+':'')+fixed(n)+'%', sign=n=>n>0?'pos':n<0?'neg':'';
+let log=[],fallback=false;
+function node(parent,tag,cls,text){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text??'';parent.append(el);return el;
+}
+const weekdays='日一二三四五六';
+function render(i){
+ const r=log[i],found=log.flatMap(x=>x.results||[]).filter(x=>x.date===r.target).at(-1);
+ const actual=found?.actual||[], count=actual.filter(x=>x>0).length, hits=actual.filter((x,j)=>x>r.picks[j].close).length;
+ $('dates').value=i;$('from').textContent=r.asof+' 收盘后预测';
+ $('to').textContent=r.target+' 周'+weekdays[new Date(r.target+'T12:00:00Z').getUTCDay()]+' 收盘';
+ $('coverage').textContent=r.valid+' / 30';$('breadth').textContent=r.up+' 只';
+ $('hits').textContent=count?hits+' / '+count:'待核验';
+ const now=new Date(Date.now()+28800000).toISOString().slice(0,16);
+ const expired=now>=r.target+'T15:00';
+ $('warning').textContent=[fallback?'在线记录暂时无法核对，显示站内快照。':'',expired&&i===log.length-1?'本期已到期，等待新的盘后记录。':''].join(' ').trim();
+ $('rows').replaceChildren();$('review').replaceChildren();$('review').hidden=i===0;
+ if(i>0){
+  const last=log[i-1], check=log.flatMap(x=>x.results||[]).filter(x=>x.date===last.target).at(-1)?.actual||[];
+  const n=check.filter(x=>x>0).length, h=check.filter((x,k)=>x>last.picks[k].close).length;
+  node($('review'),'span','',last.target+' 复盘　'+(n?h+' 只上涨，已核验 '+n+' / 5':'待核验')+'　');
+  node($('review'),'a','','查看上期 →').href='?date='+last.asof;
+ }
+ r.picks.forEach((p,j)=>{
+  const row=node($('rows'),'div','grid'+(j?'':' first'));
+  node(row,'div','rank','0'+(j+1));
+  const company=node(row,'div','company'),link=node(company,'a','');
+  link.href='https://stockanalysis.com/quote/'+(p.code.startsWith('6')?'sha':'she')+'/'+p.code+'/history/';link.target='_blank';link.rel='noopener';
+  node(link,'strong','',p.name);node(company,'small','',p.code);
+  function price(cls,label,value){const e=node(row,'div',cls);node(e,'span','mob',label);e.append(value);return e}
+  price('price','基准收盘',fixed(p.close));price('estimate','预计收盘',fixed(p.price));
+  const delta=node(row,'div','delta '+sign(p.pct));
+  node(node(delta,'span','bar'),'i','').style.width=Math.min(100,Math.abs(p.pct)/1.5*100)+'%';
+  delta.append(pct(p.pct));
+  const signal=node(row,'div','signal','当日 '+pct(p.change));
+  node(signal,'small','',p.volume>=1?'成交量为均量 '+fixed(p.volume)+' 倍':'收盘位置 '+p.position+'%');
+  const a=actual[j], real=price('real '+(a?sign(a-p.close):'muted'),'实际收盘',a?fixed(a):expired?'待查':'—');
+  if(a)node(real,'small',sign(a-p.close),pct(100*(a/p.close-1)));
+ });
+ const mae=count?actual.reduce((s,a,k)=>s+(a?Math.abs((a-r.picks[k].price)/r.picks[k].close*100):0),0)/count:0;
+ $('status').textContent=count?'已核验 '+count+' / 5，平均绝对涨跌幅误差 '+fixed(mae)+' 个百分点。'+(count<5?'缺失价格待查。':''):'到期后记录实际收盘与估价误差。入选顺序不代表预计涨幅大小。';
+}
+async function start(){
+ for(const url of ['https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/tech.json','https://api.github.com/repos/Geimini-ting/daily_stock_analysis/contents/docs/tech.json','./tech.json']){
+  try{
+   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(6000),headers:{Accept:'application/vnd.github.raw+json'}});
+   if(!response.ok)continue;
+   const list=await response.json();
+   if(!Array.isArray(list)||!list.length||!list.every(r=>r.picks?.length===5&&r.asof<r.target&&r.picks.every(p=>/^\d{6}$/.test(p.code)&&[p.close,p.price,p.pct,p.change,p.volume].every(Number.isFinite))))continue;
+   log=list;fallback=url.startsWith('.');break;
+  }catch{}
+ }
+ if(!log.length){$('warning').textContent='暂时无法读取数据，请稍后刷新或查看下方逐日记录。';$('status').textContent='暂无可用预测。';return}
+ log.forEach((r,i)=>$('dates').prepend(new Option(r.asof,i)));
+ const day=new URLSearchParams(location.search).get('date'), idx=log.findIndex(r=>r.asof===day);
+ $('dates').onchange=()=>{const k=Number($('dates').value);history.replaceState(null,'','?date='+log[k].asof);render(k)};
+ render(idx<0?log.length-1:idx);
+}
+start();
+</script>
+</body>
+</html>
