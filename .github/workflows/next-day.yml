@@ -1,0 +1,53 @@
+name: A-share next close
+on:
+  schedule:
+    - cron: '37 8 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/next-day.yml', 'next_day.py']
+permissions:
+  contents: write
+concurrency:
+  group: tech-next-close
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the script and last published log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p docs
+          gh api "repos/$GITHUB_REPOSITORY/contents/next_day.py?ref=$GITHUB_SHA" --jq .content | base64 -d > next_day.py
+          gh api "repos/$GITHUB_REPOSITORY/contents/docs/tech.json?ref=main" > original.json
+          jq -r .content original.json | base64 -d > docs/tech.json
+      - name: Verify quote access on deployment without replacing predictions
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 -B - <<'PY'
+          import next_day as n
+          now = n.datetime.now(n.TZ)
+          day = now.date()
+          if now.hour >= 15 and n.trading(day) and n.json.loads(n.LOG.read_text())[-1]['asof'] == str(day):
+              with n.ThreadPoolExecutor(max_workers=4) as pool:
+                  quotes = dict(zip(n.POOL, pool.map(n.prices, n.POOL)))
+              report = n.issue(day, quotes)
+              print('Validated closes:', report['valid'], 'target:', report['target'])
+          PY
+      - name: Check closes and append at most one trading day
+        run: python3 -B next_day.py
+      - name: Publish only the new report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -r .content original.json | base64 -d | cmp -s - docs/tech.json && exit 0
+          day=$(jq -r '.[-1].asof' docs/tech.json)
+          base64 -w0 docs/tech.json > content.b64
+          jq -n --rawfile content content.b64 --arg sha "$(jq -r .sha original.json)" --arg message "Record next session after $day" '{message:$message,branch:"main",sha:$sha,content:$content}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/docs/tech.json" --input - --jq .commit.html_url
