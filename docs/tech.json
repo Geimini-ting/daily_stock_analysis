@@ -1,0 +1,70 @@
+[
+  {
+    "asof": "2026-12-25",
+    "target": "2026-12-28",
+    "valid": 30,
+    "up": 6,
+    "picks": [
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "close": 115.5,
+        "price": 116.15,
+        "pct": 0.56,
+        "score": 72.47,
+        "change": 1.76,
+        "position": 75.5,
+        "volume": 1.09,
+        "gap": 0.66
+      },
+      {
+        "code": "002415",
+        "name": "海康威视",
+        "close": 36.76,
+        "price": 36.84,
+        "pct": 0.22,
+        "score": 66.66,
+        "change": 0.88,
+        "position": 69.6,
+        "volume": 0.94,
+        "gap": 1.32
+      },
+      {
+        "code": "688111",
+        "name": "金山办公",
+        "close": 218.73,
+        "price": 219.4,
+        "pct": 0.31,
+        "score": 65.12,
+        "change": 0.52,
+        "position": 80.5,
+        "volume": 0.72,
+        "gap": 0.9
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "close": 17.98,
+        "price": 18.0,
+        "pct": 0.11,
+        "score": 61.02,
+        "change": 0.78,
+        "position": 44.2,
+        "volume": 1.45,
+        "gap": 0.3
+      },
+      {
+        "code": "300033",
+        "name": "同花顺",
+        "close": 196.4,
+        "price": 196.76,
+        "pct": 0.18,
+        "score": 59.85,
+        "change": 0.72,
+        "position": 40.8,
+        "volume": 1.4,
+        "gap": 0.42
+      }
+    ]
+  }
+]
