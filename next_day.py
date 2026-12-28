@@ -173,25 +173,44 @@ def symbol(code):
     return code if code in INDICES else ('sh' if code.startswith('6') else 'sz') + code
 
 
-def read(url, **kwargs):
-    with urlopen(url+'?'+urlencode(kwargs),timeout=14) as response:
+def read(url, timeout=14, **kwargs):
+    with urlopen(url+'?'+urlencode(kwargs), timeout=timeout) as response:
         return response.read(2000000)
 
 
+def sina(service, **params):
+    endpoints = ['https://'+host+'/quotes_service/api/json_v2.php/'+service
+                 for host in ('vip.stock.finance.sina.com.cn','money.finance.sina.com.cn')]
+    if service=='CN_MarketData.getKLineData':
+        endpoints.append('https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20data=/CN_MarketDataService.getKLineData')
+    for url in endpoints:
+        try:
+            raw = read(url,timeout=8,**params)
+            if b'([' in raw and b'])' in raw:
+                raw = raw[raw.index(b'([')+1:raw.rindex(b'])')+1]
+            items = json.loads(raw)
+            if isinstance(items,list) and items:
+                return items
+        except (OSError,ValueError) as exc:
+            print(service,url.split('/')[2],type(exc).__name__,flush=True)
+    raise ValueError('No valid Sina response for '+service)
+
+
 def prices(c, n=34):
-    b = read('https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20data=/CN_MarketDataService.getKLineData',
-             symbol=symbol(c),scale=240,ma='no',datalen=n)
-    items = json.loads(b[b.index(b'([')+1:b.rindex(b'])')+1])
-    return [(date.fromisoformat(x['day']), *[float(x[k]) for k in ('close','high','low','volume')])
-            for x in reversed(items)]
+    try:
+        items = sina('CN_MarketData.getKLineData',symbol=symbol(c),scale=240,ma='no',datalen=n)
+        return [(date.fromisoformat(x['day']), *[float(x[k]) for k in ('close','high','low','volume')])
+                for x in reversed(items)]
+    except (ValueError,TypeError,KeyError) as exc:
+        print('Missing bars',c,type(exc).__name__,flush=True)
+        return []
 
 
 def flows(c, n=5):
-    b = read('https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_qsfx_zjlrqs',
-             page=1,num=n,sort='opendate',asc=0,daima=symbol(c))
+    items = sina('MoneyFlow.ssl_qsfx_zjlrqs',page=1,num=n,sort='opendate',asc=0,daima=symbol(c))
     keys = ('netamount','ratioamount','trade','r0_ratio','cate_ra')
     return {date.fromisoformat(x['opendate']):tuple(float(x[k]) for k in keys)
-            for x in json.loads(b) if all(x.get(k) not in ('',None,'-') for k in keys)}
+            for x in items if all(x.get(k) not in ('',None,'-') for k in keys)}
 
 
 def disclosures(c, start, end):
