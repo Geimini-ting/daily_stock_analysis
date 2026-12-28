@@ -111,13 +111,21 @@ function render(i){
  $('status').textContent=count?'已核验 '+count+' / 5，差额为实际减预计收盘价。平均绝对涨跌幅误差 '+fixed(mae)+' 个百分点。'+(count<5?'缺失价格待查。':''):'到期后记录实际收盘与估价误差。入选顺序不代表预计涨幅大小。';
 }
 async function start(){
- for(const url of ['https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/tech.json','https://api.github.com/repos/Geimini-ting/daily_stock_analysis/contents/docs/tech.json','./tech.json']){
+ const now = new Date(Date.now()+28800000).toISOString().slice(0,16);
+ const today = now.slice(0,10);
+ const sources = ['./tech.json','https://api.github.com/repos/Geimini-ting/daily_stock_analysis/contents/docs/tech.json','https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/tech.json'];
+ for(const url of sources){
   try{
-   const response=await fetch(url+'?day='+new Date(Date.now()+28800000).toISOString().slice(0,10)+'&v='+Math.floor(Date.now()/300000),{cache:'no-store',signal:AbortSignal.timeout(6000),headers:{Accept:'application/vnd.github.raw+json'}});
+   const local=url.startsWith('.');
+   const response=await fetch(url+'?v='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(4500),headers:local?{}:{Accept:'application/vnd.github.raw+json'}});
    if(!response.ok)continue;
    const list=await response.json();
-   if(!Array.isArray(list)||!list.length||!list.every(r=>r.picks?.length===5&&r.asof<r.target&&r.picks.every(p=>/^\d{6}$/.test(p.code)&&[p.close,p.price,p.pct,p.change,p.volume].every(Number.isFinite))))continue;
-   log=list;fallback=url.startsWith('.');break;
+   if(!Array.isArray(list)||!list.length||!list.every(r=>r.picks?.length===5&&r.asof<r.target&&r.asof<=today&&r.picks.every(p=>/^\d{6}$/.test(p.code)&&[p.close,p.price,p.pct,p.change,p.volume].every(Number.isFinite))))continue;
+   if(!log.length||list.at(-1).asof>=log.at(-1).asof){
+    log=list;
+    fallback=local && now>=log.at(-1).target+'T15:00';
+   }
+   if(now<log.at(-1).target+'T15:00')break;
   }catch{}
  }
  if(!log.length){$('warning').textContent='暂时无法读取数据，请稍后刷新或查看下方逐日记录。';$('status').textContent='暂无可用预测。';return}
