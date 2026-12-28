@@ -73,13 +73,27 @@ def rank(code, rows, d):
                 volume=round(volume,2),gap=round(gap*100,2))
 
 
+def calibrated_price(close, raw):
+    """Retain 1/4 of the original move in cents. On a tie, round away from zero."""
+    start = round(100 * close)
+    delta = round(100 * raw) - start
+    cents = (abs(delta) + 2) // 4
+    return (start + (cents if delta >= 0 else -cents)) / 100
+
+
 def issue(d, quotes):
     picks = [r for c in POOL if (r:=rank(c, quotes.get(c,[]), d))]
     if len(picks) < 25:
         raise ValueError("Fewer than 25 confirmed closes. No new publication.")
     picks.sort(key=lambda x:(-x["score"],x["code"]))
+    # Preserve the original ranking and raw price so the two estimates can be compared.
+    selected = picks[:5]
+    for p in selected:
+        p["rawPrice"] = p["price"]
+        p["price"] = calibrated_price(p["close"], p["rawPrice"])
+        p["pct"] = round(100 * (p["price"] / p["close"] - 1), 2)
     return dict(asof=str(d),target=str(next_day(d)),valid=len(picks),
-                up=sum(x["change"]>0 for x in picks),picks=picks[:5])
+                up=sum(x["change"]>0 for x in picks),picks=selected,method="v2-quarter")
 
 
 def update(log,d,quotes):
