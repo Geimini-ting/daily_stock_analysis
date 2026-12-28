@@ -24,6 +24,8 @@ details{border-top:1px solid var(--line);padding:14px 26px;font-size:14px;color:
 @media(max-width:700px){nav{height:58px}.logo{font-size:16px;gap:6px}.logo svg{width:28px}.links{gap:12px;font-size:13px}.title{margin:21px 0 14px;gap:10px}.title .muted{display:none}select{font-size:13px;padding:7px}.hero{display:block;padding:17px 19px;border-radius:14px}.hero b{font-size:24px}.hero p{font-size:13px}.numbers{margin-top:12px;gap:21px}.numbers b{font-size:20px}.numbers div+div{padding-left:19px}.wave{width:96%}.pad{padding:16px}.grid.head{display:none}.grid{grid-template-columns:20px 1.1fr 1.12fr 1fr;gap:8px 6px;padding:14px 16px}.rank{grid-area:1/1}.company{grid-area:1/2/2/4;display:flex;gap:9px;align-items:center}.grid strong{font-size:17px}.delta{grid-area:1/4;font-size:19px}.price{grid-area:2/2}.estimate{grid-area:2/3}.real{grid-area:2/4}.signal{grid-area:3/2/4/5;padding:0}.signal small{display:inline}.signal small:before{content:'　'}.price,.estimate{text-align:left}.mob{display:block;font-size:12px;font-weight:400;color:var(--muted)}.card>.hint,details{padding:12px 16px}.hint{line-height:1.7}.grid small{font-size:12px}.meta{gap:8px}h1{font-size:23px}h2{font-size:17px}footer{font-size:12px}}
 .diagnosis{font-size:14px;background:#fff7e6;color:#764705;border-radius:12px;line-height:1.65;padding:12px 16px;margin-top:14px}
 #debrief p{margin-top:10px;font-size:14px;color:#425774;max-width:72em}#review{line-height:1.7}#review a{white-space:nowrap}.signal{overflow-wrap:anywhere}
+.audit{padding:20px 26px;background:#f5f9ff;border-top:1px solid var(--line);color:#38526f;font-size:14px}.audit h2{color:var(--ink);font-size:17px}.audit .between{flex-wrap:wrap;gap:4px}.audit .between span,.stats{font-size:13px;color:#536983}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stats>div{padding-left:14px;border-left:2px solid #cbdaf0}.stats>div:first-child{border-color:#1862c7}.stats b{display:block;color:var(--ink);font-size:24px}.stats>div:first-child b{color:var(--blue)}.audit p+p{margin-top:6px}.signal{line-height:1.55}.signal a{display:block;font-size:13px}.company small{font-size:12px}.company em{font-style:normal;font-size:12px;font-weight:550;margin-left:6px}#recap p{margin-top:9px;font-size:14px;line-height:1.7;color:#425774}
+@media(max-width:700px){.stats>div{padding-left:6px}.stats{font-size:11px;gap:3px}.stats b{font-size:19px}.audit{padding:15px}.company{gap:5px}.company em{margin-left:4px}.signal small{display:block}.signal small:before{content:''}.signal a{font-size:12px}}
 </style>
 </head>
 <body>
@@ -39,22 +41,43 @@ details{border-top:1px solid var(--line);padding:14px 26px;font-size:14px;color:
 <div id="review" hidden></div>
 <div class="diagnosis" id="note" hidden></div>
 <section class="card">
-<div class="pad"><h2>隔日候选 5 只</h2><p class="hint">按固定池内量价强度排序，排名不代表上涨概率。红涨绿跌，点名称查看日线。</p></div>
-<div class="grid head"><span>序</span><span>名称 / 代码</span><span class="right">基准收盘</span><span class="right">预计收盘</span><span class="right">预计涨跌</span><span class="signal">入选依据</span><span class="right">实际收盘</span></div>
+<div class="pad"><h2 id="headline">隔日候选 5 只</h2><p class="hint" id="intro"></p></div>
+<div class="grid head"><span>序</span><span>名称 / 代码</span><span class="right">基准收盘</span><span class="right">参考收盘</span><span class="right">参考涨跌</span><span class="signal">入选依据</span><span class="right">实际收盘</span></div>
 <div id="rows"></div>
 <p class="hint" id="status">正在读取记录…</p>
-<details><summary>怎么选股、估价和复盘</summary>
-<p>从固定的 30 只沪深科技及金融科技股中筛选。至少有 25 只具备当日完整收盘价和足够日线才发新一期。停牌、无成交、全天同价或数据异常的股票不入选。只预测下一个交易日，周末和节假日顺延。</p>
-<p>评分由收盘在当日高低区间的位置（35 分）、当日涨跌（25 分）、较前五日均量的成交量（20 分）和较五日均价的偏离（20 分）组成。分数仅用于池内排序，未经概率校准。弱市中排名靠前也可能下跌。</p>
-<p>原规则以近 20 个交易日涨跌幅绝对值的中位数衡量波动，乘以（评分 − 50）÷ 50，估算涨跌幅上限为 ±1.5%。预计收盘价四舍五入到分后再计算展示的涨跌幅，实际波动可能更大。12 月 28 日起，新版保留原排序，将原估价与基准收盘的价差缩至四分之一，按分四舍五入。原估价同时存入逐日记录，历史预测不作改写。未单独调整除息和公告冲击。</p>
-<p>只按指定交易日收盘价核验。收盘高于基准计为上涨，平盘不算上涨，缺价待查。五只股票可能同涨同跌。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/next_day.py">筛选规则与股票池 ↗</a></p>
+<div class="audit" id="audit" hidden>
+ <div class="between"><h2>隔日看涨命中率</h2><span>历史回放 · 45 个交易日</span></div>
+ <div class="stats">
+ <div>方向版 <b>48.00%</b>108 / 225</div><div>原量价版 <b>45.33%</b>102 / 225</div><div>固定池 <b>43.33%</b>585 / 1,350</div>
+ </div>
+ <p>比原版多命中 6 次。45 天里有 12 天至少 4 只上涨，6 天全错，尚未达到 80%。</p>
+ <p id="forward"></p>
+</div>
+<details id="evidence"><summary>哪些信号有帮助？</summary>
+<p>以次日未复权收盘高于当日收盘为命中。每天固定选 5 只，平盘不命中，未到期或缺价待核验。计算的是入选后上涨的比例，不衡量其余股票的下跌预测。</p>
+<p>2026 年 6 月 8 日至 10 月 22 日，按时间分三段、两轮比较 13 组规则。选定组合在开发期命中 229 / 460，原版 225 / 460。固定规则后，按 10 月 26 日至 12 月 25 日的目标日复算，三个连续 15 日的命中率为 45.33%、52.00%、46.67%，原版为 40.00%、54.67%、41.33%。</p>
+<p>分别去掉资金、大盘、板块、公告后，命中数依次为 105、106、106、108，完整规则为 108。各项差异不能相加。公告标题信号稀少，未显示净增益。弱市中方向版 57 / 120，原版 56 / 120。</p>
+<p>按连续 5 个交易日为一组，对新旧每日命中率差做 10,000 次分组重采样。差值的 95% 区间约 −1.33 至 +6.67 个百分点，仍包含 0。只有 9 组，历史曾复用，固定池有幸存者偏差，资金和公告可能修订。数据未单独校正除权除息。不能据此确认稳定改善。</p></details>
+<details><summary>方向版怎么选股、估价和复盘</summary>
+<p>收盘后从 30 只沪深科技与金融科技股中筛选，至少 25 只有足够日线、资金与公告数据，且新浪和腾讯的当日收盘价一致才发布。停牌、无成交或当日同价不入选。按北京时间 16:30 截断公告，下一交易日 15:00 核对收盘。只看相对排名，分数不代表上涨概率。</p>
+<p>量价强度权重 6，资金 3，大盘风险 2，板块轮动 2，公告事件 3。前四项使用池内相对排名。资金用新浪当日和三日净流入率、超大单占比。资金统计时点可能早于收盘集合竞价，不用该接口的价格替代正式收盘。</p>
+<p>沪深 300 和创业板指的单日与五日涨跌有至少三项为负，或候选池不足四成上涨时，优先控制最近 20 日的下行波动。轮动看 8 个自定义分组中其余股票最近三日相对前三日的涨速变化，再扣除池内均值。小分组容易受一只股票影响。</p>
+<p>消息项按东方财富公告展示时间，读取此前 72 小时的标题。业绩预增、重大合同等加分，减持计划、预亏等减分，其他中性。行业新闻另做背景核对，未把今天的报道回填历史。无完整新闻情绪库。</p>
+<p>方向版对入选五只均作看涨判断。参考价沿用原始量价公式，以 20 日绝对涨跌幅中位数乘以（量价分 − 50）÷ 50，上下限 ±1.5%。它独立于方向排名，不参与方向计分。12 月 28 日早版曾把价差缩至四分之一，仅保留作对照。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/next_day.py">代码与回放规则 ↗</a></p>
 </details>
-<details><summary>历史回放与风险</summary><p>12 月 28 日调整前，用 2026 年 1 月 15 日至 8 月 27 日的 150 个交易日比较原规则、反转、低波动及分组限额等选法。原规则上涨比例最高（50.4%），保留排序。随后留出的 8 月 28 日至 11 月 27 日共 60 个交易日，入选 300 次，上涨 135 次（45%），全池 716 / 1,800（39.8%）。</p><p>按腾讯证券日线逐日回放，上述 300 次的平均绝对涨跌幅误差，原估价 2.92、新估价 2.75、假设平盘 2.73 个百分点。误差按实际与预计收盘价之差的绝对值除以基准价计算。新版仍未超越平盘基准，方向命中率不因缩小价差而提高。固定池存在幸存者偏差，回放不能代替前瞻核验。</p><p>首期上线时用相同规则回放 2026 年 11 月 30 日至 12 月 25 日的 20 个目标交易日，100 个入选席位中有 44 个上涨，同期全池为 260 / 600（43.3%）。入选后平均涨跌幅为 −0.22%。按 Stock Analysis 未复权日线重算，量能口径可能与日常数据有细微差异。样本短且已复用，尚无可靠证据说明策略具备稳定优势。</p></details>
+<details><summary>存档 · 旧量价版的历史回放</summary><p>12 月 28 日调整前，用 2026 年 1 月 15 日至 8 月 27 日的 150 个交易日比较原规则、反转、低波动及分组限额等选法。原规则上涨比例最高（50.4%），保留排序。随后留出的 8 月 28 日至 11 月 27 日共 60 个交易日，入选 300 次，上涨 135 次（45%），全池 716 / 1,800（39.8%）。</p><p>按腾讯证券日线逐日回放，上述 300 次的平均绝对涨跌幅误差，原估价 2.92、新估价 2.75、假设平盘 2.73 个百分点。误差按实际与预计收盘价之差的绝对值除以基准价计算。新版仍未超越平盘基准，方向命中率不因缩小价差而提高。固定池存在幸存者偏差，回放不能代替前瞻核验。</p><p>首期上线时用相同规则回放 2026 年 11 月 30 日至 12 月 25 日的 20 个目标交易日，100 个入选席位中有 44 个上涨，同期全池为 260 / 600（43.3%）。入选后平均涨跌幅为 −0.22%。按 Stock Analysis 未复权日线重算，量能口径可能与日常数据有细微差异。样本短且已复用，尚无可靠证据说明策略具备稳定优势。</p></details>
+</section>
+<section class="card pad" id="recap" hidden>
+<h2>12 月 28 日 · 为什么关注这五只</h2>
+<p>中科曙光净流入约 0.44 亿元，近三日净流入率均值降至 +0.47%，但同组涨速落后。东方财富收在当日区间的 73% 位置，近三日净流入率均值 +4.16%，今天只有 +0.39%。宁德时代涨 1.20%，量能略高于近五日均量，但电力与自动化组偏弱。</p>
+<p>光迅科技、沪电股份的同组股票相对提速。前者今天涨 2.48%，后者净流入率 +2.11%，两者量能却仅为前五日均量的 0.88 和 0.69 倍，反弹可能缺乏跟进。</p>
+<p><a href="https://www.stats.gov.cn/sj/sjjd/202612/t20261227_1966159.html">国家统计局 12 月 27 日数据 ↗</a> 显示，前 11 个月电子电路、光电子器件制造利润同比分别增长 97.2%、74.5%。这些行业数据不等同于公司订单。<a href="https://finance.sina.com.cn/tob/2026-12-28/doc-inkfsnqi0208349.shtml">今日收盘 ↗</a> 光纤和电池走强，但两市成交额减少 919 亿元。五只均未触发公告加减分。</p>
+<p>本期沪电股份替换中际旭创，保留其余四只并重新排序。<a href="?date=2026-12-28&amp;version=v2">对照当日原版 →</a></p>
 </section>
 <section class="card pad" id="debrief" hidden>
 <h2>12 月 28 日复盘 · 5 只全部下跌</h2>
 <p>等权平均 −2.09%，同期 30 只股票平均 −0.85%。按腾讯证券开盘价拆分，低开拖累约 0.68 个百分点，开盘后再拖累约 1.40 个百分点。平均绝对预测误差为 2.36 个百分点。</p>
-<p>周五仅 6 / 30 上涨，原规则仍把当日强势外推到周一。中芯国际和金山办公合计贡献了约 76% 的等权跌幅。东方财富与同花顺同属金融科技，风险有重叠。仅凭行情不能确定单一原因。</p>
+<p>周五仅 6 / 30 上涨，原规则仍把当日强势外推到周一。中芯国际和金山办公合计贡献了约 76% 的等权跌幅。东方财富与同花顺同属金融科技，风险有重叠。周五中芯国际与金山办公的净流入率都超过 17%，周一均转为净流出。强势和资金流入都未能延续。用方向版回放周五仍为 0 / 5，不能将单次复盘当作改善证据。</p>
 <p><a href="?date=2026-12-25">逐只对照上周五的预测 →</a></p>
 </section>
 </main>
@@ -66,10 +89,22 @@ function node(parent,tag,cls,text){
  const el=document.createElement(tag);el.className=cls;el.textContent=text??'';parent.append(el);return el;
 }
 const weekdays='日一二三四五六';
-function render(i){
- const r=log[i],found=log.flatMap(x=>x.results||[]).filter(x=>x.date===r.target).at(-1);
- const actual=found?.actual||[], count=actual.filter(x=>x>0).length, hits=actual.filter((x,j)=>x>r.picks[j].close).length;
- $('dates').value=i;$('from').textContent=r.asof+' 收盘后预测';
+const modern=r=>r?.method==='direction-v3', active=r=>r.direction||r;
+function settled(r){
+ const x=log.flatMap(k=>k.results||[]).filter(s=>s.date===r.target).at(-1);
+ if(!x||new Date(Date.now()+28800000).toISOString().slice(0,16)<r.target+'T15:00')return [];
+ if(x.byCode)return r.picks.map(p=>x.byCode[p.code]||null);
+ return modern(r)?[]:x.actual||[];
+}
+function render(i,early=false){
+ const base=log[i],r=early?base:active(base),dir=modern(r),actual=settled(r), count=actual.filter(x=>x>0).length, hits=actual.filter((x,j)=>x>r.picks[j].close).length;
+ $('dates').value=String(i)+(early?'-v2':'');
+ $('headline').textContent=dir?'看涨候选 · 方向版':'隔日候选 · 旧量价版';
+ $('intro').textContent=dir?'五只均预测收涨，按方向得分排列。参考价格独立计算，不用于判断方向是否命中。':'历史原始预测按量价强度排列，红涨绿跌。';
+ $('recap').hidden=!(dir&&r.asof==='2026-12-28');$('audit').hidden=!dir;
+ const due=log.map(active).filter(modern).map(x=>[x,settled(x)]).filter(([,a])=>a.filter(v=>v>0).length===5);
+ const wins=due.reduce((s,[x,a])=>s+a.filter((v,j)=>v>x.picks[j].close).length,0);
+ $('forward').textContent=due.length?'方向版实际记录 · 完整核验 '+due.length+' 期，上涨 '+wins+' / '+(5*due.length)+' 只。':'方向版实际记录 · 尚无完整到期结果。';$('from').textContent=r.asof+' 收盘后预测';
  $('to').textContent=r.target+' 周'+weekdays[new Date(r.target+'T12:00:00Z').getUTCDay()]+' 收盘';
  $('coverage').textContent=r.valid+' / 30';$('breadth').textContent=r.up+' 只';
  $('hits').textContent=count?hits+' / '+count:'待核验';
@@ -79,12 +114,14 @@ function render(i){
  const revised=r.method==='v2-quarter';
  $('debrief').hidden=!(r.asof==='2026-12-28'||(r.asof==='2026-12-25'&&count===5));
  const risk=r.up/r.valid<0.4?'池内上涨不足四成，弱市中前五也可能同时下跌。':'';
- const special=r.asof==='2026-12-28'?'光迅科技与中际旭创均受光通信板块影响，成交量分别为前五日均量的 0.88 和 0.91 倍。':'';
- const tip=[revised?'估价已收窄至原价差的 ¼。':'',risk,special].filter(Boolean).join(' ');
+ const special=revised&&r.asof==='2026-12-28'?'光迅科技与中际旭创均受光通信板块影响，成交量分别为前五日均量的 0.88 和 0.91 倍。':'';
+ const context=dir?'沪深 300 '+pct(r.indices[0])+'，创业板指 '+pct(r.indices[2])+'。'+(r.weak?'倾向下行波动较小的股票。':''):'';
+ const compare=revised&&base.direction?' 此为较早版本，可在上方切换方向版。':'';
+ const tip=[revised?'本版仅调整估价，保留原价差的 ¼。'+compare:'',context,risk,special].filter(Boolean).join(' ');
  $('note').textContent=tip;$('note').hidden=!tip;
  $('rows').replaceChildren();$('review').replaceChildren();$('review').hidden=i===0;
  if(i>0){
-  const last=log[i-1], check=log.flatMap(x=>x.results||[]).filter(x=>x.date===last.target).at(-1)?.actual||[];
+  const last=active(log[i-1]), check=settled(last);
   const n=check.filter(x=>x>0).length, h=check.filter((x,k)=>x>last.picks[k].close).length;
   const stats=last.picks.map((p,k)=>check[k]>0?[(check[k]/p.close-1)*100,Math.abs(check[k]-p.price)/p.close*100]:null).filter(Boolean);
   const avg=j=>stats.reduce((v,x)=>v+x[j],0)/stats.length;
@@ -96,14 +133,19 @@ function render(i){
   node(row,'div','rank','0'+(j+1));
   const company=node(row,'div','company'),link=node(company,'a','');
   link.href='https://stockanalysis.com/quote/'+(p.code.startsWith('6')?'sha':'she')+'/'+p.code+'/history/';link.target='_blank';link.rel='noopener';
-  node(link,'strong','',p.name);node(company,'small','',p.code);
+  node(link,'strong','',p.name);const code=node(company,'small','',p.code);if(dir)node(code,'em','pos','看涨');
   function price(cls,label,value){const e=node(row,'div',cls);node(e,'span','mob',label);e.append(value);return e}
-  price('price','基准收盘',fixed(p.close));price('estimate','预计收盘',fixed(p.price));
+  price('price','基准收盘',fixed(p.close));price('estimate','参考收盘',fixed(p.price));
   const delta=node(row,'div','delta '+sign(p.pct));
   node(node(delta,'span','bar'),'i','').style.width=Math.min(100,Math.abs(p.pct)/1.5*100)+'%';
   delta.append(pct(p.pct));
-  const signal=node(row,'div','signal','当日 '+pct(p.change));
-  node(signal,'small','','成交量 / 均量 '+fixed(p.volume)+' 倍');
+  const signal=node(row,'div','signal','当日 '+pct(p.change)+' · '+fixed(p.volume)+' 倍量');
+  if(dir){
+   const fund=node(signal,'a','','净流入率 '+pct(p.flow));
+   fund.href='https://vip.stock.finance.sina.com.cn/moneyflow/individual_stock.php?symbol='+(p.code.startsWith('6')?'sh':'sz')+p.code;
+   fund.target='_blank';fund.rel='noopener';
+   node(signal,'small','',p.group+' · '+(p.rotation>0?'相对提速':p.rotation<0?'相对放缓':'持平')+(p.event>0?' · 公告加分':p.event<0?' · 公告减分':''));
+  }
   const a=actual[j], real=price('real '+(a?sign(a-p.close):'muted'),'实际收盘',a?fixed(a):expired?'待查':'—');
   if(a){node(real,'small',sign(a-p.close),pct(100*(a/p.close-1)));node(real,'small','muted','差 '+(a>p.price?'+':'')+fixed(a-p.price)+' 元')}
  });
@@ -121,18 +163,21 @@ async function start(){
    if(!response.ok)continue;
    const list=await response.json();
    if(!Array.isArray(list)||!list.length||!list.every(r=>r.picks?.length===5&&r.asof<r.target&&r.asof<=today&&r.picks.every(p=>/^\d{6}$/.test(p.code)&&[p.close,p.price,p.pct,p.change,p.volume].every(Number.isFinite))))continue;
-   if(!log.length||list.at(-1).asof>=log.at(-1).asof){
+   if(!log.length||list.at(-1).asof>log.at(-1).asof||(list.at(-1).asof===log.at(-1).asof&&(!log.at(-1).direction||list.at(-1).direction))){
     log=list;
     fallback=local && now>=log.at(-1).target+'T15:00';
    }
-   if(now<log.at(-1).target+'T15:00')break;
+   if(now<log.at(-1).target+'T15:00' && !(log.at(-1).asof==='2026-12-28'&&!log.at(-1).direction))break;
   }catch{}
  }
  if(!log.length){$('warning').textContent='暂时无法读取数据，请稍后刷新或查看下方逐日记录。';$('status').textContent='暂无可用预测。';return}
- log.forEach((r,i)=>$('dates').prepend(new Option(r.asof,i)));
- const day=new URLSearchParams(location.search).get('date'), idx=log.findIndex(r=>r.asof===day);
- $('dates').onchange=()=>{const k=Number($('dates').value);history.replaceState(null,'','?date='+log[k].asof);render(k)};
- render(idx<0?log.length-1:idx);
+ log.forEach((r,i)=>{
+  if(r.direction)$('dates').prepend(new Option(r.asof+' · 原版',i+'-v2'));
+  $('dates').prepend(new Option(r.asof+(modern(active(r))?' · 方向版':''),i));
+ });
+ const params=new URLSearchParams(location.search),idx=log.findIndex(r=>r.asof===params.get('date'));
+ $('dates').onchange=()=>{const [v,ver]=$('dates').value.split('-'),k=Number(v);history.replaceState(null,'','?date='+log[k].asof+(ver?'&version=v2':''));render(k,!!ver)};
+ render(idx<0?log.length-1:idx,Boolean(log[idx]?.direction&&params.get('version')==='v2'));
 }
 start();
 </script>
