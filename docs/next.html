@@ -22,6 +22,8 @@ small,.muted,.hint,footer{font-size:13px;color:var(--muted)}select{font:inherit;
 details{border-top:1px solid var(--line);padding:14px 26px;font-size:14px;color:#465e78}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin-top:10px;max-width:72em}footer{display:flex;flex-wrap:wrap;gap:12px;padding:22px 0 30px}.card>.hint{margin:0;padding:14px 26px;border-top:1px solid var(--line)}[hidden]{display:none!important}
 @media(max-width:880px){.grid{padding:15px;grid-template-columns:24px 1.3fr 1fr 1fr 1fr 1.5fr .92fr;gap:8px}.bar{display:none}.hero{padding:20px}.numbers{gap:16px}.numbers div+div{padding-left:16px}.signal{padding-left:4px}.grid strong,.delta,.estimate,.price,.real{font-size:15px}}
 @media(max-width:700px){nav{height:58px}.logo{font-size:16px;gap:6px}.logo svg{width:28px}.links{gap:12px;font-size:13px}.title{margin:21px 0 14px;gap:10px}.title .muted{display:none}select{font-size:13px;padding:7px}.hero{display:block;padding:17px 19px;border-radius:14px}.hero b{font-size:24px}.hero p{font-size:13px}.numbers{margin-top:12px;gap:21px}.numbers b{font-size:20px}.numbers div+div{padding-left:19px}.wave{width:96%}.pad{padding:16px}.grid.head{display:none}.grid{grid-template-columns:20px 1.1fr 1.12fr 1fr;gap:8px 6px;padding:14px 16px}.rank{grid-area:1/1}.company{grid-area:1/2/2/4;display:flex;gap:9px;align-items:center}.grid strong{font-size:17px}.delta{grid-area:1/4;font-size:19px}.price{grid-area:2/2}.estimate{grid-area:2/3}.real{grid-area:2/4}.signal{grid-area:3/2/4/5;padding:0}.signal small{display:inline}.signal small:before{content:'　'}.price,.estimate{text-align:left}.mob{display:block;font-size:12px;font-weight:400;color:var(--muted)}.card>.hint,details{padding:12px 16px}.hint{line-height:1.7}.grid small{font-size:12px}.meta{gap:8px}h1{font-size:23px}h2{font-size:17px}footer{font-size:12px}}
+.diagnosis{font-size:14px;background:#fff7e6;color:#764705;border-radius:12px;line-height:1.65;padding:12px 16px;margin-top:14px}
+#debrief p{margin-top:10px;font-size:14px;color:#425774;max-width:72em}#review{line-height:1.7}#review a{white-space:nowrap}.signal{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -35,18 +37,25 @@ details{border-top:1px solid var(--line);padding:14px 26px;font-size:14px;color:
 </section>
 <p role="status" id="warning" class="notice"></p>
 <div id="review" hidden></div>
+<div class="diagnosis" id="note" hidden></div>
 <section class="card">
-<div class="pad"><h2>隔日候选 5 只</h2><p class="hint">按量价强弱排序。预计涨跌幅从基准收盘价算起，红涨绿跌。点击股票名称查看日线。</p></div>
+<div class="pad"><h2>隔日候选 5 只</h2><p class="hint">按固定池内量价强度排序，排名不代表上涨概率。红涨绿跌，点名称查看日线。</p></div>
 <div class="grid head"><span>序</span><span>名称 / 代码</span><span class="right">基准收盘</span><span class="right">预计收盘</span><span class="right">预计涨跌</span><span class="signal">入选依据</span><span class="right">实际收盘</span></div>
 <div id="rows"></div>
 <p class="hint" id="status">正在读取记录…</p>
 <details><summary>怎么选股、估价和复盘</summary>
 <p>从固定的 30 只沪深科技及金融科技股中筛选。至少有 25 只具备当日完整收盘价和足够日线才发新一期。停牌、无成交、全天同价或数据异常的股票不入选。只预测下一个交易日，周末和节假日顺延。</p>
 <p>评分由收盘在当日高低区间的位置（35 分）、当日涨跌（25 分）、较前五日均量的成交量（20 分）和较五日均价的偏离（20 分）组成。分数仅用于池内排序，未经概率校准。弱市中排名靠前也可能下跌。</p>
-<p>以近 20 次日涨跌幅绝对值的中位数衡量波动，乘以（评分 − 50）÷ 50，估算涨跌幅上限为 ±1.5%。预计收盘价四舍五入到分后再计算展示的涨跌幅，实际波动可能更大。未单独调整除息和公告冲击。</p>
+<p>原规则以近 20 个交易日涨跌幅绝对值的中位数衡量波动，乘以（评分 − 50）÷ 50，估算涨跌幅上限为 ±1.5%。预计收盘价四舍五入到分后再计算展示的涨跌幅，实际波动可能更大。12 月 28 日起，新版保留原排序，将原估价与基准收盘的价差缩至四分之一，按分四舍五入。原估价同时存入逐日记录，历史预测不作改写。未单独调整除息和公告冲击。</p>
 <p>只按指定交易日收盘价核验。收盘高于基准计为上涨，平盘不算上涨，缺价待查。五只股票可能同涨同跌。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/next_day.py">筛选规则与股票池 ↗</a></p>
 </details>
-<details><summary>历史回放与风险</summary><p>首期上线时用相同规则回放 2026 年 11 月 30 日至 12 月 25 日的 20 个目标交易日，100 个入选席位中有 44 个上涨，同期全池为 260 / 600（43.3%）。入选后平均涨跌幅为 −0.22%。按 Stock Analysis 未复权日线重算，量能口径可能与日常数据有细微差异。样本短且已复用，尚无可靠证据说明策略具备稳定优势。</p></details>
+<details><summary>历史回放与风险</summary><p>12 月 28 日调整前，用 2026 年 1 月 15 日至 8 月 27 日的 150 个交易日比较原规则、反转、低波动及分组限额等选法。原规则上涨比例最高（50.4%），保留排序。随后留出的 8 月 28 日至 11 月 27 日共 60 个交易日，入选 300 次，上涨 135 次（45%），全池 716 / 1,800（39.8%）。</p><p>按腾讯证券日线逐日回放，上述 300 次的平均绝对涨跌幅误差，原估价 2.92、新估价 2.75、假设平盘 2.73 个百分点。误差按实际与预计收盘价之差的绝对值除以基准价计算。新版仍未超越平盘基准，方向命中率不因缩小价差而提高。固定池存在幸存者偏差，回放不能代替前瞻核验。</p><p>首期上线时用相同规则回放 2026 年 11 月 30 日至 12 月 25 日的 20 个目标交易日，100 个入选席位中有 44 个上涨，同期全池为 260 / 600（43.3%）。入选后平均涨跌幅为 −0.22%。按 Stock Analysis 未复权日线重算，量能口径可能与日常数据有细微差异。样本短且已复用，尚无可靠证据说明策略具备稳定优势。</p></details>
+</section>
+<section class="card pad" id="debrief" hidden>
+<h2>12 月 28 日复盘 · 5 只全部下跌</h2>
+<p>等权平均 −2.09%，同期 30 只股票平均 −0.85%。按腾讯证券开盘价拆分，低开拖累约 0.68 个百分点，开盘后再拖累约 1.40 个百分点。平均绝对预测误差为 2.36 个百分点。</p>
+<p>周五仅 6 / 30 上涨，原规则仍把当日强势外推到周一。中芯国际和金山办公合计贡献了约 76% 的等权跌幅。东方财富与同花顺同属金融科技，风险有重叠。仅凭行情不能确定单一原因。</p>
+<p><a href="?date=2026-12-25">逐只对照上周五的预测 →</a></p>
 </section>
 </main>
 <footer><span>潮汐研究室 · 仅供研究，低置信度</span><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/docs/tech.json">查看逐日记录 ↗</a></footer>
@@ -67,11 +76,19 @@ function render(i){
  const now=new Date(Date.now()+28800000).toISOString().slice(0,16);
  const expired=now>=r.target+'T15:00';
  $('warning').textContent=[fallback?'在线记录暂时无法核对，显示站内快照。':'',expired&&i===log.length-1?'本期已到期，等待新的盘后记录。':''].join(' ').trim();
+ const revised=r.method==='v2-quarter';
+ $('debrief').hidden=!(r.asof==='2026-12-28'||(r.asof==='2026-12-25'&&count===5));
+ const risk=r.up/r.valid<0.4?'池内上涨不足四成，弱市中前五也可能同时下跌。':'';
+ const special=r.asof==='2026-12-28'?'光迅科技与中际旭创均受光通信板块影响，成交量分别为前五日均量的 0.88 和 0.91 倍。':'';
+ const tip=[revised?'估价已收窄至原价差的 ¼。':'',risk,special].filter(Boolean).join(' ');
+ $('note').textContent=tip;$('note').hidden=!tip;
  $('rows').replaceChildren();$('review').replaceChildren();$('review').hidden=i===0;
  if(i>0){
   const last=log[i-1], check=log.flatMap(x=>x.results||[]).filter(x=>x.date===last.target).at(-1)?.actual||[];
   const n=check.filter(x=>x>0).length, h=check.filter((x,k)=>x>last.picks[k].close).length;
-  node($('review'),'span','',last.target+' 复盘　'+(n?h+' 只上涨，已核验 '+n+' / 5':'待核验')+'　');
+  const stats=last.picks.map((p,k)=>check[k]>0?[(check[k]/p.close-1)*100,Math.abs(check[k]-p.price)/p.close*100]:null).filter(Boolean);
+  const avg=j=>stats.reduce((v,x)=>v+x[j],0)/stats.length;
+  node($('review'),'span','',last.target+' 复盘　'+(n?h+' / '+n+' 上涨 · 等权 '+pct(avg(0))+' · 平均绝对误差 '+fixed(avg(1))+' 个百分点'+(n<5?'（有缺价）':''):'待核验')+'　');
   node($('review'),'a','','查看上期 →').href='?date='+last.asof;
  }
  r.picks.forEach((p,j)=>{
@@ -86,17 +103,17 @@ function render(i){
   node(node(delta,'span','bar'),'i','').style.width=Math.min(100,Math.abs(p.pct)/1.5*100)+'%';
   delta.append(pct(p.pct));
   const signal=node(row,'div','signal','当日 '+pct(p.change));
-  node(signal,'small','',p.volume>=1?'成交量为均量 '+fixed(p.volume)+' 倍':'收盘位置 '+p.position+'%');
+  node(signal,'small','','成交量 / 均量 '+fixed(p.volume)+' 倍');
   const a=actual[j], real=price('real '+(a?sign(a-p.close):'muted'),'实际收盘',a?fixed(a):expired?'待查':'—');
-  if(a)node(real,'small',sign(a-p.close),pct(100*(a/p.close-1)));
+  if(a){node(real,'small',sign(a-p.close),pct(100*(a/p.close-1)));node(real,'small','muted','差 '+(a>p.price?'+':'')+fixed(a-p.price)+' 元')}
  });
  const mae=count?actual.reduce((s,a,k)=>s+(a?Math.abs((a-r.picks[k].price)/r.picks[k].close*100):0),0)/count:0;
- $('status').textContent=count?'已核验 '+count+' / 5，平均绝对涨跌幅误差 '+fixed(mae)+' 个百分点。'+(count<5?'缺失价格待查。':''):'到期后记录实际收盘与估价误差。入选顺序不代表预计涨幅大小。';
+ $('status').textContent=count?'已核验 '+count+' / 5，差额为实际减预计收盘价。平均绝对涨跌幅误差 '+fixed(mae)+' 个百分点。'+(count<5?'缺失价格待查。':''):'到期后记录实际收盘与估价误差。入选顺序不代表预计涨幅大小。';
 }
 async function start(){
  for(const url of ['https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/tech.json','https://api.github.com/repos/Geimini-ting/daily_stock_analysis/contents/docs/tech.json','./tech.json']){
   try{
-   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(6000),headers:{Accept:'application/vnd.github.raw+json'}});
+   const response=await fetch(url+'?day='+new Date(Date.now()+28800000).toISOString().slice(0,10)+'&v='+Math.floor(Date.now()/300000),{cache:'no-store',signal:AbortSignal.timeout(6000),headers:{Accept:'application/vnd.github.raw+json'}});
    if(!response.ok)continue;
    const list=await response.json();
    if(!Array.isArray(list)||!list.length||!list.every(r=>r.picks?.length===5&&r.asof<r.target&&r.picks.every(p=>/^\d{6}$/.test(p.code)&&[p.close,p.price,p.pct,p.change,p.volume].every(Number.isFinite))))continue;
