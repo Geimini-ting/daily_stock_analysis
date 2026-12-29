@@ -203,12 +203,207 @@ dialog[open]{animation:slide .18s ease-out}dialog::backdrop{background:#041b3070
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,.hero{background:white;color:#123}.tools,.bar,#wave,#markets,.search,footer,button.star{display:none!important}main.wrap{margin:0}.hero .wrap{padding:0 0 18px}.meta,.date,.date select,#tag{color:#123}.box{box-shadow:none}tr,.leader{break-inside:avoid}body{background:white}}
 
-.steps>div{padding:22px 24px}.steps .row,.track .row{justify-content:space-between}.steps h3{margin:16px 0}.steps p .row{margin:6px 0;font-variant-numeric:tabular-nums}.steps p .row b{min-width:40px;font-weight:550}.steps button,.track button{color:var(--accent);font-weight:560}.explainer>.titlebar{padding:0 0 12px}.track{padding:17px 0;border-top:1px solid var(--line)}.track .row{flex-wrap:wrap}.track small{font-size:12px}.track progress{appearance:none;display:block;border:0;height:7px;overflow:hidden;border-radius:10px;width:100%;margin:12px 0;background:var(--line);color:var(--accent)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--accent);border-radius:10px}progress::-moz-progress-bar{background:var(--accent)}
-@media(max-width:970px){nav.row{gap:22px;margin-left:28px}.steps>div{padding:16px 12px}.steps p .row{gap:4px;font-size:12px}}
-@media(max-width:810px){.steps{grid-template-columns:1fr}.steps>div{padding:16px 18px}.steps p .row{font-size:14px}.steps h3{margin:8px 0}nav.row{gap:13px;margin-left:18px}.tools .icon{width:30px}#export{margin-left:2px}}
+@media(max-width:970px){nav.row{gap:22px;margin-left:28px}}
+@media(max-width:810px){nav.row{gap:13px;margin-left:18px}.tools .icon{width:30px}#export{margin-left:2px}}
 @media(max-width:720px){nav.row{margin:0;gap:0}nav a{font-size:13px}.lead-name{max-width:100%}.meta:has(#scope) .date{margin-right:calc(100% - 215px)}.meta:has(#scope) span:last-child,.meta:has(#scope) i:last-of-type{display:inline}.meta:has(#scope){gap:7px}}
 @media(max-width:360px){.meta:has(#scope) .date{margin-right:calc(100% - 215px)}.meta:has(#scope){font-size:11px}}
 
 @media(min-width:721px) and (max-width:800px){nav.row{gap:16px;margin-left:24px}nav a{font-size:14px}.brand{font-size:17px}.brand img{width:30px}#export{padding-inline:7px}}
 @media(min-width:541px) and (max-width:850px){.leader:after{background-size:47% auto;background-position:right bottom}.leader .lead-target{background:var(--card);padding-right:4px;border-radius:2px}}
-@media(max-width:540px){.picks th.price button{min-height:34px}.picks th{padding-block:5px}.picks .star{height:40px}.titlebar h2{font-size:17px}.matrix th{font-size:11px}.matrix td small{font-size:10px}.steps .row{font-size:13px}}
+@media(max-width:540px){.picks th.price button{min-height:34px}.picks th{padding-block:5px}.picks .star{height:40px}.titlebar h2{font-size:17px}.matrix th{font-size:11px}.matrix td small{font-size:10px}}
+/* Daily report and track record */
+:root{--hit:#0a9b89;--miss:#ea8169;--right:#007e70;--wrong:#b04226;--peach:#fff0eb;--gain:#fff0ee;--loss:#def6ef}
+[data-theme=dark]{--right:#59e3c8;--wrong:#ffac98;--peach:#502f2b;--gain:#462b34;--loss:#123d38}
+nav a{white-space:nowrap}
+body:is([data-page=daily],[data-page=history]) .hero .wrap{padding:26px 0 91px}
+body:is([data-page=daily],[data-page=history]) h1{font-size:34px}
+body:is([data-page=daily],[data-page=history]) .meta{gap:12px;margin-top:10px}
+body:is([data-page=daily],[data-page=history]) h2{font-size:19px;letter-spacing:.01em}
+.reportHead{justify-content:space-between;gap:6px}.reportHead a{font-size:13px;white-space:nowrap}
+.reportHead small{font-size:12.5px}
+.dailyStats{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}
+.dayStat{display:flex;align-items:flex-start;gap:16px;border-right:1px solid var(--line);padding-left:clamp(20px,2.6vw,44px)}
+.dayStat:last-child{border:0}.dayStat .symbol{border-radius:13px;width:43px;height:43px;background:var(--fill);display:grid;place-items:center;color:var(--ink)}
+.neutral{--ink:var(--muted);--fill:var(--wash)}.alert{--ink:var(--amber);--fill:var(--sand)}
+.dayStat div>span{color:var(--muted);font-size:14px;font-weight:540}
+.dayStat strong{display:block;font-size:32px;letter-spacing:-1px;line-height:1.3;margin:1px 0 4px;font-weight:660}
+.dayStat strong small{font-size:14px;font-weight:500;margin-left:7px}
+.dayGrid{display:grid;grid-template-columns:minmax(0,2.24fr) minmax(305px,1fr);gap:18px;margin:18px 0}
+.heat,.calendarList,.settlements,.verdict,.issues,.otherGroups{padding:21px 25px}
+.heat,.calendarList{display:flex;flex-direction:column}
+.switch{gap:2px;padding:3px;background:var(--wash);border:1px solid var(--line);border-radius:10px}
+.switch button{padding:5px 15px;font-size:13px;color:var(--muted);font-weight:540;border-radius:7px;min-width:60px}
+.switch button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 4px #051d4220;font-weight:640}
+#forecastHeat{display:grid;flex:auto;grid-template-rows:repeat(3,1fr);gap:9px;margin:19px 0 18px}
+.heatRow{display:grid;grid-template-columns:92px 1fr;align-items:stretch}
+.marketJump{text-align:left}.marketJump strong{color:var(--ink);font-weight:640;font-size:16px;display:block}
+.marketJump strong svg{opacity:.72;vertical-align:-1px}
+.marketJump small{font-size:12px}.marketJump:hover strong{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.tile{border-radius:9px;display:grid;align-content:center;justify-items:center;padding:10px 0;gap:2px;min-height:75px;transition:box-shadow .15s}
+.tile span{color:var(--text);font-weight:520;font-size:14px;white-space:nowrap}
+.tile b{font-size:17px;font-weight:640;line-height:1.5}
+.tile.up,.dotKey.up{background:var(--gain)}.tile.down,.dotKey.down{background:var(--loss)}.tile.flat{background:var(--wash)}
+.tile:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.noDay{grid-column:1/-1;display:grid;place-items:center;color:var(--muted);background:var(--wash);border-radius:8px;min-height:75px}
+.heatFoot{justify-content:space-between;color:var(--muted);font-size:12px}.heatFoot small{font-size:12px}.heatFoot .row{gap:5px}
+.dotKey{width:10px;height:10px;border-radius:3px;border:1px solid currentColor}.dotKey.down{margin-left:9px}.dotKey.up{background:var(--up)}.dotKey.down{background:var(--down)}
+.calendarList .reportHead{min-height:38px}
+.calendarList ol{margin:11px 0 0;padding:0;display:grid;grid-auto-rows:1fr;flex:auto;max-height:332px}
+.calendarList li{position:relative;list-style:none;display:grid;grid-template-columns:66px auto 47px;align-items:center;padding:7px 0 7px 23px;font-size:14px}
+.calendarList li:before{content:'';position:absolute;top:50%;left:5px;height:100%;width:1px;background:var(--control)}
+.calendarList li:last-child:before{display:none}
+.calendarList li:after{position:absolute;top:calc(50% - 5px);left:0;background:var(--card);content:'';width:7px;height:7px;border:2px solid #b0c3d4;border-radius:50%}
+.calendarList li:first-child:after{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--aura)}
+.calendarList li:first-child time{color:var(--accent)}
+.calendarList time{font-size:16px;font-weight:650}.calendarList strong{text-align:right;font-size:13px;font-weight:600}
+.calendarList li small,.dayResult small{display:block;font-size:12px}
+.calendarList li.sub{display:block;padding:24px 0}.calendarList li.sub:after{display:none}
+.calendarList>a{font-size:12px;align-self:flex-end}
+.dayResult{display:grid;grid-template-columns:14% 1fr auto;gap:12px;align-items:center;padding:17px 0 0;border-top:1px solid var(--line);margin:15px 0 0}
+.dayResult button,.warningBox button{font-weight:550;color:var(--accent)}.warningBox{border-radius:10px;background:var(--sand);color:var(--amber);padding:13px 20px;margin-top:16px;flex-wrap:wrap}
+.dayTicks,.dayTicks>span,.tickset,.outcome{display:inline-flex;align-items:center}.dayTicks{gap:30px;flex-wrap:wrap}.dayTicks>span{gap:12px}
+.dayTicks b{font-weight:560}.tickset{gap:4px}
+.outcome{border-radius:5px;font-size:12px;padding:3px 8px;gap:3px;white-space:nowrap;font-weight:550}
+.outcome svg{stroke-width:2.3}.outcome.right{color:var(--right);background:var(--aura)}.outcome.wrong{color:var(--wrong);background:var(--peach)}
+.tickset .outcome{padding:5px}.dailyNotes{font-size:13px;color:var(--muted);margin:20px 4px}
+.historyGrid{display:grid;grid-template-columns:264px minmax(0,1fr);gap:18px;align-items:start}
+.historyGrid aside{display:grid;gap:16px;min-width:0}.historyMain{min-width:0}
+.issues,.otherGroups{padding:20px}.issues .reportHead{margin:0 0 14px}
+.dayChoices{display:grid;gap:6px;overflow:auto;max-height:540px;position:relative}
+.dayChoices button,.otherGroups a,.otherGroups button,.sumLine{display:flex;align-items:center;justify-content:space-between;padding:12px;width:100%;font-size:14px;text-align:left;font-weight:570}
+.dayChoices button{border-radius:10px}.dayChoices button:hover,.otherGroups a:hover,.otherGroups button:hover{color:var(--accent);background:var(--wash);text-decoration:none}
+.dayChoices button[aria-pressed=true]{color:var(--accent);background:var(--aura)}
+.dayChoices strong,.sumLine strong{font-size:16px;margin-left:6px}
+.dayChoices small,.otherGroups small{display:block;font-size:12px;font-weight:450}
+.sumLine{border-top:1px solid var(--line);font-size:12px;margin-top:12px;padding:12px 3px 0}
+.otherGroups h3{font-size:15px;margin-bottom:5px}
+.otherGroups a,.otherGroups button{color:var(--text);border-bottom:1px solid var(--line);font-weight:500;padding:14px 0}
+.otherGroups a:last-child{border:none;padding-bottom:0}.otherGroups svg{color:var(--muted)}
+.verdict .reportHead h2 span{font-size:14px;vertical-align:2px;color:var(--muted);font-weight:500;margin-left:10px}
+.scoreSplit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;margin:21px 0}
+#historyScore{display:flex;align-items:center;justify-content:space-around;gap:15px}
+.ring,.ring>div{border-radius:50%;display:grid;place-content:center}
+.ring{width:144px;height:144px;flex-shrink:0;background:conic-gradient(var(--hit) var(--arc),var(--rest) var(--arc))}
+.ring>div{width:120px;height:120px;background:var(--card);justify-items:center}
+.ring b{font-size:29px;line-height:1.3;font-weight:670;letter-spacing:-.9px}.ring small{font-size:12px}
+.scoreKey{display:grid;gap:10px;min-width:115px}.scoreKey span{display:flex;gap:8px;color:var(--muted);align-items:center}
+.scoreKey em{height:9px;width:9px;border-radius:50%;background:var(--control)}.scoreKey em.hitDot{background:var(--hit)}.scoreKey em.missDot{background:var(--miss)}
+.scoreKey strong{margin-left:auto;color:var(--text);font-size:17px}
+.perMarket{border-left:1px solid var(--line);padding:0 6% 0 12%}
+.perMarket>div{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;padding:10px 0;align-items:center}
+.perMarket>div+div{border-top:1px solid var(--line)}.perMarket .flag{justify-self:start}
+.perMarket span:not(.flag){font-size:13px;color:var(--muted);text-align:center}.perMarket b{text-align:right;font-size:16px}
+.scoreNote{background:var(--wash);padding:12px 16px;font-size:13px;line-height:1.75;border-radius:8px}
+.ledgerHead{margin:22px 0 13px}.ledgerHead .switch{background:var(--control)}
+#historyLog{overflow:hidden}#historyLog th,#historyLog td{padding:12px 15px}
+#historyLog td{font-size:14px}#historyLog th:first-child,#historyLog td:first-child{text-align:left;width:23%;overflow-wrap:anywhere;padding-left:24px}
+#historyLog th:nth-child(2){width:16%}#historyLog td:last-child,#historyLog th:last-child{padding-right:24px}
+#historyLog tr:hover{background:var(--wash)}#historyLog td small{font-size:12px;margin-top:2px}
+#historyLog .up,#historyLog .down{font-weight:580}
+#historyLog .outcome.sub{padding-inline:0}
+@media(max-width:1100px){
+ nav.row{gap:22px;margin-left:32px}
+ .historyGrid{grid-template-columns:230px minmax(0,1fr);gap:14px}
+ .heat,.calendarList,.settlements,.verdict,.issues,.otherGroups{padding:18px}
+ .heatRow{grid-template-columns:75px 1fr}.tile b{font-size:15px}.tile span{font-size:13px}
+ .dayGrid{grid-template-columns:1fr 290px;gap:14px}
+ .calendarList li{grid-template-columns:55px 1fr 40px;font-size:13px}
+ .dayStat{gap:10px;padding-left:22px}
+ .dayTicks{gap:15px}.dayTicks>span{gap:8px}.tickset .outcome{padding:3px}
+ .scoreSplit{gap:3%}.perMarket{padding:0 2% 0 8%}.ring{height:128px;width:128px}.ring>div{height:108px;width:108px}
+ #historyLog th,#historyLog td{padding:10px 7px}#historyLog th:first-child,#historyLog td:first-child{padding-left:14px}
+ #historyLog td:last-child,#historyLog th:last-child{padding-right:14px}
+}
+@media(max-width:935px){
+ nav.row{margin-left:22px;gap:15px}nav a{font-size:14px}.tools{gap:1px}.brand{font-size:17px;gap:6px}#export{margin-left:4px;padding:7px}
+ .dayGrid{grid-template-columns:1fr 252px}.heat,.calendarList{padding:16px 12px}.heatRow{grid-template-columns:60px 1fr}
+ .tiles{gap:4px}.tile span{font-size:12px}.tile b{font-size:14px}.calendarList li{padding-left:18px;font-size:12px;grid-template-columns:48px 1fr 34px}
+ .calendarList time{font-size:14px}.calendarList strong{font-size:12px}.dayStat{padding-left:15px}.dayStat .symbol{width:34px;height:34px;border-radius:9px}
+ .historyGrid{grid-template-columns:1fr}.historyGrid aside{display:contents}.otherGroups{order:4}
+ .issues{display:flex;align-items:center;gap:14px;padding:12px 18px}.issues .reportHead{margin:0;flex-shrink:0;display:grid}
+ .dayChoices{display:flex;min-width:0;gap:3px;scrollbar-width:thin}.dayChoices button{padding:6px 10px;white-space:nowrap;gap:12px;min-width:164px;font-size:13px}
+ .sumLine{width:auto;flex-shrink:0;display:block;border:0;margin:0;padding:0}.sumLine strong{display:block;margin:0}
+ .otherGroups{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.otherGroups h3{margin:0}.otherGroups a,.otherGroups button{width:auto;padding:0;border-bottom:0;gap:6px}
+ .historyMain{display:contents}.verdict,#historyLog,.ledgerHead{order:2}.ledgerHead{margin:5px 0 -3px}
+ .dayResult{grid-template-columns:110px auto 100px}.dayTicks{gap:11px}.dayTicks>span{font-size:13px}.tickset{gap:2px}
+ .dayStat small{font-size:12px}.scoreSplit{gap:6%}
+}
+@media(max-width:800px){
+ nav.row{gap:12px;margin-left:15px}nav a{font-size:13px}
+ .dayGrid{grid-template-columns:minmax(0,1fr) 240px}.tile span{font-size:11px}
+ .dayStat .symbol{width:29px;height:29px}.dayStat .symbol svg{width:17px}
+ .dayStat strong{font-size:27px}.dailyStats{padding:16px 0}
+}
+@media(max-width:720px){
+ nav.row{margin:0;gap:0}nav a{min-width:0;flex:1}nav a:last-child{flex:1.2}
+ body:is([data-page=daily],[data-page=history]) .hero .wrap{padding:19px 0 73px}
+ body:is([data-page=daily],[data-page=history]) .meta{gap:7px;font-size:12px;margin-top:7px}
+ body:is([data-page=daily],[data-page=history]) h1{font-size:26px}
+ body:is([data-page=daily],[data-page=history]) h2{font-size:17px}
+ .dayStat .symbol{display:none}.dayStat{padding:0;justify-content:center;text-align:center}
+ .dayStat div>span{font-size:13px}.dayStat strong{font-size:24px;margin:2px 0}.dayStat strong small{display:none}
+ .dayStat small{font-size:11px}.dayStat:first-child div>small{font-size:0}.dayStat:first-child div>small:after{content:attr(data-short);font-size:11px}
+ .dailyStats{padding:13px 0}.dayGrid{grid-template-columns:minmax(0,1fr);gap:13px;margin:13px 0}
+ .heat,.calendarList,.verdict,.settlements{padding:14px}
+ .heatRow{grid-template-columns:68px auto}.tile span{font-size:13px}.tile b{font-size:14px}.tile{min-height:62px}
+ #forecastHeat{margin:14px 0;gap:8px}
+ .switch button{min-width:45px;padding:4px 11px;font-size:12px}
+ .calendarList li{display:flex;gap:17px;padding:9px 0 9px 28px;font-size:13px}
+ .calendarList li small{display:inline-block;margin-left:12px}.calendarList strong{margin-left:auto}
+ .calendarList .reportHead{min-height:0}.calendarList ol{margin-top:8px}.calendarList li:after{width:6px;height:6px}
+ .dayResult{grid-template-columns:1fr auto;font-size:13px}.dayTicks{grid-column:span 2;order:3;justify-content:space-between}.dayResult small{display:inline;margin-left:8px}
+ .dayTicks>span{gap:5px}.tickset .outcome{padding:2px}.tickset svg{width:12px;height:12px}
+ .scoreSplit{gap:3%;margin:16px 0}.ring{width:105px;height:105px}.ring>div{width:89px;height:89px}
+ .scoreKey{min-width:94px;font-size:13px;gap:4px}.scoreKey strong{font-size:15px}.ring b{font-size:23px}
+ .perMarket{padding:0 0 0 5%}.perMarket b{font-size:14px}.perMarket>div{padding:7px 0}.perMarket span:not(.flag){font-size:12px}
+ #historyLog .full{display:none}#historyLog td,#historyLog th{font-size:13px;padding:10px 4px}
+ #historyLog td:first-child,#historyLog th:first-child{width:26%;padding-left:10px}#historyLog td:last-child,#historyLog th:last-child{padding-right:10px}
+ .dayChoices button{gap:4px;min-width:148px;padding:6px 8px}.dayChoices strong{font-size:14px}
+ .issues{padding:10px 12px;gap:10px}.sumLine{display:none}.historyGrid{gap:12px}
+ .otherGroups h3{width:100%}.otherGroups{gap:12px}
+ .verdict .reportHead h2 span{font-size:12px;vertical-align:1px;margin-left:4px}
+ .reportHead a{font-size:12px}.scoreNote,.scoreNote small{font-size:12px}
+ .scoreNote{padding:9px 12px}.historyGrid .outcome{font-size:11px;padding:3px 5px}
+}
+@media(max-width:540px){
+ .heatRow{display:block}.marketJump{display:flex;align-items:center;gap:6px;margin-bottom:6px;width:100%}.marketJump strong{font-size:14px}.marketJump small{font-size:11px}
+ #forecastHeat{gap:11px;margin:10px 0 12px}
+ .tiles{gap:4px}.tile{padding:5px 0;gap:1px;border-radius:7px;min-height:54px}
+ .tile span{font-size:12px}.tile b{font-size:13px}.heatFoot small,.heatFoot{font-size:11px}
+ .scoreSplit{display:block;margin:13px 0}.ring{height:110px;width:110px}.ring>div{width:92px;height:92px}
+ .scoreKey{gap:5px;min-width:105px}.scoreKey strong{font-size:16px}.perMarket{border:none;border-top:1px solid var(--line);padding:12px 0 0;margin-top:14px;display:flex;justify-content:space-around}
+ .perMarket>div{display:flex;align-items:center;flex-direction:column;gap:2px;padding:0}.perMarket>div+div{border:none}
+ .perMarket b{order:1;font-size:16px}.perMarket span:not(.flag){order:2;font-size:11px}.perMarket .flag{font-size:11px;padding:1px 6px}
+ #historyLog td,#historyLog th{font-size:12px;padding:9px 2px}#historyLog td small{font-size:10px}
+ #historyLog td:first-child,#historyLog th:first-child{padding-left:7px}#historyLog td:last-child,#historyLog th:last-child{padding-right:7px}
+ #historyLog .outcome svg{display:none}#historyLog .outcome.sub{white-space:normal}
+ .dayStat div>span{font-size:12px}.dayStat small{font-size:10.5px}
+ .meta:has(#historyGroup) .date select{font-size:12px;padding:0 19px 0 9px}.meta:has(#historyGroup) .date svg:first-child{display:none}
+ .meta:has(#historyGroup) .date svg:last-child{right:5px}
+}
+@media(max-width:390px){
+ nav a{font-size:12px}.tile b{font-size:12px}
+ .dayTicks>span{gap:4px;font-size:12px}.dayTicks{gap:8px}
+}
+@media(max-width:360px){
+ .heat,.calendarList,.settlements,.verdict{padding:11px}
+ .tile span{font-size:11px}.tile b{font-size:11px}.tiles{gap:3px}.dayStat small{font-size:10px}
+ .heatFoot small,.heatFoot{font-size:10px}.dayTicks{gap:8px}
+ #historyLog td,#historyLog th{font-size:11px}#historyLog td small{font-size:9px}
+}
+.marketJump .dueDate{display:block;font-size:11px;margin-top:2px}@media(max-width:540px){.marketJump .dueDate{margin:0 0 0 auto}}
+.dayResult{grid-template-columns:14% minmax(0,1fr) auto}
+.dayTicks,.dayTicks>span{min-width:0}.dayResult button{white-space:nowrap}
+@media(max-width:935px){.dayResult{grid-template-columns:95px minmax(0,1fr) auto}}
+@media(max-width:720px){.dayResult{grid-template-columns:1fr auto}.dayTicks>span{max-width:100%}.tickset .outcome{min-width:0}.dayTicks>span:first-child,.dayTicks b{white-space:nowrap}}
+@media(max-width:375px){.tickset .outcome{padding:1px}.tickset svg{width:10px;height:10px}}
+.scoreNote{color:var(--muted)}.scoreNote strong{display:block;color:var(--text);font-weight:550;margin-bottom:3px}
+.trend{margin:17px 0 0}.trend .row{justify-content:space-between;font-size:13px}
+.trend small{font-size:12px}
+.bars{display:flex;gap:4px;height:80px;position:relative;border-bottom:1px solid var(--line);margin:9px 0 3px}
+.bars:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--sub);pointer-events:none}
+.bars button{flex:1;display:flex;align-items:flex-end;justify-content:center}
+.bars span{width:77%;max-width:40px;min-height:2px;display:block;background:var(--accent);opacity:.38;border-radius:4px 4px 0 0}
+.bars button[aria-pressed=true] span,.bars button:hover span{opacity:1}
+@media(max-width:540px){.trend .row{font-size:11px;gap:2px}.trend small{font-size:10px}.bars{gap:2px}}

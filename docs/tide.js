@@ -8,8 +8,12 @@ const seed = '2026-12-29', markets = ['A','HK','US'], terms = [1,3,15];
 const names = {A:'A 股',HK:'港股',US:'美股'}, units={A:'人民币',HK:'港元',US:'美元'}, cash={A:'¥',HK:'HK$',US:'$'};
 const locations={A:'shanghai',HK:'hongkong',US:'newyork'};
 const statuses={late:'逾期待核验',missing:'缺少收盘价',conflict:'行情源冲突',adjustment:'价格待复核',pending:'待到期'};
-const titles={overview:'三地科技股预测',results:'到期复盘',daily:'每日进度',archive:'研究档案'};
+const titles={overview:'三地科技股预测',results:'到期复盘',daily:'每日进度',archive:'研究档案',history:'历史准确率'};
 const icons={
+  aim:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  tick:'<path d="m5 12 4.5 4.5L19 7"/>',
+  done:'<path d="M21 11a9 9 0 1 1-6-8M8 11l4 4 9-10"/>',
+  reports:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
@@ -81,7 +85,7 @@ function toggle(id){
  toast((added?'已加入自选':'已移出自选')+(ok?'':'，仅本次有效'));
  if(section==='overview'){filters();table()}
  if($('#detail').open){
-   if(!added&&market==='star')$('#detail').close();
+   if(!added&&section==='overview'&&market==='star')$('#detail').close();
    else $('#detail .star').outerHTML=favorite(focused);
  }
 }
@@ -171,6 +175,7 @@ function route(){
  const hash=location.hash.slice(1);
  if(markets.includes(hash))market=hash;
  section=Object.hasOwn(titles,hash)?hash:'overview';
+ document.body.dataset.page=section;
  const token=++requestId;
  document.title=titles[section]+' · 潮汐研究室';
  $('#title').textContent=titles[section];
@@ -181,6 +186,7 @@ function route(){
  if(section==='overview')overview(token);
  else if(section==='results')results();
  else if(section==='daily')daily();
+ else if(section==='history')renderHistory();
  else archive();
 }
 function issueSelect(){
@@ -322,7 +328,7 @@ function drawerChart(p){
 function showStock(p){
  if(!p)return;
  focused=p;
- const drawer=$('#detail'), list=visible(),index=list.indexOf(p);
+ const drawer=$('#detail'), list=section==='overview'?visible():[],index=list.indexOf(p);
  const controls=index>=0&&list.length>1?`<div class="row"><button data-step="-1" class="icon" aria-label="上一只">${icon('prev')}</button><small>${index+1} / ${list.length}</small><button data-step="1" class="icon" aria-label="下一只">${icon('next')}</button></div>`:'';
  drawer.innerHTML=`<div class="drawer-top row"><button data-close aria-label="关闭详情" class="icon">${icon('close',21)}</button>${controls}${favorite(p)}</div>
  <div class="drawer-body"><div class="row">${flag(p.m)}<strong>${esc(p.code)}</strong><span class="sub">${esc(p.sector)}</span></div>
@@ -403,7 +409,7 @@ function audit(){
  $('#export').title='导出筛选后的 '+arr.length+' 项核验明细';
  $$('.metric').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===auditMarket+'-'+auditTerm));
  $('#log').innerHTML=arr.length?`<table class="audit"><thead><tr><th>股票</th><th class="wide">发布日</th><th>期限 / 目标日</th><th class="wide">基准价</th><th>预测</th><th>实际</th><th>结果</th></tr></thead><tbody>
- ${arr.slice(auditPage*size,(auditPage+1)*size).map(r=>`<tr><td><b>${esc(r.name)}</b><small>${names[r.market]} · ${esc(r.code)}</small><small class="narrow">${r.issue} 发布</small></td><td class="wide">${r.issue}</td><td>${r.horizon} 日<small>${r.target}</small></td><td class="wide">${cash[r.market]}${fmt(r.base)}</td>
+ ${arr.slice(auditPage*size,(auditPage+1)*size).map(r=>`<tr><td><b>${esc(r.name)}</b><small>${names[r.market]} · ${esc(r.code)}</small><small class="narrow">${r.issue} 发布</small></td><td class="wide">${r.issue}</td><td>${r.group==='legacy'&&r.version==='live'?'盘中':r.horizon+' 日'}<small>${r.target}</small></td><td class="wide">${cash[r.market]}${fmt(r.base)}</td>
  <td>${rateCell(pct(r.estimate,r.base))}<small>${fmt(r.estimate)}</small></td>
  <td>${isDone(r)?rateCell(pct(r.actual,r.base))+'<small>'+fmt(r.actual)+'</small>':'—'}</td>
  <td class="${isDone(r)?r.hit?'good':'warn':'sub'}">${status(r)}</td></tr>`).join('')}</tbody></table>
@@ -431,18 +437,18 @@ function archive(){
 
 
 function exportCSV(){
- const rows=section==='overview'?visible().flatMap(p=>p.targets):filteredAudit();
+ const rows=section==='overview'?visible().flatMap(p=>p.targets):section==='history'?historyRows():filteredAudit();
  if(!rows.length)return;
  const items=[['发布日期','类别','市场','货币','股票','代码','基准时点','基准价','期限(交易日)','目标日','预测收盘','预期涨跌(%)','方向','实际收盘','实际涨跌(%)','核验状态','绝对误差(百分点)','版本']];
  for(const r of rows){
    const ok=isDone(r);
    const ref=r.group==='legacy'?(r.version==='live'?r.issue+' 盘中':r.asof+' 收盘'):basis(r.market,r.issue,r.asof);
-   items.push([r.issue,scopes[r.group],names[r.market],units[r.market],r.name,r.code,ref,r.base,r.horizon,r.target,r.estimate,+pct(r.estimate,r.base).toFixed(4),dir(r.estimate,r.base),ok?r.actual:'',ok?+pct(r.actual,r.base).toFixed(4):'',status(r),ok?+(100*Math.abs(r.actual-r.estimate)/r.base).toFixed(4):'',r.version]);
+   items.push([r.issue,scopes[r.group]||groupLabel(r.group),names[r.market],units[r.market],r.name,r.code,ref,r.base,r.horizon,r.target,r.estimate,+pct(r.estimate,r.base).toFixed(4),dir(r.estimate,r.base),ok?r.actual:'',ok?+pct(r.actual,r.base).toFixed(4):'',status(r),ok?+(100*Math.abs(r.actual-r.estimate)/r.base).toFixed(4):'',r.version]);
  }
  const field=v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"';
  const file=new Blob(['\uFEFF'+items.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(file);
- a.download='潮汐研究室-'+(section==='overview'?issue:scope+'-'+ledger.checkedDate)+'.csv';a.click();
+ a.download='潮汐研究室-'+(section==='overview'?issue:section==='history'?'历史-'+historyGroup:scope+'-'+ledger.checkedDate)+'.csv';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function resetAudit(){auditMarket='all';auditTerm=0;auditType='all';auditPage=0}
@@ -464,8 +470,21 @@ function action(e){
  if(d.reload!==undefined){refresh(true);return}
  if(d.close!==undefined){$('#detail').close();return}
  if(d.step){step(+d.step);return}
+ if(d.dailyTerm){dailyTerm=+d.dailyTerm;daily();focusAt('[data-daily-term="'+dailyTerm+'"]');return}
+ if(d.dayPick){showFromDaily(d.dayPick,d.date);return}
+ if(d.historyLink){
+   historyChoice(d.historyLink,d.day);
+   if(section!=='history')location.hash='history';else{renderHistory();window.scrollTo(0,0)}
+   return
+ }
+ if(d.issueDate||d.trend){historyDate=d.issueDate||d.trend;onlyMiss=false;renderHistory();focusAt(d.trend?'.bars [aria-pressed=true]':'.dayChoices [aria-pressed=true]');return}
+ if(d.missed!==undefined){
+   onlyMiss=!!+d.missed;
+   $$('[data-missed]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+   drawHistoryTable(issueBreakdown(historyRows()).find(day=>day.date===historyDate));return
+ }
  if(d.dayMarket){issue=d.date;search='';market=d.dayMarket;sort=0;location.hash=market;return}
- if(d.review){scope=d.review;scopeChosen=true;resetAudit();location.hash='results';return}
+ if(d.review){scope=d.review;scopeChosen=true;resetAudit();if(d.errors!==undefined)auditType='error';location.hash='results';return}
  if(d.issue){gotoIssue(d.issue);return}
  if(d.pick){showStock(stocks.find(p=>p.id===d.pick));return}
  if(d.fav){
@@ -500,6 +519,12 @@ $('#export').onclick=exportCSV;
 $('.skip').onclick=e=>{e.preventDefault();$('#content').focus()};
 document.addEventListener('change',e=>{
  const {id,value}=e.target;
+ if(['historyGroup','historyMarket','historyTerm'].includes(id)){
+   if(id==='historyGroup')historyChoice(value);
+   if(id==='historyMarket')historyMarket=value;
+   if(id==='historyTerm')historyTerm=+value;
+   historyDate='';onlyMiss=false;renderHistory();focusAt('#'+id);return
+ }
  if(id==='issue'){issue=value;route();return}
  if(id==='scope'){scope=value;scopeChosen=true;resetAudit();results();focusAt('#scope');return}
  if(id==='auditMarket')auditMarket=value;
@@ -531,36 +556,208 @@ function freshClock(){
  const bj=localStamp('Asia/Shanghai');
  return {A:bj,HK:bj,US:localStamp('America/New_York')};
 }
-function groupLabel(g){return {regular:'正式预测',snapshot:'首期观察',legacy:'旧单日榜'}[g]||''}
-function daily(){
- const today=clock.A.slice(0,10);
- const published=ledger.rows.filter(r=>r.group!=='legacy'&&r.issue===today);
- const verified=ledger.rows.filter(r=>isDone(r)&&ledger.verified?.[[r.market,r.code,r.target].join('/')]?.checked?.slice(0,10)===today);
- const late=ledger.rows.filter(r=>r.status==='late'), needs=ledger.rows.filter(r=>!isDone(r)&&r.status!=='pending');
- $('#meta').innerHTML=`<span>${today} 北京时间</span><i></i><span>${published.length} 项预测</span><i></i><span>新核验 ${verified.length} 项</span>`;
- $('#view').innerHTML=`<div class="trio steps">${markets.map(m=>{
-   const arr=published.filter(r=>r.market===m), tickers=new Set(arr.map(r=>r.code));
-   const last=ledger.rows.filter(r=>r.market===m&&r.group!=='legacy').map(r=>r.issue).sort().at(-1);
-   const valid=tickers.size===5&&terms.every(h=>arr.filter(r=>r.horizon===h).length===5);
-   return `<div class="box"><div class="row">${flag(m)}<small class="${valid?'good':'sub'}">${valid?'已收录':arr.length?'记录不全':'今日暂无新期'}</small></div>
-   ${arr.length?`<h3>${tickers.size} 只股票 · ${arr.length} 项预测</h3>
-   <p>${terms.map(h=>{const subset=arr.filter(r=>r.horizon===h);return `<span class="row"><b>${h} 日</b> ${esc(subset[0]?.target||'—')} <span>${subset.filter(r=>r.estimate>r.base).length} / ${subset.length} 看涨</span></span>`}).join('')}</p>`:
-   '<p>未收录新预测。休市或发布延迟都可能导致当日无记录。</p>'}
-   ${last?`<button data-day-market="${m}" data-date="${last}">查看 ${last} 预测 ${icon('arrow',15)}</button>`:''}</div>`;
- }).join('')}</div>
- <section class="box explainer"><div class="row titlebar"><h2>核验进度</h2><small>按北京时间归集</small></div>
- ${['regular','snapshot','legacy'].filter(g=>ledger.rows.some(r=>r.group===g)).map(g=>{
-   const rows=ledger.rows.filter(r=>r.group===g),stats=fullStats(rows),v=verified.filter(r=>r.group===g);
-   const upcoming=rows.filter(r=>r.status==='pending').sort((a,b)=>a.target.localeCompare(b.target))[0];
-   return `<div class="track"><div class="row"><b>${groupLabel(g)}</b><small>累计已核验 ${stats.n} / ${rows.length}</small></div>
-    <progress value="${stats.n}" max="${rows.length}" aria-label="${groupLabel(g)}已核验进度"></progress>
-    <div class="row"><span>今日新核验 ${v.length} 项${v.length?'，其中 '+v.filter(r=>r.hit).length+' 项命中':''} · 待到期 ${stats.pending} 项 · 待复核 ${stats.missing} 项</span><button data-review="${g}">查阅明细 ${icon('next',14)}</button></div>
-    ${upcoming?`<small>最早待到期日　${esc(upcoming.target)}（当地收盘）</small>`:''}</div>`;
- }).join('')}
- <p class="${needs.length?'warn':'good'}">${needs.length?`有 ${needs.length} 项需要复核，其中 ${late.length} 项已过常规收盘缓冲期。请在到期复盘中筛选“待复核”。`:'当前账本中没有逾期或报价异常的记录。'}</p>
- <small>最近一次数据变更 ${esc(ledger.updated.slice(0,16).replace('T',' '))} 北京时间。仅统计已收录的预测，休市不补发。</small></section>
- <div class="box explainer"><h3>每日安排 · 北京时间</h3><p>开市日 16:37 准备候选，18:00 开始研判，19:30 检查发布并汇报。每天 06:17、16:53、20:13 计划核验到期收盘价，实际执行可能延迟。</p><div class="row sources">${external(repo+'/actions/workflows/next-day.yml','候选任务记录')}${external(repo+'/actions/workflows/verify-forecasts.yml','核验任务记录')}${external(repo+'/commits/main/','提交历史')}</div></div>`;
+function groupLabel(g){return {regular:'正式预测',snapshot:'首期观察',legacy:'旧单日榜'}[g]||earlier[g]?.label||''}
+// Daily publication and settlement use Beijing time. Target dates use the exchange calendar.
+let dailyTerm=1, historyGroup='', historyMarket='all', historyTerm=0, historyDate='', onlyMiss=false;
+const statGroups=['regular','snapshot','legacy'];
+const shortDate=d=>d.slice(5).replace('-','/');
+const tally=(rows,k)=>rows.filter(r=>r.group===k);
+const record=(r)=>`${r.market}/${r.code}/${r.target}`;
+const checkedAt=r=>ledger.verified?.[record(r)]?.checked||'';
+const uniqueStocks=rows=>new Set(rows.map(r=>key(r.market,r.code))).size;
+function issueBreakdown(rows){
+ const days=new Map();
+ for(const r of rows){
+  if(!days.has(r.issue))days.set(r.issue,[]);
+  days.get(r.issue).push(r);
+ }
+ return [...days].sort(([a],[b])=>b.localeCompare(a)).map(([date,rows])=>({date,rows,...fullStats(rows)}));
 }
+function daily(){
+ const today=clock.A.slice(0,10), updated=ledger.updated.slice(0,16).replace('T',' ');
+ const all=ledger.rows.filter(r=>r.issue<=today);
+ const published=all.filter(r=>r.group!=='legacy'&&r.issue===today);
+ const verified=all.filter(r=>isDone(r)&&checkedAt(r).slice(0,10)===today);
+ const needs=all.filter(r=>!isDone(r)&&r.status!=='pending');
+ const upcoming=new Map();
+ for(const r of all.filter(r=>r.status==='pending').sort((a,b)=>a.target.localeCompare(b.target))){
+   if(!upcoming.has(r.target))upcoming.set(r.target,[]);
+   upcoming.get(r.target).push(r);
+ }
+ const kpi=(symbol,caption,value,unit,note,cls)=>`<div class="dayStat ${cls}"><span class="symbol">${icon(symbol,20)}</span><div><span>${caption}</span><strong>${value}<small>${unit}</small></strong><small data-short="${published.length} 项预测">${note}</small></div></div>`;
+ const hh=fullStats(verified), stocks=uniqueStocks(published), nMarkets=new Set(published.map(r=>r.market)).size;
+ const buckets=statGroups.filter(g=>tally(verified,g).length);
+ $('#meta').innerHTML=`${icon('calendar',16)}<span>${today} 北京时间</span><i></i><span>数据更新 ${updated.startsWith(today)?updated.slice(-5):updated}</span>`;
+ $('#view').innerHTML=`<section class="box dailyStats" aria-label="今日摘要">
+ ${kpi('reports','今日发布',stocks,'只',nMarkets?`${nMarkets} 个市场 · ${published.length} 项预测`:'暂无新预测','A')}
+ ${kpi('done','今日核验',hh.n,'项',buckets.length>1?buckets.length+' 个批次':buckets.length?buckets.map(groupLabel).join(' · '):'暂无新结果','HK')}
+ ${kpi('aim','方向命中',hh.hits,'项',hh.n?`${hh.n-hh.hits} 项未命中`:'等待核验','US')}
+ ${kpi('clock','待复核',needs.length,'项',needs.length?'查看下方异常记录':'暂无异常',needs.length?'alert':'neutral')}
+ </section>
+ ${needs.length?`<div class="warningBox row">待复核 ${needs.length} 项，含 ${needs.filter(r=>r.status==='late').length} 项逾期。${statGroups.filter(g=>tally(needs,g).length).map(g=>`<button data-review="${g}" data-errors>${groupLabel(g)} ${icon('arrow',14)}</button>`).join('')}</div>`:''}
+ <div class="dayGrid">
+ <section class="box heat"><div class="row reportHead"><h2>今日预测</h2><div class="switch row">${terms.map(h=>`<button data-daily-term="${h}" aria-pressed="${h===dailyTerm}">${h} 日</button>`).join('')}</div></div>
+ <div id="forecastHeat">${markets.map(m=>{
+   const arr=published.filter(r=>r.market===m&&r.horizon===dailyTerm).sort((a,b)=>pct(b.estimate,b.base)-pct(a.estimate,a.base));
+   const last=all.filter(r=>r.market===m&&r.group!=='legacy').map(r=>r.issue).sort().at(-1);
+   const bulls=arr.filter(r=>r.estimate>r.base).length;
+   const valid=arr.length===5&&uniqueStocks(arr)===5;
+   return `<div class="heatRow ${m}"><button class="marketJump" data-day-market="${m}" data-date="${last||''}" ${last?'':'disabled'}><strong>${names[m]} ${icon('next',14)}</strong><small>${arr.length?valid?`${bulls} 只看涨`:'记录不全':last?`上期 ${shortDate(last)}`:'未发布'}</small>${arr.length?`<small class="dueDate">${shortDate(arr[0].target)} 到期</small>`:''}</button>
+    <div class="tiles">${arr.length?arr.map(r=>{
+      const move=pct(r.estimate,r.base);
+      return `<button class="tile ${color(move)}" data-day-pick="${esc(key(m,r.code))}" data-date="${today}" title="${esc(r.name)} · 目标日 ${r.target}"><span>${esc(m==='US'?r.code:r.name)}</span><b>${plus(move)}</b></button>`
+    }).join(''):'<div class="noDay">今日暂未发布</div>'}</div></div>`;
+ }).join('')}</div>
+ <div class="heatFoot row"><span class="row"><span class="dotKey up"></span>看涨<span class="dotKey down"></span>看跌</span><small>相对基准价 · 点击股票查看依据</small></div>
+ </section>
+ <section class="box calendarList"><div class="row reportHead"><h2>接下来核验</h2><small>按当地收盘日</small></div>
+ <ol>${[...upcoming].slice(0,5).map(([day,rows])=>{
+   const ms=markets.filter(m=>rows.some(r=>r.market===m));
+   const tags=[...new Set(rows.map(r=>r.group==='legacy'?'旧单日榜':r.horizon+' 日'))].sort((a,b)=>parseInt(a)-parseInt(b));
+   return `<li><time datetime="${day}" title="${day}">${shortDate(day)}</time><div>${ms.map(m=>names[m]).join(' · ')}<small>${tags.join(' / ')}</small></div><strong>${rows.length} 项</strong></li>`
+ }).join('')||'<li class="sub">暂无待到期预测</li>'}</ol>
+ ${upcoming.size>5?'<a href="#results">查看全部待到期记录 →</a>':''}</section></div>
+ <section class="box settlements"><div class="row reportHead"><h2>今日核验结果</h2><a href="#history">历史准确率 ${icon('arrow',16)}</a></div>
+ ${buckets.map(g=>{
+   const subset=tally(verified,g), t=fullStats(subset);
+   return `<div class="dayResult"><div><b>${groupLabel(g)}</b><small>${subset.map(checkedAt).sort().at(-1).slice(11,16)} 核验</small></div>
+    <div class="dayTicks">${markets.map(m=>{
+      const part=subset.filter(r=>r.market===m), count=fullStats(part);
+      if(!part.length)return '';
+      return `<span>${names[m]}<span class="tickset">${part.length<=15?part.map(r=>`<span class="outcome ${r.hit?'right':'wrong'}" title="${esc(r.name)} · ${r.horizon} 日 · ${status(r)}">${icon(r.hit?'tick':'close',14)}</span>`).join(''):''}</span><b>${count.hits}/${count.n}</b></span>`
+    }).join('')}</div>
+    <button data-history-link="${g}" data-day="${subset.map(r=>r.issue).sort().at(-1)}">${t.hits} 对 · ${t.n-t.hits} 错 ${icon('next',15)}</button></div>`
+ }).join('')||'<p>今天还没有新的核验结果。</p>'}
+ </section>
+ <details class="dailyNotes"><summary>更新时间与任务记录</summary>
+ <p>按北京时间汇总当天新发布的预测和新核验的结果。休市不补发。待复核包括逾期、缺价、报价冲突与疑似除权，均暂不计入准确率。</p>
+ <p>计划在开市日 16:37 准备候选，18:00 开始研判，19:30 检查发布并汇报。每天 06:17、16:53、20:13 计划核对收盘价。实际执行可能延迟。</p>
+ <div class="row sources">${external(repo+'/actions/workflows/next-day.yml','候选任务')}${external(repo+'/actions/workflows/verify-forecasts.yml','核验任务')}${external(repo+'/commits/main/','提交历史')}</div></details>`;
+}
+
+// Frozen A-share archives. Fields are code, company, base, forecast, close.
+ // Source commits are retained for comparison. Older overlapping lists never enter the live ledger.
+const earlier={
+ dir3:{"label":"方向版 V3","hash":"f81f06f63b645d3fdb999f400d601b284a74bc46","issue":"2026-12-28","target":"2026-12-29","picks":[["603019","中科曙光",77.22,77.3,79.68],["300059","东方财富",17.95,17.97,17.9],["300750","宁德时代",208.88,209.41,206.71],["002281","光迅科技",88.78,89.64,89.94],["002463","沪电股份",67.55,67.73,68.58]]},
+ vol2:{"label":"量价版 V2","hash":"91c719a368148f674b402be980fcc0ee15f13046","issue":"2026-12-28","target":"2026-12-29","picks":[["300750","宁德时代",208.88,209.01,206.71],["300059","东方财富",17.95,17.96,17.9],["002281","光迅科技",88.78,89.0,89.94],["603019","中科曙光",77.22,77.24,79.68],["300308","中际旭创",369.02,369.26,382.32]]},
+ early:{"label":"早期量价版","hash":"0fdd862e2b7fe9ec599b1b5222a761b643cdcd3e","issue":"2026-12-25","target":"2026-12-28","picks":[["688981","中芯国际",115.5,116.15,109.55],["002415","海康威视",36.76,36.84,36.55],["688111","金山办公",218.73,219.4,212.7],["300059","东方财富",17.98,18.0,17.95],["300033","同花顺",196.4,196.76,192.9]]}
+};
+function batch(g){
+ const archive=earlier[g];
+ if(!archive)return tally(ledger.rows,g);
+ return archive.picks.map(([code,name,base,estimate,actual])=>({
+   issue:archive.issue,asof:archive.issue,market:'A',code,name,base,estimate,actual,
+   group:g,version:archive.label,target:archive.target,horizon:1,status:'verified',
+   hit:dir(estimate,base)===dir(actual,base)
+ }));
+}
+function historyRows(){
+ return batch(historyGroup).filter(r=>(historyMarket==='all'||historyMarket===r.market)&&(!historyTerm||historyTerm===r.horizon));
+}
+function historyChoice(g,d=''){
+ historyGroup=g;historyDate=d;historyMarket=earlier[g]?'A':'all';historyTerm=g==='legacy'||earlier[g]?1:0;onlyMiss=false;
+}
+function renderHistory(){
+ const groups=statGroups.filter(g=>ledger.rows.some(r=>r.group===g)).concat(Object.keys(earlier));
+ if(!groups.includes(historyGroup))historyChoice(groups.find(g=>ledger.rows.some(r=>r.group===g&&isDone(r)))||groups[0]);
+ const previous=earlier[historyGroup], old=historyGroup==='legacy'||!!previous, list=historyRows(), days=issueBreakdown(list), total=fullStats(list);
+ const focus=days.find(day=>day.date===historyDate)||days.find(day=>day.n)||days[0];
+ historyDate=focus?.date||'';
+ const choices=(id,label,opts,value,disabled=false)=>`<label class="date row">${icon(id==='historyTerm'?'clock':id==='historyGroup'?'reports':'filter',15)}<select id="${id}" aria-label="${label}" ${disabled?'disabled':''}>${opts.map(([k,v])=>opt(k,v,value)).join('')}</select>${icon('down',14)}</label>`;
+ $('#meta').innerHTML=choices('historyGroup','预测批次',groups.map(g=>[g,groupLabel(g)]),historyGroup)+
+   choices('historyMarket','记录市场',(previous?['A']:['all',...markets]).map(m=>[m,names[m]||'全部市场']),historyMarket,!!previous)+
+   choices('historyTerm','预测期限',(old?[1]:[0,...terms]).map(h=>[h,historyGroup==='legacy'?'单日':h?h+' 日':'全部期限']),historyTerm,old);
+ $('#export').disabled=!list.length;
+ $('#export').title='导出当前批次与筛选范围的全部 '+list.length+' 条预测记录';
+ const other=groups.filter(g=>g!==historyGroup).map(g=>{
+   const subset=batch(g), s=fullStats(subset);
+   return `<button data-history-link="${g}"><span>${groupLabel(g)}<small>${earlier[g]?shortDate(earlier[g].issue)+' · ':''}${s.n?`命中 ${s.hits} / ${s.n}`:s.pending?`${s.pending} 项待到期`:`${s.missing} 项待复核`}</small></span>${icon('next',15)}</button>`;
+ }).join('');
+ const explain=previous?(historyGroup==='early'?'早期 A 股量价记录，独立统计。':'12 月 28 日两版有 4 只重叠，独立统计。'):old?'旧榜含盘中预测，独立统计。':historyGroup==='snapshot'?'首期含盘中预测，独立统计。':'按各市场交易日核验。';
+ $('#view').innerHTML=`<div class="historyGrid">
+ <aside><section class="box issues">
+ <div class="reportHead row"><h2>逐日成绩</h2><small>按发布日</small></div>
+ <div class="dayChoices">${days.map(day=>`<button data-issue-date="${day.date}" aria-pressed="${historyDate===day.date}"><span>${day.date}<small>${day.n?`${day.hits} / ${day.n} 命中`:day.missing?`${day.missing} 项待复核`:`${day.pending} 项待到期`}</small></span><strong> ${percent(day.hits,day.n)}</strong></button>`).join('')||'<p>暂无该市场的记录</p>'}</div>
+ ${days.length>1?`<div class="sumLine">累计 ${total.hits} / ${total.n} 命中 <strong>${percent(total.hits,total.n)}</strong></div>`:''}</section>
+ <section class="box otherGroups"><h3>其他批次</h3>${other}
+ </section></aside>
+ <div class="historyMain">${focus?drawScore(focus,explain,days):'<div class="box empty">当前筛选没有记录，请切换市场或批次。</div>'}</div>
+ </div>
+ <details class="dailyNotes"><summary>准确率怎么算？</summary><p>按预测发布日分组，每只股票每个期限各计一项。以发布时的基准价为准，涨、平、跌方向相同才算命中。方向准确率为命中数除以已核验数，累计按总项数加权。未到期、逾期或报价异常不参与计算。多期限可能共享行情，并非独立样本。</p><p>“全部看涨”是同一批已核验股票中实际上涨的比例。误差是预测与实际涨跌幅之差的绝对值，按项取均值。首期观察、旧单日榜和早期 A 股版本独立展示。早期 A 股记录按腾讯与 Stock Analysis 双源复核。基准为发布日收盘价，按原始预测对比下一交易日的收盘价。12 月 28 日的两个版本各自计分。历史结果不代表未来收益。</p>
+ <div class="sources row">${external(repo+'/commits/main/docs/','查看提交时间')}${external(repo+'/blob/main/settle.py','核验规则')}${external(repo+'/blob/main/docs/scoreboard.json','核验数据')}</div></details>`;
+ const button=$('.dayChoices [aria-pressed=true]');
+ if(button){
+  const parent=button.parentElement;
+  parent.scrollTop=button.offsetTop-parent.offsetTop;
+  parent.scrollLeft=button.offsetLeft-parent.offsetLeft;
+ }
+ if(focus)drawHistoryTable(focus);
+}
+function diagnose(rows){
+ const done=rows.filter(isDone);
+ if(!done.length)return '';
+ const misses=done.filter(r=>!r.hit);
+ if(!misses.length)return '已核验的方向全部命中。';
+ const mistakes=new Map();
+ for(const r of misses){
+  const kind='预测'+dir(r.estimate,r.base)+'、实际'+dir(r.actual,r.base);
+  mistakes.set(kind,(mistakes.get(kind)||0)+1);
+ }
+ const [kind,n]=[...mistakes].sort((a,b)=>b[1]-a[1])[0];
+ const deviation=r=>Math.abs(pct(r.estimate,r.base)-pct(r.actual,r.base));
+ const worst=misses.reduce((a,b)=>deviation(a)>deviation(b)?a:b);
+ return `${n} 项${kind}。误判中偏差最大的是 ${esc(worst.name)}${worst.group==='legacy'?'':`（${worst.horizon} 日）`}，预计 ${plus(pct(worst.estimate,worst.base))}，实际 ${plus(pct(worst.actual,worst.base))}。`;
+}
+function accuracyChart(days){
+ const data=days.filter(d=>d.n).slice(0,20).reverse();
+ if(data.length<2)return '';
+ return `<section class="trend"><div class="row"><b>近 ${data.length} 个有结果的发布日</b><small>柱高为准确率 · 横线为 50%</small></div>
+ <div class="bars">${data.map(d=>{
+  const note=`${d.date} · 命中 ${d.hits}/${d.n} · ${percent(d.hits,d.n)}`;
+  return `<button data-trend="${d.date}" aria-pressed="${d.date===historyDate}" aria-label="${note}" title="${note}"><span style="height:${d.accuracy}%"></span></button>`;
+ }).join('')}</div><div class="row"><small>${data[0].date}</small><small>${data.at(-1).date}</small></div></section>`;
+}
+
+function drawScore(day,explain,days){
+ const {date,rows,n,hits,pending,missing,mae,up}=day, rate=percent(hits,n), diff=n?100*(hits-up)/n:0;
+ const next=rows.filter(r=>r.status==='pending').map(r=>r.target).sort()[0];
+ const source=earlier[historyGroup]?repo+'/blob/'+earlier[historyGroup].hash+'/docs/tech.json':historyGroup==='legacy'?repo+'/blob/862f5f7d518ff3f712b967f5b03384fd05674507/docs/research.json':'./forecast-'+date+'.json';
+ const msg=!n?next?'最早 '+next+' 到期，未到期不计分。':'暂无有效收盘价，待复核。':
+   `若全部看涨，准确率为 ${percent(up,n)}，${hits===up?'与预测持平':`预测${diff>0?'高':'低'} ${Math.abs(diff).toFixed(1)} 个百分点`}。平均绝对误差 ${mae.toFixed(2)} 个百分点。`;
+ return `<section class="box verdict">
+ <div class="row reportHead"><h2>${date} <span>${groupLabel(historyGroup)}</span></h2><a href="${source}" target="_blank" rel="noopener">原始预测 ${icon('external',14)}</a></div>
+ <div class="scoreSplit">
+ <div id="historyScore"><div class="ring" style="--arc:${n?100*hits/n:0}%;--rest:${n?'var(--miss)':'var(--line)'}"><div><b>${rate}</b><small>方向准确率</small></div></div>
+ <div class="scoreKey"><span><em class="hitDot"></em>命中 <strong>${hits}</strong></span><span><em class="missDot"></em>未命中 <strong>${n-hits}</strong></span><span><em></em>待到期 <strong>${pending}</strong></span>${missing?`<span class="warn"><em></em>待复核 <strong>${missing}</strong></span>`:''}</div></div>
+ <div class="perMarket">${markets.filter(m=>historyMarket==='all'||m===historyMarket).map(m=>{
+   const part=rows.filter(r=>r.market===m), s=fullStats(part);
+   return `<div>${flag(m)}<span>${s.n?`${s.hits} / ${s.n} 命中`:!part.length?'未发布':s.missing?'待复核':'待到期'}</span><b>${percent(s.hits,s.n)}</b></div>`;
+ }).join('')}</div></div>
+ <div class="scoreNote">${n?`<strong>${diagnose(rows)}</strong>`:''}${msg}<small> ${explain}</small></div>${accuracyChart(days)}</section>
+ <div class="row reportHead ledgerHead"><h2>逐股对照</h2><div class="switch row"><button data-missed="0" aria-pressed="${!onlyMiss}">全部 ${rows.length}</button><button data-missed="1" aria-pressed="${onlyMiss}">只看错的 ${n-hits}</button></div></div>
+ <div class="box" id="historyLog"></div>`;
+}
+function drawHistoryTable(day){
+ const arr=day.rows.filter(r=>!onlyMiss||isDone(r)&&!r.hit).sort((a,b)=>markets.indexOf(a.market)-markets.indexOf(b.market)||a.horizon-b.horizon||Number(!isDone(a))-Number(!isDone(b)));
+ $('#historyLog').innerHTML=arr.length?`<table><thead><tr><th>股票</th><th>目标日</th><th class="full">基准价</th><th>预测</th><th>实际</th><th>结果</th></tr></thead>
+ <tbody>${arr.map(r=>`<tr>
+ <td><strong>${esc(r.name)}</strong><small>${names[r.market]} · ${esc(r.code)}</small></td>
+ <td>${r.group==='legacy'&&r.version==='live'?'盘中':r.horizon+' 日'}<small><span class="full">${r.target.slice(0,5)}</span>${r.target.slice(5)}</small></td><td class="full">${cash[r.market]}${fmt(r.base)}</td>
+ <td>${rateCell(pct(r.estimate,r.base))}<small>${fmt(r.estimate)}</small></td>
+ <td>${isDone(r)?rateCell(pct(r.actual,r.base))+'<small>'+fmt(r.actual)+'</small>':'—'}</td>
+ <td><span class="outcome ${isDone(r)?r.hit?'right':'wrong':'sub'}">${isDone(r)?icon(r.hit?'tick':'close',13):''}${status(r)}</span></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${day.n?'该日已核验的预测全部命中。':'还没有已核验的结果。'}</div>`;
+}
+async function showFromDaily(id,d){
+ const token=requestId;
+ try{
+   const doc=await book(d);
+   if(section!=='daily'||token!==requestId)return;
+   const stock=hydrate(doc).find(p=>p.id===id);
+   if(!stock)throw Error();
+   showStock(stock);
+ }catch{if(section==='daily'&&token===requestId)toast('本期预测明细暂时不可用，请刷新重试。')}
+}
+
 function timeAware(a){
  return {...a,rows:a.rows.map(r=>{
    if(r.status==='pending'&&clock[r.market]>=r.target+(r.market==='A'?' 15:35':' 16:35'))return {...r,status:'late'};
