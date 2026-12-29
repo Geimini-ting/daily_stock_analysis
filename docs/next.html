@@ -1,50 +1,108 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三地科技股观察 | 潮汐研究室</title>
+<title>三地科技股 · 每日预测与核验 | 潮汐研究室</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#132f34;background:#f6f7f3;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1050px;margin:auto;padding:0 26px}header,.bar,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{height:76px;border-bottom:1px solid #ccd8d3}a{color:#076c63;text-underline-offset:4px;text-decoration-thickness:1px}small,footer,summary,select{font-size:13px;color:#506867}header b{letter-spacing:2px}header b:before{content:'◒';font-size:23px;color:#007866;vertical-align:middle;margin-right:10px}h1{font-size:clamp(29px,5vw,43px);margin:27px 0 2px;letter-spacing:-1px}p{margin:5px 0 12px}nav{display:flex;gap:6px}button,select{border:1px solid #cadaD4;padding:10px 19px;border-radius:8px;background:white;cursor:pointer;font:inherit;color:inherit}button[aria-pressed=true]{background:#103e3d;color:white;border-color:#103e3d}select{font-size:14px;padding:10px}.bar{margin:22px 0 15px}section{padding:23px 27px;background:#103e3d;color:#fff;border-radius:15px}section small,section a{color:#ade6d4}section p{color:#e0eeea;margin-bottom:9px}h2{margin:7px 0;font-size:23px;line-height:1.45}article{background:white;border:1px solid #dce4de;border-radius:13px;overflow:hidden;margin:12px 0}summary{cursor:pointer}article summary{display:grid;align-items:center;grid-template-columns:45px minmax(0,1.65fr) repeat(3,1fr) 18px;padding:15px 21px;gap:7px;color:inherit;font-size:16px}summary::-webkit-details-marker{display:none}article summary:hover{background:#f2f8f5}article summary:after{content:'＋';color:#387c71}article[open] summary:after{content:'−'}article small{display:block;font-size:12px;font-weight:400}article span{text-align:right}article b{overflow-wrap:anywhere;line-height:1.5}article em{color:#728984;font:500 16px monospace}.pos{color:#ae402b;font-weight:bold}.neg{color:#096953}.notes{border-top:1px solid #e5ebe7;padding:15px 26px 18px 72px}.notes strong{margin-right:10px;color:#11685c}.risk strong{color:#9d572b}.notes a{font-size:13px;margin-right:22px}aside{padding:16px 0;border-bottom:1px solid #d2dfd9}aside summary{font-weight:600;color:#143c3b;font-size:15px}footer{margin:22px 0 42px}#status{color:#986022}.muted{color:#526867}.label{font-size:14px;margin:18px 0 10px}.pill{letter-spacing:1px;font-weight:600}#stats{padding-top:12px;color:#47645e;font-size:13px}
-@media(max-width:640px){header,main{padding:0 14px}header{height:58px}button{padding:7px 18px}.bar{gap:9px;margin:14px 0}select{width:100%}section{padding:17px}h2{font-size:20px}article summary{grid-template-columns:21px minmax(0,1fr) 63px 62px 58px 12px;padding:13px 9px;gap:3px;font-size:14px}article small{font-size:11px}article em{font-size:12px}.notes{padding:14px 16px}article b small{line-height:1.55}body{font-size:14px}header a{font-size:12px}h1{margin-top:20px}}@media(max-width:365px){article summary{grid-template-columns:0 minmax(0,1fr) 53px 53px 51px 11px;font-size:13px}article em{visibility:hidden}}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#153638;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1050px;margin:auto;padding:0 23px}header,footer,.row,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{min-height:72px;border-bottom:1px solid #cedbd7}header b{font-size:17px;letter-spacing:2px}header b:before{content:'◒';font-size:24px;color:#08796f;vertical-align:middle;margin-right:8px}
+a{color:#00655b;text-underline-offset:4px}nav{gap:8px}header nav{gap:18px}small,footer,.sub,summary{font-size:13px;color:#506965}h1{font-size:clamp(27px,4.5vw,42px);margin:26px 0 0;letter-spacing:-.04em}h2{font-size:22px;line-height:1.4;margin:0}p{margin:5px 0 10px}.row{margin:20px 0 12px}
+button,select{background:white;border:1px solid #ccdcd6;color:inherit;padding:9px 18px;border-radius:8px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#123e3c;border-color:#123e3c;color:white}select{font-size:14px;padding:10px}section{background:#103e3d;color:white;border-radius:14px;padding:22px 26px;margin:15px 0}section p{color:#e1f0ed}section a,section small{color:#afecda}section h2{margin:5px 0}
+article,.sheet{background:#fff;border:1px solid #dae5df;border-radius:12px;overflow:hidden;margin:12px 0}
+table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed}td,th{padding:12px 18px;border-bottom:1px solid #e5ece7}tr:last-child td{border-bottom:none}th{font-size:13px;font-weight:500;background:#edf3ef;color:#46645f}td:first-child,th:first-child{text-align:left;width:21%}td strong{font-size:18px}td small{display:block}td:first-child{overflow-wrap:anywhere}
+.up{color:#b13c27}.down{color:#00745b}.note{color:#566f6a;font-size:14px}summary{cursor:pointer;font-size:14px}details{padding:12px 18px;background:#fafcfb}article details{border-top:1px solid #e6ede9}details a{margin-right:15px}.ok{color:#00735c}.warn{color:#9d5123}
+#results{margin-top:35px;scroll-margin-top:22px}#results .row{margin-bottom:0}.sheet b{font-size:20px}#status{min-height:22px}.pending{color:#6c7b78}footer{padding-top:22px;padding-bottom:42px}.links{display:flex;gap:16px;flex-wrap:wrap}#old{overflow-wrap:anywhere}
+@media(max-width:650px){header,footer,main{padding-left:13px;padding-right:13px}header{min-height:56px}header b{font-size:14px}header nav{gap:9px}header a{font-size:12px}section{padding:15px}h2{font-size:19px}body,summary{font-size:14px}td,th{padding:9px 4px;font-size:13px}td:first-child,th:first-child{padding-left:10px;width:27%}td:last-child,th:last-child{padding-right:8px}td strong,.sheet b{font-size:15px}td small{font-size:11px}button{padding:8px 19px}select{width:100%}details{padding:12px}#results .sheet td:first-child,#results .sheet th:first-child{width:17%}.row{margin-top:14px}h1{margin-top:18px}}
 </style>
-<header><b>潮汐研究室</b><a href="legacy.html">旧版 A 股记录 ↗</a></header>
-<main><h1>三地科技股观察</h1><p class="muted">每个市场独立排序 · 点击个股查看公司资料、判断与风险</p>
-<a href="./forecast-2026-12-29.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e0f1e9;border-left:4px solid #197260;text-decoration:none;padding:12px 16px;margin:17px 0;border-radius:4px"><b>12 月 29 日 · 15 只科技股</b><span>1 / 3 / 15 日预测 ↗</span></a>
-<div class="bar"><nav><button data-m="A">A 股</button><button data-m="HK">港股</button><button data-m="US">美股</button></nav><select id="period" aria-label="历史期次"></select></div>
-<div id="status" role="status"></div><div id="panel"></div>
-<aside><details><summary>如何从候选名单选到 5 只</summary>
-<p>① 先核对市场日期、价格和交易量，检查最近 21 根日线。剔除停牌、缺价、成交量低于近十日中位数 35% 或上日绝对涨跌达到 15% 的样本。</p>
-<p>② 每个行业保留五日相对强度靠前的两只，以及收盘接近当日高位的两只，合并去重。盘中观察使用盘中相对涨幅代替收盘位置。程序到此为止。</p>
-<p>③ 由 AI 阅读公司财报、公告或调研和行业动态，对照同业表现，检查利好是否已反映在股价中、是否有反向证据，再独立排序。财报提供背景，无法单独确定次日涨跌。</p>
-<p>④ 排名看方向，参考收盘价是情景估算。正式榜按当地相邻两次常规收盘比较，平盘未命中，缺价不计。盘中榜只看快照之后的表现，单独保存。</p>
-<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/screen.py">查看筛选脚本</a> · <a href="./research.json">研究记录</a></details></aside>
-<footer><span>样本内的相对判断，未经长期前瞻验证。仅供研究，不构成买卖建议。</span><a href="./index.html">返回首页</a></footer></main>
+<header><b>潮汐研究室</b><nav><a href="#results">方向准确率</a><a href="./daily-archive.html">旧榜</a><a href="./index.html">首页</a></nav></header>
+<main>
+<h1>三地科技股每日预测</h1>
+<p class="sub">每市五只 · 1、3、15 个交易日 · 到期收盘核验</p>
+<div class="row"><nav><button data-m="A">A 股</button><button data-m="HK">港股</button><button data-m="US">美股</button></nav><select id="issue" aria-label="选择预测期次"></select></div>
+<div id="status" role="status">正在读取预测记录…</div><div id="panel"></div>
+<div id="results">
+<div class="row"><h2>方向准确率</h2><select id="scope" aria-label="统计范围"><option value="regular">正式预测 · 累计</option><option value="recent">正式预测 · 近 20 个到期日</option><option value="snapshot">12 月 29 日 · 首期观察</option></select></div>
+<p class="note" id="note"></p><div class="sheet" id="matrix"></div>
+<p class="sub" id="stamp"></p><details><summary>怎么计分，怎样改进判断？</summary>
+<p>预测收盘与实际收盘各自和同一基准价比较，上涨、下跌、平盘方向相同才算命中。每只股票在每一期、每个期限各计一次。涨幅误差为预计与实际涨跌幅的平均绝对差，单位为百分点。恒涨基线统计同批股票实际上涨的比例。</p>
+<p>目标日当地收盘后，核对腾讯日线与 Stock Analysis 的收盘价。缺价、数据冲突或疑似拆股不进分母。近期窗口按各组已有结果的目标交易日计算。首次快照和旧单日榜独立核算。连续预测可能共享行情，样本之间存在相关性。</p>
+<p>每天对照已核验结果复盘。先检验短期涨幅过大时继续看涨的表现，积累足够数据再决定是否改版。修改只用于未来期次。</p>
+<div id="versions"></div></details></div>
+<details><summary>旧单日榜的到期明细</summary><div id="old"></div></details>
+</main>
+<footer><span>情景估计存在不确定性，仅供研究。</span><div class="links"><a href="forecast-2026-12-29.html">首期原文</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/RESEARCH.md">研究框架</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/docs/scoreboard.json">核验记录</a></div></footer>
 <script>
-const $=s=>document.querySelector(s), el=(tag,text,cls)=>{let x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
-const link=(text,url)=>{let a=el('a',text);if(/^https:\/\//.test(url)){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}return a};
-const fmt=x=>Number(x).toFixed(Math.round(x*1000)%10?3:2), pct=(p,b)=>((p>b?'+':'')+((p/b-1)*100).toFixed(2)+'%');
-const market={A:'A 股 · 人民币',HK:'港股 · 港元',US:'美股 · 美元'};
-let book=[],m=location.hash.slice(1),arr=[];if(!Object.hasOwn(market,m))m='A';
-let period=$('#period');
-function choose(k){m=k;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-arr=book.filter(r=>r.market===m).reverse();period.replaceChildren();arr.forEach((r,i)=>period.add(new Option(r.target+'  '+(r.kind==='live'?'盘中观察':'收盘预测'),i)));render()}
-function render(){
-let panel=$('#panel');panel.replaceChildren();let r=arr[period.selectedIndex];if(!r){panel.append('暂无可核对的记录');return}
-let live=r.kind==='live',hero=el('section'),scored=r.picks.filter(p=>Number.isFinite(r.actual?.[p.code]));
-hero.append(el('small',market[m]+'　/　'+r.snapshot,'pill'),el('h2',r.title),el('p',r.view),link('市场背景 ↗',r.source));
-panel.append(hero,el('div','样本 '+r.total+' 只　有效 '+r.valid+' 只　候选 '+r.candidates.length+' 只　入选 '+r.picks.length+' 只','label'));
-panel.append(el('p',(live?'盘中观察，预估涨幅从快照价起算，不计入隔日命中率。':'正式预测，以 '+r.asof+' 常规收盘为基准。')+'目标为 '+r.target+' 当地收盘。','muted'));
-if(scored.length)panel.append(el('b','已核验 '+scored.length+' 只，其中 '+scored.filter(p=>r.actual[p.code]>p.base).length+' 只上涨。'));
-r.picks.forEach((p,i)=>{
-let card=el('article'),d=el('details'),s=el('summary'),name=el('b',p.name);
-d.open=i===0;name.append(el('small',p.code+' · '+p.sector));s.append(el('em','0'+(i+1)),name);
-for(let [label,v,c] of [[live?'快照价':'基准价',fmt(p.base)],['预计收盘',fmt(p.estimate)],['预估涨幅',pct(p.estimate,p.base),p.estimate>p.base?'pos':'neg']]){let n=el('span',v,c);n.prepend(el('small',label));s.append(n)}
-let notes=el('div',undefined,'notes');for(let [h,t,c] of [['判断',p.why],['风险',p.risk,'risk']]){let z=el('p',t,c);z.prepend(el('strong',h));notes.append(z)}
-if(live)notes.append(el('p','上日收盘 '+fmt(p.close)+'，截至快照已变动 '+pct(p.base,p.close)+'。','muted'));
-let a=r.actual?.[p.code];if(Number.isFinite(a))notes.append(el('p','实际收盘 '+fmt(a)+'　实际变化 '+pct(a,p.base)+'　估价绝对误差 '+(100*Math.abs(a-p.estimate)/p.base).toFixed(2)+' 个百分点'));
-notes.append(link('公司资料 ↗',p.source),link('历史行情 ↗',p.quote));d.append(s,notes);card.append(d);panel.append(card)});
-let aside=el('aside'),more=el('details');more.append(el('summary','落选理由与候选名单'),el('p',r.skip),el('small',r.candidates.join(' · ')));aside.append(more);panel.append(aside);
-let formal=arr.filter(x=>x.kind==='close').flatMap(x=>x.picks.filter(p=>Number.isFinite(x.actual?.[p.code])).map(p=>x.actual[p.code]>p.base));
-panel.append(el('div','本市场正式榜累计　'+(formal.length?formal.filter(Boolean).length+' / '+formal.length+' 收涨':'暂未有已核验结果')+'　·　记录时间 '+r.created.slice(0,16).replace('T',' ')+' 北京时间','muted'))}
-for(let b of document.querySelectorAll('button'))b.onclick=()=>{location.hash=b.dataset.m;choose(b.dataset.m)};
-period.onchange=render;window.onhashchange=()=>{let k=location.hash.slice(1);if(Object.hasOwn(market,k)&&k!==m)choose(k)};
-(async()=>{try{book=window.snapshot||await (await fetch('./research.json',{cache:'no-store'})).json();choose(m)}catch(e){$('#status').textContent='数据暂时未载入，请稍后刷新。'}})();
+const $=s=>document.querySelector(s), node=(tag,...args)=>{let n=document.createElement(tag);n.append(...args);return n};
+const small=t=>node('small',t), link=(t,u)=>{let n=node('a',t);if(/^https:\/\//.test(u)){n.href=u;n.target='_blank';n.rel='noopener noreferrer'}return n};
+const raw='https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/';
+const names={A:'A 股',HK:'港股',US:'美股'},units={A:'人民币',HK:'港元',US:'美元'},labels={missing:'待补价',conflict:'报价冲突',adjustment:'待复核',pending:'待到期'};
+const pct=(a,b)=>(a>b?'+':'')+((a/b-1)*100).toFixed(2)+'%',fmt=x=>x.toFixed(Math.round(x*1000)%10?3:2);
+let ledger,market=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'A',cache={},serial=0;
+async function read(url){let r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();return r.json()}
+const table=cols=>{let t=node('table');t.append(node('tr',...cols.map(c=>node('th',c))));return t};
+function showStats(){
+ let mode=$('#scope').value,g=mode==='snapshot'?'snapshot':'regular';
+ let t=table(['市场','1 日','3 日','15 日']);
+ for(let [k,name] of Object.entries(names)){
+  let tr=node('tr',node('td',name));
+  for(let h of [1,3,15]){
+   let a=ledger.summary.find(x=>x.group===g&&x.market===k&&x.horizon===h);
+   let v=mode==='recent'?a.recent:a;
+   let c=node('td',node('b',v.n?v.accuracy+'%':'—'),small(v.n?v.hits+' / '+v.n+' 命中':'暂无结果'));
+   if(v.n)c.append(small('恒涨 '+(100*v.up/v.n).toFixed(1)+'%'),small('误差 '+v.mae.toFixed(2)));
+   if(v.pending)c.append(small(v.pending+' 待到期'));
+   if(v.missing)c.append(small(v.missing+' 待核验'));
+   tr.append(c)
+  }t.append(tr)
+ }
+ $('#matrix').replaceChildren(t);
+ $('#note').textContent=g==='snapshot'?'首期单列。亚洲以盘中价为基准，美股跨过 12 月 29 日后计期。':'分市场、分期限独立计算。未核验不计入准确率。';
+ $('#stamp').textContent='最近更新 '+ledger.updated.slice(0,16).replace('T',' ')+' 北京时间';
+ $('#versions').replaceChildren();
+ for(let x of ledger.summary.filter(x=>x.group==='regular')){
+  let v=Object.entries(x.versions).map(([k,a])=>k+' 命中 '+a.hits+'/'+a.n).join('，');
+  if(v)$('#versions').append(node('p',names[x.market]+' '+x.horizon+' 日 · '+v+'。近 20 日过热看涨子集 '+x.heatTest.n+' 条，原判断命中 '+x.heatTest.original+'，反向命中 '+x.heatTest.reverse+'。'))
+ }
+}
+function choose(k){
+ market=k;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===market));
+ let sel=$('#issue');sel.replaceChildren();
+ let dates=[...new Set(ledger.rows.filter(r=>r.group!=='legacy'&&r.market===market).map(r=>r.issue))].sort().reverse();
+ dates.forEach(d=>sel.add(new Option(d+(d==='2026-12-29'?' · 首期观察':' · 正式预测'),d)));render()
+}
+async function render(){
+ const seq=++serial,d=$('#issue').value,file='forecast-'+d+'.json',panel=$('#panel'),k=market;
+ panel.replaceChildren();$('#status').textContent='读取中…';
+ try{
+ let b=cache[d]??=await read('./'+file).catch(()=>read(raw+file));if(seq!==serial)return;
+ let x=b.markets.find(x=>x.market===k),rows=ledger.rows.filter(r=>r.issue===d&&r.market===k&&r.group!=='legacy');
+ let seed=d==='2026-12-29',s=seed?(k==='US'?'12 月 28 日收盘 · 12 月 30 日起计期':'12 月 29 日 11:19 盘中快照'):x.asof+' 常规收盘 · '+x.version;
+ $('#status').textContent=names[k]+' · '+units[k]+'　/　'+s;
+ panel.append(node('section',small('研究截止 '+b.quoteCutoff.slice(0,16).replace('T',' ')+' 北京时间'),node('h2',x.title),node('p',x.view),link('行业资料 ↗',x.news)));
+ let dates=x.picks[0].targets.map(t=>node('span',t.sessions+' 日',node('br'),t.date.slice(5)));
+ for(let [i,p] of x.picks.entries()){
+  let t=table(['基准价',...dates]),name=node('td',node('b',p.name),small(p.code),small(fmt(p.base))),tr=node('tr',name);
+  for(let a of p.targets){
+   let r=rows.find(r=>r.code===p.code&&r.horizon===a.sessions),n=node('strong',pct(a.price,p.base));n.className=a.price>p.base?'up':a.price<p.base?'down':'';
+   let cell=node('td',n,small('估 '+fmt(a.price)));
+   if(r.status==='verified'){
+    let res=small((r.hit?'命中 ':'未中 ')+pct(r.actual,p.base));res.className=r.hit?'ok':'warn';cell.append(small('实 '+fmt(r.actual)),res)
+   }else cell.append(small(labels[r.status]));
+   tr.append(cell)
+  }
+  t.append(tr);let notes=node('details',node('summary',p.sector+' · 判断依据与风险'),node('p',p.analysis),node('p','风险　'+p.risk),link((p.sourceDate||'')+' 公司资料 ↗',p.source),link('历史行情 ↗',p.history));
+  notes.open=i===0;panel.append(node('article',t,notes))
+ }
+ if(x.review)panel.append(node('details',node('summary','复盘、框架版本与候选比较'),node('p',x.review),node('p',x.skip),small(x.candidates.join(' · '))));
+ }catch(e){if(seq===serial)$('#status').textContent='本期数据暂时未能载入，请稍后刷新。'}
+}
+function display(a){
+ if(ledger&&a.updated<=ledger.updated)return;
+ ledger=a;showStats();choose(market);
+ $('#old').replaceChildren();
+ for(let r of ledger.rows.filter(r=>r.group==='legacy'))$('#old').append(node('p',names[r.market]+' '+r.target+' '+r.name+'　预计 '+pct(r.estimate,r.base)+'　'+(r.status==='verified'?'实际 '+pct(r.actual,r.base)+(r.hit?' 命中':' 未中'):labels[r.status])));
+}
+$('#scope').onchange=showStats;$('#issue').onchange=render;
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{if(ledger){history.replaceState(null,'','#'+b.dataset.m);choose(b.dataset.m)}};
+Promise.allSettled(['./',raw].map(prefix=>read(prefix+'scoreboard.json?v='+Math.floor(Date.now()/60000)).then(display))).then(()=>{if(!ledger)$('#status').textContent='未能加载成绩，请检查网络后刷新。'});
 </script></html>
