@@ -1,108 +1,42 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三地科技股 · 每日预测与核验 | 潮汐研究室</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#153638;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-main,header,footer{max-width:1050px;margin:auto;padding:0 23px}header,footer,.row,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header{min-height:72px;border-bottom:1px solid #cedbd7}header b{font-size:17px;letter-spacing:2px}header b:before{content:'◒';font-size:24px;color:#08796f;vertical-align:middle;margin-right:8px}
-a{color:#00655b;text-underline-offset:4px}nav{gap:8px}header nav{gap:18px}small,footer,.sub,summary{font-size:13px;color:#506965}h1{font-size:clamp(27px,4.5vw,42px);margin:26px 0 0;letter-spacing:-.04em}h2{font-size:22px;line-height:1.4;margin:0}p{margin:5px 0 10px}.row{margin:20px 0 12px}
-button,select{background:white;border:1px solid #ccdcd6;color:inherit;padding:9px 18px;border-radius:8px;font:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#123e3c;border-color:#123e3c;color:white}select{font-size:14px;padding:10px}section{background:#103e3d;color:white;border-radius:14px;padding:22px 26px;margin:15px 0}section p{color:#e1f0ed}section a,section small{color:#afecda}section h2{margin:5px 0}
-article,.sheet{background:#fff;border:1px solid #dae5df;border-radius:12px;overflow:hidden;margin:12px 0}
-table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed}td,th{padding:12px 18px;border-bottom:1px solid #e5ece7}tr:last-child td{border-bottom:none}th{font-size:13px;font-weight:500;background:#edf3ef;color:#46645f}td:first-child,th:first-child{text-align:left;width:21%}td strong{font-size:18px}td small{display:block}td:first-child{overflow-wrap:anywhere}
-.up{color:#b13c27}.down{color:#00745b}.note{color:#566f6a;font-size:14px}summary{cursor:pointer;font-size:14px}details{padding:12px 18px;background:#fafcfb}article details{border-top:1px solid #e6ede9}details a{margin-right:15px}.ok{color:#00735c}.warn{color:#9d5123}
-#results{margin-top:35px;scroll-margin-top:22px}#results .row{margin-bottom:0}.sheet b{font-size:20px}#status{min-height:22px}.pending{color:#6c7b78}footer{padding-top:22px;padding-bottom:42px}.links{display:flex;gap:16px;flex-wrap:wrap}#old{overflow-wrap:anywhere}
-@media(max-width:650px){header,footer,main{padding-left:13px;padding-right:13px}header{min-height:56px}header b{font-size:14px}header nav{gap:9px}header a{font-size:12px}section{padding:15px}h2{font-size:19px}body,summary{font-size:14px}td,th{padding:9px 4px;font-size:13px}td:first-child,th:first-child{padding-left:10px;width:27%}td:last-child,th:last-child{padding-right:8px}td strong,.sheet b{font-size:15px}td small{font-size:11px}button{padding:8px 19px}select{width:100%}details{padding:12px}#results .sheet td:first-child,#results .sheet th:first-child{width:17%}.row{margin-top:14px}h1{margin-top:18px}}
-</style>
-<header><b>潮汐研究室</b><nav><a href="#results">方向准确率</a><a href="./daily-archive.html">旧榜</a><a href="./index.html">首页</a></nav></header>
-<main>
-<h1>三地科技股每日预测</h1>
-<p class="sub">每市五只 · 1、3、15 个交易日 · 到期收盘核验</p>
-<div class="row"><nav><button data-m="A">A 股</button><button data-m="HK">港股</button><button data-m="US">美股</button></nav><select id="issue" aria-label="选择预测期次"></select></div>
-<div id="status" role="status">正在读取预测记录…</div><div id="panel"></div>
-<div id="results">
-<div class="row"><h2>方向准确率</h2><select id="scope" aria-label="统计范围"><option value="regular">正式预测 · 累计</option><option value="recent">正式预测 · 近 20 个到期日</option><option value="snapshot">12 月 29 日 · 首期观察</option></select></div>
-<p class="note" id="note"></p><div class="sheet" id="matrix"></div>
-<p class="sub" id="stamp"></p><details><summary>怎么计分，怎样改进判断？</summary>
-<p>预测收盘与实际收盘各自和同一基准价比较，上涨、下跌、平盘方向相同才算命中。每只股票在每一期、每个期限各计一次。涨幅误差为预计与实际涨跌幅的平均绝对差，单位为百分点。恒涨基线统计同批股票实际上涨的比例。</p>
-<p>目标日当地收盘后，核对腾讯日线与 Stock Analysis 的收盘价。缺价、数据冲突或疑似拆股不进分母。近期窗口按各组已有结果的目标交易日计算。首次快照和旧单日榜独立核算。连续预测可能共享行情，样本之间存在相关性。</p>
-<p>每天对照已核验结果复盘。先检验短期涨幅过大时继续看涨的表现，积累足够数据再决定是否改版。修改只用于未来期次。</p>
-<div id="versions"></div></details></div>
-<details><summary>旧单日榜的到期明细</summary><div id="old"></div></details>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2234">
+<meta name="description" content="横向比较 A 股、港股和美股科技股的 1、3、15 个交易日预测。查看判断依据、风险和到期后的实际涨跌。">
+<title>三地科技股预测 · 潮汐研究室</title>
+<link href="./tide.css?v=1" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="./tide.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tide.theme')||'light'}catch{}</script>
+<script defer src="./tide.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到主要内容</a>
+<header>
+ <div class="bar">
+  <div class="wrap row">
+   <a class="brand row" href="#overview"><img src="./tide.svg" width="37" height="37" alt="">潮汐研究室</a>
+   <nav class="row"><a href="#overview">预测总览</a><a href="#results">到期复盘</a><a href="#daily">每日进度</a><a href="#archive">研究档案</a></nav>
+   <div class="tools row"><a class="icon" data-icon="github" href="https://github.com/Geimini-ting/daily_stock_analysis" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"></a>
+   <button type="button" id="theme" class="icon" aria-label="切换明暗主题"></button>
+   <button id="export" class="row" disabled><span data-icon="download"></span>导出 CSV</button></div>
+  </div>
+ </div>
+ <div class="hero"><div id="wave" aria-hidden="true"></div>
+  <div class="wrap"><div class="row heading"><h1 id="title">三地科技股预测</h1><span id="tag" hidden></span></div>
+  <div class="row meta" id="meta">正在获取研究记录…</div></div>
+ </div>
+</header>
+<main class="wrap" id="content" tabindex="-1">
+ <div id="notice" role="status" hidden></div>
+ <div id="view"><div class="box empty">正在读取预测与核验数据…</div></div>
+ <noscript>看板需要 JavaScript。可直接查阅<a href="scoreboard.json">核验记录</a>。</noscript>
 </main>
-<footer><span>情景估计存在不确定性，仅供研究。</span><div class="links"><a href="forecast-2026-12-29.html">首期原文</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/RESEARCH.md">研究框架</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/docs/scoreboard.json">核验记录</a></div></footer>
-<script>
-const $=s=>document.querySelector(s), node=(tag,...args)=>{let n=document.createElement(tag);n.append(...args);return n};
-const small=t=>node('small',t), link=(t,u)=>{let n=node('a',t);if(/^https:\/\//.test(u)){n.href=u;n.target='_blank';n.rel='noopener noreferrer'}return n};
-const raw='https://raw.githubusercontent.com/Geimini-ting/daily_stock_analysis/main/docs/';
-const names={A:'A 股',HK:'港股',US:'美股'},units={A:'人民币',HK:'港元',US:'美元'},labels={missing:'待补价',conflict:'报价冲突',adjustment:'待复核',pending:'待到期'};
-const pct=(a,b)=>(a>b?'+':'')+((a/b-1)*100).toFixed(2)+'%',fmt=x=>x.toFixed(Math.round(x*1000)%10?3:2);
-let ledger,market=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'A',cache={},serial=0;
-async function read(url){let r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();return r.json()}
-const table=cols=>{let t=node('table');t.append(node('tr',...cols.map(c=>node('th',c))));return t};
-function showStats(){
- let mode=$('#scope').value,g=mode==='snapshot'?'snapshot':'regular';
- let t=table(['市场','1 日','3 日','15 日']);
- for(let [k,name] of Object.entries(names)){
-  let tr=node('tr',node('td',name));
-  for(let h of [1,3,15]){
-   let a=ledger.summary.find(x=>x.group===g&&x.market===k&&x.horizon===h);
-   let v=mode==='recent'?a.recent:a;
-   let c=node('td',node('b',v.n?v.accuracy+'%':'—'),small(v.n?v.hits+' / '+v.n+' 命中':'暂无结果'));
-   if(v.n)c.append(small('恒涨 '+(100*v.up/v.n).toFixed(1)+'%'),small('误差 '+v.mae.toFixed(2)));
-   if(v.pending)c.append(small(v.pending+' 待到期'));
-   if(v.missing)c.append(small(v.missing+' 待核验'));
-   tr.append(c)
-  }t.append(tr)
- }
- $('#matrix').replaceChildren(t);
- $('#note').textContent=g==='snapshot'?'首期单列。亚洲以盘中价为基准，美股跨过 12 月 29 日后计期。':'分市场、分期限独立计算。未核验不计入准确率。';
- $('#stamp').textContent='最近更新 '+ledger.updated.slice(0,16).replace('T',' ')+' 北京时间';
- $('#versions').replaceChildren();
- for(let x of ledger.summary.filter(x=>x.group==='regular')){
-  let v=Object.entries(x.versions).map(([k,a])=>k+' 命中 '+a.hits+'/'+a.n).join('，');
-  if(v)$('#versions').append(node('p',names[x.market]+' '+x.horizon+' 日 · '+v+'。近 20 日过热看涨子集 '+x.heatTest.n+' 条，原判断命中 '+x.heatTest.original+'，反向命中 '+x.heatTest.reverse+'。'))
- }
-}
-function choose(k){
- market=k;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===market));
- let sel=$('#issue');sel.replaceChildren();
- let dates=[...new Set(ledger.rows.filter(r=>r.group!=='legacy'&&r.market===market).map(r=>r.issue))].sort().reverse();
- dates.forEach(d=>sel.add(new Option(d+(d==='2026-12-29'?' · 首期观察':' · 正式预测'),d)));render()
-}
-async function render(){
- const seq=++serial,d=$('#issue').value,file='forecast-'+d+'.json',panel=$('#panel'),k=market;
- panel.replaceChildren();$('#status').textContent='读取中…';
- try{
- let b=cache[d]??=await read('./'+file).catch(()=>read(raw+file));if(seq!==serial)return;
- let x=b.markets.find(x=>x.market===k),rows=ledger.rows.filter(r=>r.issue===d&&r.market===k&&r.group!=='legacy');
- let seed=d==='2026-12-29',s=seed?(k==='US'?'12 月 28 日收盘 · 12 月 30 日起计期':'12 月 29 日 11:19 盘中快照'):x.asof+' 常规收盘 · '+x.version;
- $('#status').textContent=names[k]+' · '+units[k]+'　/　'+s;
- panel.append(node('section',small('研究截止 '+b.quoteCutoff.slice(0,16).replace('T',' ')+' 北京时间'),node('h2',x.title),node('p',x.view),link('行业资料 ↗',x.news)));
- let dates=x.picks[0].targets.map(t=>node('span',t.sessions+' 日',node('br'),t.date.slice(5)));
- for(let [i,p] of x.picks.entries()){
-  let t=table(['基准价',...dates]),name=node('td',node('b',p.name),small(p.code),small(fmt(p.base))),tr=node('tr',name);
-  for(let a of p.targets){
-   let r=rows.find(r=>r.code===p.code&&r.horizon===a.sessions),n=node('strong',pct(a.price,p.base));n.className=a.price>p.base?'up':a.price<p.base?'down':'';
-   let cell=node('td',n,small('估 '+fmt(a.price)));
-   if(r.status==='verified'){
-    let res=small((r.hit?'命中 ':'未中 ')+pct(r.actual,p.base));res.className=r.hit?'ok':'warn';cell.append(small('实 '+fmt(r.actual)),res)
-   }else cell.append(small(labels[r.status]));
-   tr.append(cell)
-  }
-  t.append(tr);let notes=node('details',node('summary',p.sector+' · 判断依据与风险'),node('p',p.analysis),node('p','风险　'+p.risk),link((p.sourceDate||'')+' 公司资料 ↗',p.source),link('历史行情 ↗',p.history));
-  notes.open=i===0;panel.append(node('article',t,notes))
- }
- if(x.review)panel.append(node('details',node('summary','复盘、框架版本与候选比较'),node('p',x.review),node('p',x.skip),small(x.candidates.join(' · '))));
- }catch(e){if(seq===serial)$('#status').textContent='本期数据暂时未能载入，请稍后刷新。'}
-}
-function display(a){
- if(ledger&&a.updated<=ledger.updated)return;
- ledger=a;showStats();choose(market);
- $('#old').replaceChildren();
- for(let r of ledger.rows.filter(r=>r.group==='legacy'))$('#old').append(node('p',names[r.market]+' '+r.target+' '+r.name+'　预计 '+pct(r.estimate,r.base)+'　'+(r.status==='verified'?'实际 '+pct(r.actual,r.base)+(r.hit?' 命中':' 未中'):labels[r.status])));
-}
-$('#scope').onchange=showStats;$('#issue').onchange=render;
-for(let b of document.querySelectorAll('button'))b.onclick=()=>{if(ledger){history.replaceState(null,'','#'+b.dataset.m);choose(b.dataset.m)}};
-Promise.allSettled(['./',raw].map(prefix=>read(prefix+'scoreboard.json?v='+Math.floor(Date.now()/60000)).then(display))).then(()=>{if(!ledger)$('#status').textContent='未能加载成绩，请检查网络后刷新。'});
-</script></html>
+<footer class="wrap"><div class="row"><span id="updated"></span><button id="refresh" class="row" data-icon="refresh">刷新数据</button></div>
+ <div>研究预测有不确定性，仅供参考。<a href="#archive">研究方法与数据来源</a></div>
+</footer>
+<dialog id="detail" aria-labelledby="drawer-name"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

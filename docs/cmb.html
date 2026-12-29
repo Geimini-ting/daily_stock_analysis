@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>招商银行 600036 · 3 天、15 天、30 天走势预测 | 潮汐研究室</title>
+<meta name="description" content="招商银行 A 股未来 3 天、15 天和 30 天的走势预测、观察日期与关键价位。2026 年 12 月 23 日收盘 43.92 元，放量突破后关注 44 元。">
+<meta name="theme-color" content="#f6f8fc">
+<style>
+:root{--ink:#102443;--muted:#52657f;--line:#e0e7ef;--blue:#265bdd;--red:#c13d2b;--green:#087457;--gold:#ffbe91}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button,summary{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #5784ee;outline-offset:4px;border-radius:5px}
+.wrap{max-width:1120px;width:90%;margin:auto}.row,header .wrap,.ticker,.bar,.tags,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);background:white}header .wrap{height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.04em}
+header a{font-size:14px;color:var(--muted)}.ticker{justify-content:flex-start;gap:14px}
+.bar{margin:35px 0 22px}h1{font-size:32px;line-height:1.3;letter-spacing:.02em}
+.code{color:var(--muted);font:600 14px/1.65 ui-monospace,monospace;letter-spacing:.04em}.issue{color:var(--muted);font-size:14px}
+.hero{display:grid;grid-template-columns:46% minmax(0,1fr);border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 34px #18365c0b,0 0 0 1px #13284b0a}
+.outlook{isolation:isolate;position:relative;overflow:hidden;padding:36px 36px 30px;background:radial-gradient(ellipse at 110% 0%,#254e94,transparent 70%),#10284f;color:white;display:flex;flex-direction:column}
+.waves{position:absolute;width:66%;right:-10%;top:-8%;z-index:-1;pointer-events:none}
+.tags{justify-content:flex-start;gap:14px;color:#e6efff;font-weight:600;font-size:15px;letter-spacing:.05em}
+.badge{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.04em;border:1px solid #ffffff45;background:#ffffff0e;color:#e5eeff;border-radius:6px;padding:2px 8px}
+.outlook h2{font-size:26px;letter-spacing:.04em;color:white;line-height:1.4}
+.horizons{display:grid;flex:1;grid-template-rows:repeat(3,1fr);margin-top:12px}
+.horizons article{display:grid;grid-template-columns:105px 1fr;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff2f}
+.period h3,.view strong{font-size:21px;line-height:1.5;font-weight:650}
+.period time{font-size:13px;display:block;color:#cadbf5;font-variant-numeric:tabular-nums}
+.view strong{display:flex;align-items:center;gap:9px;color:var(--gold)}
+.neutral strong{color:#c2defe}
+.view p{font-size:13px;line-height:1.65;color:#e0ebff}
+.basis{font-size:13px;color:#ccddf8;line-height:1.7;margin-top:14px}
+@media(max-width:1000px){.horizons article{grid-template-columns:88px 1fr;gap:8px}.view p{font-size:12px}.period time{font-size:12px}.outlook h2{font-size:23px}}
+@media(max-width:560px){.horizons article{padding:12px 0;grid-template-columns:81px 1fr}.period h3,.view strong{font-size:18px}.view strong{gap:7px}.view svg{width:21px}.outlook h2{font-size:22px}.horizons{margin-top:6px}.basis{margin-top:12px}}
+.chart{padding:32px 36px 23px;min-width:0;display:flex;flex-direction:column}
+.caption{font-size:13px;color:var(--muted)}.quote{font-size:29px;font-weight:700;letter-spacing:-.02em}
+.quote small{font-size:14px;margin-left:4px;font-weight:500}.chart h2{font-size:17px}.tabs{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin:14px 0 5px}
+.tabs button{display:flex;justify-content:center;align-items:baseline;gap:8px;color:var(--muted);padding:8px 0;font-size:14px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tabs b{font-size:16px}.up{color:var(--red)}.down{color:var(--green)}
+.tabs button[aria-pressed=true],.tabs button:hover{color:var(--blue);border-color:var(--blue)}
+.plot{position:relative;height:200px;flex:auto;margin:6px 0;touch-action:pan-y;isolation:isolate}
+#curve{position:absolute;inset:0;width:100%;height:100%;overflow:visible;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:white;padding:4px 10px;line-height:1.7;border-radius:7px;box-shadow:0 4px 10px #10244326;font-size:13px;white-space:nowrap}
+.evidence{color:var(--muted);font-size:14px}.evidence strong{color:var(--ink);font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0;padding:0 4px}
+.levels article{padding:0 8%}.levels article:first-child{padding-left:0}.levels article:last-child{padding-right:0}
+.levels article+article{border-left:1px solid #d8e1ec}
+.levels h3{font-size:14px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:8px}
+.levels h3:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.levels article:first-child h3:before{background:var(--red)}.levels article:last-child h3:before{background:var(--green)}
+.levels b{display:block;font-size:26px;line-height:1.25;margin:9px 0 5px;letter-spacing:-.025em}
+.levels p{color:var(--muted);font-size:14px}
+details{border-block:1px solid #d8e1ec}summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 0;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:20px;font-weight:400;color:var(--muted)}details[open] summary:after{content:"－"}
+.info{font-size:14px;color:var(--muted);max-width:850px;padding-bottom:22px}
+.info p{margin-bottom:12px}.info b{color:var(--ink)}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer{font-size:13px;color:var(--muted);padding:20px 0 28px;flex-wrap:wrap}
+@media(max-width:1000px){.outlook,.chart{padding:26px}.tabs{gap:9px}.tabs button{gap:5px}.levels b{font-size:23px}.wrap{width:93%}}
+@media(max-width:800px){.wrap{max-width:610px;width:91%}.hero{grid-template-columns:1fr;border-radius:19px}.levels{display:block;margin:15px 0}.levels article,.levels article:first-child,.levels article:last-child{display:grid;grid-template-columns:7em auto;align-items:center;gap:4px;padding:14px 0}.levels article+article{border-left:0;border-top:1px solid var(--line)}.levels b{margin:0;font-size:21px}.levels p{grid-column:2}.plot{height:172px}.basis{margin-top:8px}.waves{width:52%}}
+@media(max-width:560px){header .wrap{height:56px}.logo{font-size:16px;gap:7px}.logo svg{width:29px}.bar{margin:19px 0 15px;gap:6px;align-items:center}.ticker{gap:9px}h1{font-size:24px}.code,.issue{font-size:12px;letter-spacing:0}.issue span{display:none}.outlook,.chart{padding:21px}.tags{font-size:14px}.basis,.caption{font-size:12px}.chart h2{font-size:16px}.quote{font-size:25px}.tabs{gap:8px;margin-top:8px}.tabs button{font-size:12px;gap:4px}.tabs b{font-size:14px}.plot{height:166px}.levels article,.levels article:first-child,.levels article:last-child{grid-template-columns:6.3em auto}.levels h3,.levels p,header a{font-size:13px}.levels b{font-size:19px}.evidence{font-size:13px}footer{font-size:12px;gap:4px 14px}}
+@media(max-width:370px){.chart,.outlook{padding:17px}.tabs button{flex-direction:column;align-items:center;gap:0}.issue{font-size:11px}.ticker{gap:6px}h1{font-size:21px}}
+.lower strong{color:#89ecd2}.today{font-size:14px;margin-left:8px;white-space:nowrap}.issue time{font-weight:600;color:var(--ink)}.revision{margin-top:14px;font-size:14px;color:#435a74;line-height:1.75}.revision strong{color:var(--ink);font-weight:650}.levels{margin-top:24px}.caption{letter-spacing:0}.links a{display:inline-block}
+@media(max-width:560px){.today{display:block;text-align:right;font-size:12px;line-height:1.15}.revision{font-size:13px;margin-top:16px}.view p{line-height:1.55}.view strong{margin-bottom:2px}.levels{margin-top:10px}.issue{white-space:nowrap}.chart .row{gap:4px}.quote{line-height:1.35}}
+.pc{margin-top:30px;scroll-margin-top:16px;padding-bottom:24px;border-bottom:1px solid #d8e1ec}
+.pc-head,.pc-top,.pc-value,.pc-key,.pc-key span{display:flex;align-items:center}
+.pc-head{gap:12px}.pc-head h2{font-size:23px}.pc-head span{font-size:12px;color:#52657f;border:1px solid #cbd6e6;border-radius:6px;padding:1px 7px}
+.pc-ref,.pc-note,.pc-key,.pc-grid p,.pc-top time{color:var(--muted);font-size:13px}
+.pc-ref{font-size:14px;margin-top:4px}.pc b{color:var(--ink);font-weight:600}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:18px;box-shadow:0 6px 24px #18365c08,0 0 0 1px #13284b0d;padding:22px 0;margin-top:16px}
+.pc-grid article{padding:0 24px}.pc-grid article+article{border-left:1px solid var(--line)}
+.pc-top{justify-content:space-between;gap:8px}.pc-top h3{font-size:17px}
+.pc-value{font-size:30px;line-height:1.35;font-weight:700;margin-top:9px;align-items:baseline;flex-wrap:wrap}
+.pc-value small{font-size:14px;margin-left:4px;font-weight:500}.pc-value span{font-size:13px;font-weight:600;margin-left:auto;white-space:nowrap}
+.pc-range{position:relative;background:#edf1f7;height:6px;border-radius:4px;margin:19px 0 13px}
+.pc-range i,.pc-range:after,.pc-range:before{position:absolute;display:block;content:""}
+.pc-range i{left:var(--start);right:calc(100% - var(--stop));height:100%;background:#9bbafa;border-radius:4px}
+.pc-range:before{left:50.42%;border-left:1.5px dashed #5d708a;top:-6px;bottom:-6px;z-index:1}
+.pc-range:after{top:50%;left:var(--mid);transform:translate(-50%,-50%);height:10px;width:10px;border-radius:50%;background:#265bdd;border:2px solid white;box-shadow:0 0 0 1px #265bdd30;z-index:2}
+.pc-grid p{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.pc-key{gap:10px 22px;flex-wrap:wrap;margin:16px 0 6px;font-size:12px}.pc-key span{gap:7px}.pc-key span:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}.pc-key span:nth-child(2):before{background:none;width:0;height:13px;border-radius:0;border-left:1.5px dashed #5d708a}.pc-key span:last-child:before{border-radius:3px;width:17px;height:6px;background:#9bbafa}
+.pc-note a{white-space:nowrap;margin-left:5px}
+@media(max-width:1050px){.pc-grid article{padding:0 16px}.pc-value{font-size:26px}.pc-value span{font-size:12px}.pc-grid p{font-size:12px}}
+@media(max-width:800px){.pc{margin-top:20px;padding-bottom:18px}.pc-grid{grid-template-columns:1fr;padding:0 18px;margin-top:12px}.pc-grid article{padding:15px 0}.pc-grid article+article{border-left:0;border-top:1px solid var(--line)}.pc-value{margin-top:3px}.pc-range{margin:14px 0 10px}.pc-head h2{font-size:21px}.pc-ref,.pc-note{font-size:13px}.pc-key{gap:5px 13px}.pc-key span{gap:5px}}
+.bp{margin-top:30px;padding-bottom:24px;border-bottom:1px solid #d8e1ec;scroll-margin-top:16px}
+.bp .pc-head{flex-wrap:wrap;gap:6px 12px}.bp .pc-head time{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:auto}
+.bp-box{display:grid;grid-template-columns:32% 1fr;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 24px #18365c08,0 0 0 1px #13284b0d;margin:15px 0 12px}
+.bp-lead{background:linear-gradient(135deg,#10284f,#1c4078);padding:26px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.bp-lead h3{font-size:22px;line-height:1.4}.bp-lead p{font-size:14px;line-height:1.8;color:#e1ebfc;margin:10px 0 18px}
+.bp-limit{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding-top:14px;border-top:1px solid #ffffff38;font-size:13px;color:#dae7ff}
+.bp-limit b{font-size:27px;line-height:1.35;color:var(--gold)}.bp-limit small{font-size:14px;margin-left:3px}
+.bp-steps{list-style:none;margin:0;padding:4px 26px;display:grid}
+.bp-steps li{display:grid;align-items:baseline;grid-template-columns:26px 5em 1fr;gap:10px;padding:16px 0;line-height:1.75}
+.bp-steps li+li{border-top:1px solid var(--line)}
+.bp-steps span{font-size:12px;color:#325fb3;background:#eff4ff;font-weight:650;border-radius:7px;line-height:25px;text-align:center}
+.bp-steps h3{font-size:15px}.bp-steps p{font-size:14px;color:#455b78}.bp-steps strong{color:var(--ink);white-space:nowrap;font-weight:600}
+.bp-note{font-size:13px;color:var(--muted);line-height:1.75}.bp-note b{color:#284267}
+@media(max-width:1000px){.bp-box{grid-template-columns:31% 1fr}.bp-lead{padding:20px}.bp-steps{padding:2px 18px}.bp-steps li{grid-template-columns:23px 4.3em 1fr;gap:8px}.bp-lead h3{font-size:20px}}
+@media(max-width:800px){.bp{margin-top:20px;padding-bottom:18px}.bp-box{grid-template-columns:1fr;margin-top:12px}.bp-lead{padding:19px}.bp-lead p{margin:7px 0 11px;font-size:13px}.bp-limit{justify-content:space-between;padding-top:10px}.bp-limit b{font-size:23px}.bp-steps li{grid-template-columns:25px 1fr;gap:4px 9px;padding:13px 0}.bp-steps p{grid-column:2;font-size:13px}.bp .pc-head time{font-size:12px}}
+@media(max-width:490px){.bp .pc-head time{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1b51c2"/><path d="M6 13q5-5 11-1t11-1M6 18q5-5 11-1t11-1M6 23q5-5 11-1t11-1" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>潮汐研究室</div>
+<a href="./next.html" style="display:inline-flex;align-items:center;gap:9px;background:#164eb3;color:white;border-radius:22px;padding:8px 15px;font-weight:600;font-size:14px">三地科技股 · 每市 5 选 <span aria-hidden="true">→</span></a>
+<a href="./next.html#results" style="display:inline-flex;align-items:center;gap:9px;margin:5px 0;background:#0d6258;color:white;border-radius:22px;padding:8px 15px;font-weight:600;font-size:14px">1 · 3 · 15 日准确率 <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" id="trend">
+<div class="bar" id="forecast"><div class="ticker"><h1>招商银行</h1><span class="code">600036.SH</span></div><div class="issue"><span>第 001 期　·　</span><time datetime="2026-12-23">2026.12.23</time> 收盘版</div></div>
+<div class="hero">
+<section class="outlook" aria-labelledby="future-heading">
+<svg class="waves" viewBox="0 0 320 280" aria-hidden="true" fill="none" stroke="#97c3ff" stroke-opacity=".25"></svg>
+<div class="tags"><h2 id="future-heading">未来走势预测</h2><span class="badge">低置信度</span></div>
+<div class="horizons">
+<article>
+<div class="period"><h3>3 天</h3><time datetime="2026-12-25">2026-12-25</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l7-7 4 4L23 3m-7 0h7v7"/></svg>震荡偏涨</strong><p>收盘距日内高点仅 0.02 元，有望再试 44 元。</p></div>
+</article>
+<article class="neutral">
+<div class="period"><h3>15 天</h3><time datetime="2027-01-07">2027-01-07</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h21m-6-6 6 6-6 6"/></svg>高位整理</strong><p>接近前高，回落时看 43.52 元能否守住。</p></div>
+</article>
+<article class="lower">
+<div class="period"><h3>30 天</h3><time datetime="2027-01-22">2027-01-22</time></div>
+<div class="view"><strong><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l7 7 4-4 10 10m-7 0h7V9"/></svg>震荡偏弱</strong><p>股价高于 20 日均线约 3.3%，留意回落。</p></div>
+</article>
+</div>
+<p class="basis">基准为 12 月 23 日收盘价 <b>43.92 元</b>，日期为观察日。<br>按自然日计算，第 3 天为周六，提前至周五收盘观察。</p>
+</section>
+<section class="chart" aria-label="历史收盘走势">
+<div class="row"><div><h2>历史收盘走势</h2><div class="caption">截至 2026 年 12 月 23 日</div></div><div class="quote" aria-label="收盘 43.92 元，今日涨 2.31%">43.92<small>元</small><span class="today up">+2.31%</span></div></div>
+<div class="tabs" role="group" aria-label="选择交易日涨跌幅区间">
+<button data-n="5" aria-pressed="false">5 日<b class="up">+4.30%</b></button>
+<button data-n="20" aria-pressed="true">20 日<b class="up">+1.67%</b></button>
+<button data-n="60" aria-pressed="false">60 日<b class="up">+7.59%</b></button>
+</div>
+<div class="plot" tabindex="0" role="group" aria-label="收盘价相对区间首日的涨跌幅，左右键逐日查看"><svg id="curve" role="img" aria-label="近 20 日累计涨跌幅"></svg><output id="tip" hidden></output></div>
+<p class="evidence">今日成交量较昨日增加约 <strong>55%</strong>，收盘突破上版观察位 <strong>43.52 元</strong>，距此前 60 个交易日的最高收盘价仅 0.08 元。</p>
+</section>
+</div>
+<p class="revision"><strong>收盘后调整</strong>　3 天仍偏涨，15 天仍看整理。30 天由偏涨调整为偏弱。相似突破后，43 次中有 19 次在 30 天后收高，持续上涨的证据有限。</p>
+<section class="levels" aria-label="三个关键收盘价位">
+<article><h3>前高</h3><b>44.00 元</b><p>连续两天收在上方，月度回落的可能性降低。</p></article>
+<article><h3>回落支撑</h3><b>43.52 元</b><p>守住原突破位，短线仍占优势。</p></article>
+<article><h3>昨日收盘</h3><b>42.93 元</b><p>收盘跌破这里，今天的涨幅将全部回吐。</p></article>
+</section>
+<details id="results"><summary>历史对照、原预测与核验规则</summary>
+<div class="info" id="method">
+<p><b>历史对照。</b>在 2013 年 1 月 4 日至 2026 年 12 月 16 日的招行日线中，选取单日涨幅至少 2%、成交量至少为前一天的 1.3 倍、收盘高于此前 20 日所有收盘价且位于当日振幅顶部 20% 的日期。相邻入选日期间隔超过 30 个自然日。</p>
+<p>3、15、30 天后收高的次数分别为 20/39、21/40、19/43，30 天涨跌幅中位数为 −2.64%。允许观察窗口重叠时，30 天后收高 33/65 次，中位数为 +0.35%。结果对样本选择敏感，不能把这些比例当作本次预测的胜率。</p>
+<p><b>复核方式。</b>按北京时间 15:00 未复权收盘价与 43.92 元比较。3 天看高，30 天看低，平盘计错。15 天只作定性观察。周末期末看前一周五，其他缺价待查。除息会影响未复权价格。</p>
+<p><b>保留初版。</b>同日早先发布的三期判断只使用了截至 12 月 18 日的行情。本版新增 21 日至 23 日的招行行情，单独记录，不改动初版，也不把两个版本算成独立样本。</p>
+<p><b>原双周预测。</b>GPT-6.3 Astra 于 2026 年 12 月 23 日 14:46 登记，预计 12 月 30 日与 2027 年 1 月 6 日收盘均高于 12 月 23 日。两周为主，一周仅作观察。平盘计错，缺价不替代，判断失效也保留原方向。新列出的三个期限单独记录。</p>
+<p><b>历史回放。</b>原 52 期指标判断命中 28 期（53.85%）。用 17 项量价信息复核，早段命中 78/154（50.65%），同期始终看涨为 90/154。后段命中 87/154（56.49%），同期始终看涨为 80/154。两段各缺 2 期。历史样本有复用，不能据此认定准确率达到 80%，也不能把回放成绩当成本期上涨概率。</p>
+<p>图中百分比以所选区间首个收盘价为基准。5 日均价 42.88 元，20 日和 60 日均价均约 42.52 元。行情来源为 <a href="https://cn.investing.com/equities/merchants-bank-historical-data">英为财情历史行情</a> 和 <a href="https://qt.gtimg.cn/q=sh600036">腾讯证券</a>，行情链接随日期滚动。</p>
+<div class="links"><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-close-20261223.json">收盘版记录 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-outlook-20261223.json">初版三期预测 ↗</a><a href="./archive-001.html#results">52 期明细与导出 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/a0c22dd5fe6c05d9f8617f62d6e1c95e557efa14/records/context.json">原始预测 ↗</a><a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-review-20261223.json">初版复核 ↗</a></div>
+</div></details>
+<section class="pc" id="prices" aria-labelledby="pc-title">
+<div class="pc-head"><h2 id="pc-title">预计收盘价</h2><span>低置信度</span></div>
+<p class="pc-ref">相对 2026 年 12 月 23 日收盘价 <b>43.92 元</b> 计算涨跌。下列价格为观察日收盘估计，不代表期间最高价。</p>
+<div class="pc-grid">
+<article>
+<div class="pc-top"><h3>3 天</h3><time datetime="2026-12-25">2026-12-25</time></div>
+<div class="pc-value">44.21<small>元</small><span class="up">+0.29 元　+0.66%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:38.75%;--stop:63.96%;--mid:56.46%"><i></i></div>
+<p>历史参考区间 <b>43.36–44.57 元</b></p>
+</article>
+<article>
+<div class="pc-top"><h3>15 天</h3><time datetime="2027-01-07">2027-01-07</time></div>
+<div class="pc-value">44.09<small>元</small><span class="up">+0.17 元　+0.39%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:15.63%;--stop:92.50%;--mid:53.96%"><i></i></div>
+<p>历史参考区间 <b>42.25–45.94 元</b></p>
+</article>
+<article>
+<div class="pc-top"><h3>30 天</h3><time datetime="2027-01-22">2027-01-22</time></div>
+<div class="pc-value">42.76<small>元</small><span class="down">−1.16 元　−2.64%</span></div>
+<div class="pc-range" aria-hidden="true" style="--start:3.75%;--stop:70.83%;--mid:26.25%"><i></i></div>
+<p>历史参考区间 <b>41.68–44.90 元</b></p>
+</article>
+</div>
+<div class="pc-key"><span>预计收盘价</span><span>基准价</span><span>历史中间 50% 区间</span></div>
+<p class="pc-note">按相似行情的涨跌幅中位数折算，3、15、30 天分别有 39、40、43 个有效样本。区间仅描述历史波动，实际价格可能超出范围。<a href="https://github.com/Geimini-ting/daily_stock_analysis/blob/main/records/001-prices-20261223.json">查看测算记录 ↗</a></p>
+</section>
+<section class="bp" id="buy-plan" aria-labelledby="bp-title">
+<div class="pc-head"><h2 id="bp-title">购买计划建议</h2><span>未建仓 · 保守示例</span><time datetime="2026-12-23">2026.12.23 收盘后制定</time></div>
+<div class="bp-box">
+<div class="bp-lead">
+<h3>先观望，等回落企稳</h3>
+<p>以 43.92 元收盘价计算，15 天估价仅高出 0.17 元，30 天估价低了 1.16 元。现价附近不追涨。</p>
+<div class="bp-limit">试买价格上限<b>43.31<small>元</small></b></div>
+</div>
+<ol class="bp-steps">
+<li><span aria-hidden="true">01</span><h3>等信号</h3><p>12 月 24 日至 30 日，回落后，若收盘价<strong>高于前一交易日</strong>且落在 <strong>42.94–43.31 元</strong>，再考虑下一步。没有信号就跳过。</p></li>
+<li><span aria-hidden="true">02</span><h3>只试一次</h3><p>次一交易日若价格不低于信号日收盘价，且未超过 <strong>43.31 元</strong>，可考虑试买，金额不超过招行预留资金的 <strong>10%</strong>。超出范围就放弃，不加仓。</p></li>
+<li><span aria-hidden="true">03</span><h3>退出条件</h3><p>计划期内一旦收盘 ≤ <strong>42.93 元</strong>，取消试买，已买则考虑次一交易日退出。若先触及 <strong>44.09 元</strong>，未买则取消计划，已买可考虑止盈。<strong>2027 年 1 月 7 日</strong>到期重评。</p></li>
+</ol>
+</div>
+<p class="bp-note"><b>上限怎么算？</b> 用 15 天估价 44.09 元和 12 月 22 日收盘价 42.93 元作参考。以 43.31 元买入，到上方相差 0.78 元，到下方相差 0.38 元，满足本示例至少 2 比 1 的价差要求。未计交易费用，跳空或延迟成交可能使每股损失超过 0.38 元。价格和仓位规则未经回测。</p>
+</section>
+</main>
+<footer class="wrap"><span>潮汐研究室　/　招商银行走势观察</span><span>仅供研究，不构成投资建议</span></footer>
+<script>
+const returns=[0,-0.53895,-0.31847,-0.44096,-0.75943,1.0779,2.1803,1.46987,4.75257,4.85056,4.53209,4.50759,3.99314,5.46301,4.16463,3.57668,2.44978,2.32729,4.11563,5.31602,3.20921,5.19353,6.6879,5.78148,4.58109,4.21362,4.21362,5.04655,5.36502,5.36502,4.26262,4.4341,5.16903,6.32043,6.44292,5.63449,6.12445,7.7903,5.97746,6.6144,5.83048,6.27144,4.31161,2.86624,3.72366,2.86624,3.01323,3.3317,3.96864,3.55218,4.26262,4.04214,4.14013,4.97305,3.62567,3.16022,3.47869,4.80157,4.16463,5.16903,7.59432];
+const days='09-22 09-23 09-24 09-28 09-29 09-30 10-08 10-09 10-12 10-13 10-14 10-15 10-16 10-19 10-20 10-21 10-22 10-23 10-26 10-27 10-28 10-29 10-30 11-02 11-03 11-04 11-05 11-06 11-09 11-10 11-11 11-12 11-13 11-16 11-17 11-18 11-19 11-20 11-23 11-24 11-25 11-26 11-27 11-30 12-01 12-02 12-03 12-04 12-07 12-08 12-09 12-10 12-11 12-14 12-15 12-16 12-17 12-18 12-21 12-22 12-23'.split(' ');
+const $=sel=>document.querySelector(sel);
+$('.waves').innerHTML=Array.from({length:25},(_,i)=>'<path d="M'+(20+i*7)+' -20 C 260 80 105 '+(135+i*4)+' 345 '+(140+i*5)+'"/>').join('');
+const plot=$('.plot'),curve=$('#curve'),tip=$('#tip'),tabs=[...document.querySelectorAll('[data-n]')];
+let n=20,focusDay=20,geometry;
+const pct=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+function draw(){
+ const w=plot.clientWidth,h=plot.clientHeight,L=39,R=w-19,B=h-28,T=12;
+ const a=returns.slice(-n-1),v=a.map(t=>100*(t-a[0])/(100+a[0]));
+ const delta=Math.max(...v)-Math.min(...v),step=delta>7?2:delta>2?1:.5;
+ const lo=Math.floor(Math.min(...v)/step)*step,hi=Math.ceil(Math.max(...v)/step)*step;
+ const X=i=>L+i*(R-L)/n,Y=y=>T+(hi-y)*(B-T)/(hi-lo);
+ geometry={X,Y,L,R,v,B,T};
+ let html='<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#336eee" stop-opacity=".22"/><stop offset="1" stop-color="#336eee" stop-opacity=".015"/></linearGradient></defs>';
+ for(let t=lo;t<=hi;t+=step){
+  html+='<path stroke="'+(t===0?'#b5c2d6':'#e5ecf5')+'" d="M'+L+' '+Y(t)+'H'+R+'"/><text text-anchor="end" font-size="11" fill="#586b85" x="'+(L-8)+'" y="'+(Y(t)+4)+'">'+t+'%</text>';
+ }
+ const k=w<380?3:5;
+ for(let j=0;j<k;j++){
+  const i=Math.round(n*j/(k-1));
+  html+='<text text-anchor="middle" font-size="11" fill="#586b85" x="'+X(i)+'" y="'+(h-6)+'">'+days[days.length-1-n+i].replace('-','/')+'</text>';
+ }
+ const line=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join(' ');
+ html+='<path d="'+line+'V'+B+'H'+L+'Z" fill="url(#fill)"/><path d="'+line+'" fill="none" stroke="#265bdd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+ html+='<g transform="translate('+R+' '+Y(v[n])+')"><circle r="8" fill="#265bdd" opacity=".15"/><circle r="4.3" fill="#265bdd" stroke="white" stroke-width="1.5"/></g>';
+ curve.innerHTML=html+'<g id="cursor" visibility="hidden"><path stroke="#254788" stroke-dasharray="3 3" d="M0 '+T+'V'+B+'"/><circle r="5" fill="#265bdd" stroke="white" stroke-width="2"/></g>';
+ curve.setAttribute('aria-label','近 '+n+' 个交易日累计涨跌幅 '+pct(v[n]));
+ clearTip();
+}
+function clearTip(){tip.hidden=true;$('#cursor').setAttribute('visibility','hidden')}
+function show(i){
+ const {X,Y,v}=geometry;
+ focusDay=Math.max(0,Math.min(n,i));
+ const x=X(focusDay),y=Y(v[focusDay]),mark=$('#cursor');
+ mark.setAttribute('visibility','visible');mark.setAttribute('transform','translate('+x+' 0)');
+ mark.querySelector('circle').setAttribute('cy',y);
+ tip.textContent=days[days.length-1-n+focusDay].replace('-','/')+'　'+pct(v[focusDay]);tip.hidden=false;
+ tip.style.left=Math.max(0,Math.min(plot.clientWidth-tip.offsetWidth,x-tip.offsetWidth/2))+'px';
+ tip.style.top=(y>46?y-41:y+13)+'px';
+}
+for(const btn of tabs)btn.addEventListener('click',()=>{
+ n=Number(btn.dataset.n);focusDay=n;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));draw();
+});
+function point(e){const {L,R}=geometry;show(Math.round((e.clientX-plot.getBoundingClientRect().left-L)*n/(R-L)))}
+plot.addEventListener('pointermove',point);plot.addEventListener('pointerdown',point);
+plot.addEventListener('pointerleave',clearTip);plot.addEventListener('blur',clearTip);
+plot.addEventListener('keydown',e=>{
+ if(e.key==='Escape')return clearTip();
+ const to={ArrowLeft:focusDay-1,ArrowRight:focusDay+1,Home:0,End:n};
+ if(Object.hasOwn(to,e.key)){e.preventDefault();show(to[e.key])}
+});
+function jump(){if(['#results','#method'].includes(location.hash))$('#results').open=true}
+jump();window.addEventListener('hashchange',jump);draw();new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

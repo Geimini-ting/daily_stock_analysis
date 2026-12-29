@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" width="200" height="110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sky" x1=".4" y1="0" x2=".5" y2="1">
+      <stop stop-color="#b2efe1" stop-opacity=".55"/><stop offset="1" stop-color="#dbf9f0" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="river" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#68caba" stop-opacity=".3"/><stop offset="1" stop-color="#92e9d9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wall" x1=".25" y1="0" x2=".65" y2="1">
+      <stop stop-color="#f1fffa"/><stop offset="1" stop-color="#9ce7db"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".25" y1="0" x2=".9" y2="1">
+      <stop stop-color="#42b6a7"/><stop offset="1" stop-color="#b2eee3"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="54" r="39" fill="url(#sky)"/>
+  <g stroke="#8cd7c9" stroke-width=".65" opacity=".72">
+    <path d="M30 54h18m-11-3h18m105-22h20m-9-2h15M8 72h18m121-33h16m-2-2h7"/>
+    <path d="M41 36q2-1 3.7 1.7 1.1-3.2 4-3.2M51 30q1.8-.3 2.8 1.4.8-2.3 3.2-2.5" stroke="#259b8e" stroke-width="1"/>
+  </g>
+  <path fill="#c6f0e8" d="M21 88v-9h4v-6l7-4v11h6V63l5-5h4v19h3V60l6-2v21h7V53l8-2v14h3V48l6-3 6 1v16h8V43l7-5 4 6v17h7V33l5 2 2 15 6 5v8h8V44l3-3h4v27h9l5-8v-6l7-8h4v12h8V39l6-4 6 4v24h8V53l7-3v38Z"/>
+  <path fill="#8cdccf" opacity=".75" d="M30 88V77h4v-4h6v13h6V68l7-3v22h6v-8h4V63h5v24h6V72l4-2V55h8v16h6V57h14v30h5V52l7 6v18h14V55h8v20h16V66l6-6 6 2v14h7V52h7v30h9V62l9-6v32Z"/>
+  <g stroke="#39aa9d" stroke-width=".95">
+    <!-- Oriental Pearl -->
+    <path d="M67 11v22m-1-11h2l.6 11h-3.2Z" fill="#52b3a4"/>
+    <path d="M64.5 36h5l1 28h-7Z" fill="url(#wall)"/>
+    <path d="M67 40v22m-2 8-7 18m11-18 7 18M66 73v14m3-14v14" stroke-width="1.4"/>
+    <path d="M58 88h-3l9-20 2 1Zm15 0h4l-8-20-2 1Z" fill="url(#shade)"/>
+    <g fill="url(#wall)">
+      <circle cx="67" cy="27" r="1.9"/><circle cx="67" cy="36.5" r="5.8"/><circle cx="67" cy="66.8" r="8.7"/>
+    </g>
+    <path fill="url(#shade)" stroke="none" d="M64 41q6-2 5-9 8 8-5 9m0 33q8-5 5-15 7 4 6 9-1 7-11 6Z"/>
+    <path d="M60.6 36.4h12.8M58 67h18m-15 3.4h12M63 39h8m-7.8 5h7.6m-7.6 4h7.6m-7.6 4h7.6"/>
+    <!-- Jin Mao -->
+    <path d="M99 29v9m-10 49V65h2v-7h1v-5h1v-5h1v-5h2v-4h2v-3h2v3h2v4h2v5h1v5h1v5h1v7h2v22Z" fill="url(#wall)"/>
+    <path d="M99 39v45h9V65h-2V55h-2v-7h-2v-5Z" fill="url(#shade)" stroke="none"/>
+    <path d="M94 47h10m-11 5h12m-13 5h14m-15 5h16m-17 5h18m-9-27v37m-4-17v17m8-17v17" stroke-width=".7"/>
+    <!-- Shanghai World Financial Center -->
+    <path d="M114 87l3-62 15 3 3 59Z" fill="url(#wall)"/>
+    <path d="M132 28q-2 25-15 58h18Z" fill="url(#shade)"/>
+    <path d="m119 28 10 2-2.5 8-6.5-1Z" fill="#e3faf4"/>
+    <path d="m119 39-1 34m3-33-.3 24m2.8-24V54" stroke-width=".55"/>
+    <!-- Shanghai Tower -->
+    <path d="M134 86q10-41 6-72l14-6q6 20 3 42-.4 10 6 36Z" fill="url(#wall)"/>
+    <path d="M154 8q-10 16-6 41 2 17-9 37h24q-6-26-6-36 3-23-3-42Z" fill="url(#shade)"/>
+    <path d="M142 18q5.8-5 11-6m-10 15q5-4 12-4m-12 13q5-3 13-2m-13 12q5.8-2 12.5-1m-14 11q6-1.5 14 0m-16 11q7-1 17 2" stroke="#fff" stroke-width=".8" opacity=".88"/>
+    <path d="M153 15q-4 13-2 35 1 14-6 28m10-58q-2 12 0 26-1 19-4 28" stroke-width=".5"/>
+  </g>
+  <g stroke="#55b9aa" stroke-width=".9">
+    <path fill="url(#wall)" d="M29 88v-6h11v-6l6-2 7 3v11m22 0V65l6-4 7 4v23m-8-25v22m6 3v-9l10-3 10 2v10m1 0V71l7-4 7 4v17m5 0V76h12v12m9 0V75l8-4 7 3v14m2 0V55l7-5 8 3v35m1 0V66l11-3 6 3v22"/>
+    <path d="M41 79h11m-11 3h11m31-15v13m2-13v13m29-11v13m3-11v11m37-9v12m17-33v31m4-28v25m-8-23v25m18-14v14m4-14v14m4-14v14"/>
+  </g>
+  <path d="M14 89h186v21H40Z" fill="url(#river)"/>
+  <path fill="#60c9b8" d="M24 89q12-1 17-4h9l5-3 10 4 12-4 11 3 15-3 8 4 12-3 12 2 11-5 6 4 13-2 7 3 15-3 13 2v5Z"/>
+  <path stroke="#2aa693" stroke-width="1.2" d="M23 89h177"/>
+  <g stroke="#7bd4c5" stroke-width=".9">
+    <path d="M12 93h26m4 2h16m4-3h17m-23 6h16m-4 3h10m10-6h22m-14-3h18m12 5h14m-6-4h28m-20 7h11m5-4h9m11-4h26m-16 4h12m-22 5h14m-91 3h31"/>
+    <path stroke="#fff" d="M42 91h25m35 5h30m12-5h30M80 99h17m55 4h14"/>
+  </g>
+</svg>
