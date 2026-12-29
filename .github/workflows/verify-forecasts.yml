@@ -1,0 +1,45 @@
+name: Verify tech forecasts
+on:
+  schedule:
+    - cron: '17 22 * * *'
+    - cron: '53 8 * * *'
+    - cron: '13 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/forecast-*.json'
+      - 'docs/research.json'
+      - 'settle.py'
+      - 'test_settle.py'
+      - '.github/workflows/verify-forecasts.yml'
+permissions:
+  contents: write
+concurrency:
+  group: verify-forecasts
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Reconcile local trading days and close prices
+        run: |
+          python3 -m pip install --quiet requests
+          python3 -B -m unittest test_settle
+          python3 -B settle.py
+      - name: Publish the verified ledger only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet HEAD -- docs/scoreboard.json && git ls-files --error-unmatch docs/scoreboard.json >/dev/null 2>&1; then exit 0; fi
+          sha=$(git rev-parse --verify HEAD:docs/scoreboard.json 2>/dev/null || true)
+          base64 -w0 docs/scoreboard.json > "$RUNNER_TEMP/ledger.b64"
+          jq -n --rawfile content "$RUNNER_TEMP/ledger.b64" --arg sha "$sha" '{message:"Verify matured tech forecasts and update accuracy",branch:"main",content:$content} + (if $sha=="" then {} else {sha:$sha} end)' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/docs/scoreboard.json" --input - --jq .commit.html_url
