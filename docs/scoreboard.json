@@ -871,7 +871,10 @@
    "target": "2026-12-29",
    "estimate": 408,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 397.98,
+   "actualPct": -1.5194,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -886,7 +889,10 @@
    "target": "2026-12-29",
    "estimate": 611,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 602.76,
+   "actualPct": -0.6183,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -901,7 +907,10 @@
    "target": "2026-12-29",
    "estimate": 236.3,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 232.72,
+   "actualPct": -0.8394,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -916,7 +925,10 @@
    "target": "2026-12-29",
    "estimate": 260.9,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 263.13,
+   "actualPct": 1.4849,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -931,7 +943,10 @@
    "target": "2026-12-29",
    "estimate": 283.6,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 279.66,
+   "actualPct": -0.879,
+   "hit": false
   }
  ],
  "summary": [
@@ -1417,6 +1432,26 @@
   "HK/00268/2026-12-29": {
    "close": 8.37,
    "checked": "2026-12-29T18:58+08:00"
+  },
+  "US/AVGO/2026-12-29": {
+   "close": 397.98,
+   "checked": "2026-12-30T10:45+08:00"
+  },
+  "US/STX/2026-12-29": {
+   "close": 602.76,
+   "checked": "2026-12-30T10:45+08:00"
+  },
+  "US/ANET/2026-12-29": {
+   "close": 232.72,
+   "checked": "2026-12-30T10:45+08:00"
+  },
+  "US/CRWD/2026-12-29": {
+   "close": 263.13,
+   "checked": "2026-12-30T10:45+08:00"
+  },
+  "US/MDB/2026-12-29": {
+   "close": 279.66,
+   "checked": "2026-12-30T10:45+08:00"
   }
  },
  "adjustments": [],
@@ -1424,5 +1459,5 @@
   "forecast-2026-12-29.json": "d49c051ff7f2a92d61e6fde643c4841c71909b25e12412893a47f80b0922fe03"
  },
  "checkedDate": "2026-12-30",
- "updated": "2026-12-30T00:51+08:00"
+ "updated": "2026-12-30T10:45+08:00"
 }
