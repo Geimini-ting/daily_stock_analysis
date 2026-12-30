@@ -16,7 +16,10 @@
    "target": "2026-12-30",
    "estimate": 392,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 368.25,
+   "actualPct": -4.749,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -61,7 +64,10 @@
    "target": "2026-12-30",
    "estimate": 24.45,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 25.36,
+   "actualPct": 2.7553,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -106,7 +112,10 @@
    "target": "2026-12-30",
    "estimate": 186.5,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 178.1,
+   "actualPct": -3.4322,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -151,7 +160,10 @@
    "target": "2026-12-30",
    "estimate": 70.1,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 67.67,
+   "actualPct": -2.745,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -196,7 +208,10 @@
    "target": "2026-12-30",
    "estimate": 42,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 41.05,
+   "actualPct": -2.7021,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -241,7 +256,10 @@
    "target": "2026-12-30",
    "estimate": 19.7,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 19.47,
+   "actualPct": -2.1116,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -286,7 +304,10 @@
    "target": "2026-12-30",
    "estimate": 67.8,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 66.4,
+   "actualPct": -1.2639,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -331,7 +352,10 @@
    "target": "2026-12-30",
    "estimate": 36.55,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 35.34,
+   "actualPct": -2.591,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -376,7 +400,10 @@
    "target": "2026-12-30",
    "estimate": 82.4,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 81.6,
+   "actualPct": -0.609,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -421,7 +448,10 @@
    "target": "2026-12-30",
    "estimate": 8.61,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 8.47,
+   "actualPct": -0.9936,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -1206,19 +1236,19 @@
    "group": "snapshot",
    "market": "A",
    "horizon": 1,
-   "n": 0,
-   "hits": 0,
-   "accuracy": null,
-   "up": 0,
-   "mae": null,
-   "pending": 5,
+   "n": 5,
+   "hits": 1,
+   "accuracy": 20.0,
+   "up": 1,
+   "mae": 4.026,
+   "pending": 0,
    "missing": 0,
    "recent": {
-    "n": 0,
-    "hits": 0,
-    "accuracy": null,
-    "up": 0,
-    "mae": null,
+    "n": 5,
+    "hits": 1,
+    "accuracy": 20.0,
+    "up": 1,
+    "mae": 4.026,
     "pending": 0,
     "missing": 0
    }
@@ -1269,19 +1299,19 @@
    "group": "snapshot",
    "market": "HK",
    "horizon": 1,
-   "n": 0,
-   "hits": 0,
-   "accuracy": null,
+   "n": 5,
+   "hits": 1,
+   "accuracy": 20.0,
    "up": 0,
-   "mae": null,
-   "pending": 5,
+   "mae": 1.837,
+   "pending": 0,
    "missing": 0,
    "recent": {
-    "n": 0,
-    "hits": 0,
-    "accuracy": null,
+    "n": 5,
+    "hits": 1,
+    "accuracy": 20.0,
     "up": 0,
-    "mae": null,
+    "mae": 1.837,
     "pending": 0,
     "missing": 0
    }
@@ -1452,12 +1482,52 @@
   "US/MDB/2026-12-29": {
    "close": 279.66,
    "checked": "2026-12-30T10:45+08:00"
+  },
+  "A/300308/2026-12-30": {
+   "close": 368.25,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "A/000938/2026-12-30": {
+   "close": 25.36,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "A/300454/2026-12-30": {
+   "close": 178.1,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "A/002463/2026-12-30": {
+   "close": 67.67,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "A/002938/2026-12-30": {
+   "close": 41.05,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "HK/00992/2026-12-30": {
+   "close": 19.47,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "HK/01347/2026-12-30": {
+   "close": 66.4,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "HK/02018/2026-12-30": {
+   "close": 35.34,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "HK/09988/2026-12-30": {
+   "close": 81.6,
+   "checked": "2026-12-31T02:30+08:00"
+  },
+  "HK/00268/2026-12-30": {
+   "close": 8.47,
+   "checked": "2026-12-31T02:30+08:00"
   }
  },
  "adjustments": [],
  "hashes": {
   "forecast-2026-12-29.json": "d49c051ff7f2a92d61e6fde643c4841c71909b25e12412893a47f80b0922fe03"
  },
- "checkedDate": "2026-12-30",
- "updated": "2026-12-30T10:45+08:00"
+ "checkedDate": "2026-12-31",
+ "updated": "2026-12-31T02:30+08:00"
 }
