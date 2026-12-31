@@ -73,6 +73,54 @@ class Tests(unittest.TestCase):
                 patch.object(tf, "_stockanalysis", return_value=[]):
             self.assertNotIn(D, tf._history(Mock(), "US", "NVDA", END))
 
+    def test_close_sources_exact_currency_precision(self):
+        # A one-cent disagreement at $600 passes the old relative comparison
+        # but cannot count as independent verification of the close.
+        for market, code, price, mismatch in [
+                ("US", "NVDA", 600.0, 600.01), ("HK", "00992", 10.0, 10.001)]:
+            with self.subTest(market=market):
+                rows = [(D, price, price+1, price-1, price, 500)]
+                alt = [(*rows[0][:-2], mismatch, 500)]
+                with patch.object(tf, "_chart", return_value=rows), \
+                        patch.object(tf, "_tencent", return_value=alt), \
+                        patch.object(tf, "_stockanalysis", return_value=[]) as backup:
+                    bar = tf._history(Mock(), market, code, END)[D]
+                    self.assertEqual(bar["source"], "Yahoo")
+                    self.assertEqual(bar["closeSources"], ["Yahoo"])
+                    backup.assert_called_once()
+                    backup.return_value = [(*rows[0][:-2], price + 0.000001, 800)]
+                    bar = tf._history(Mock(), market, code, END)[D]
+                    self.assertEqual(bar["closeSources"], ["Yahoo", "Stock Analysis"])
+
+    def test_history_backfills_evidence_without_replacing_bars(self):
+        rows = [((END-tf.DAY*i).isoformat(), *ROW[1:]) for i in range(120)
+                if (END-tf.DAY*i).weekday() < 5]
+        previous = rows[1][0]
+        with patch.object(tf, "_chart", return_value=rows), \
+                patch.object(tf, "_tencent", return_value=[ROW]), \
+                patch.object(tf, "_sina", return_value=[(previous, 11, 13, 9, 11, 800)]), \
+                patch.object(tf, "_stockanalysis", return_value=[]) as backup:
+            bars = tf._history(Mock(), "A", "002463", END)
+            self.assertEqual(bars[D]["closeSources"], ["Yahoo", "Tencent"])
+            self.assertEqual(bars[previous]["closeSources"], ["Yahoo", "Sina"])
+            self.assertEqual(bars[previous]["open"], 10)
+            self.assertEqual(bars[previous]["volume"], 500)
+            self.assertEqual(bars[previous]["source"], "Yahoo")
+            self.assertEqual(bars[rows[2][0]]["closeSources"], ["Yahoo"])
+            backup.assert_called_once()
+
+    def test_long_single_feed_still_requests_confirmation(self):
+        rows = [((END-tf.DAY*i).isoformat(), *ROW[1:]) for i in range(120)
+                if (END-tf.DAY*i).weekday() < 5]
+        with patch.object(tf, "_chart", side_effect=[[], rows]), \
+                patch.object(tf, "_tencent", return_value=[]), \
+                patch.object(tf, "_sina", return_value=rows) as backup, \
+                patch.object(tf, "_stockanalysis", return_value=[]) as unused:
+            bars = tf._history(Mock(), "A", "002463", END)
+            self.assertEqual(bars[D]["closeSources"], ["Yahoo", "Sina"])
+            backup.assert_called_once()
+            unused.assert_not_called()
+
     def test_fx_cross_no_future(self):
         c = Mock()
         c.get.return_value.json.return_value = {"base": "USD", "rates": {
@@ -87,6 +135,7 @@ class Tests(unittest.TestCase):
                 patch.object(tf, "_sina", return_value=[ROW]):
             data, fx = tf.fetch([{"m": "A", "code": "002463"}], dict.fromkeys(tf.ZONE, D))
         self.assertEqual(data["002463"][D]["source"], "Sina")
+        self.assertEqual(data["002463"][D]["closeSources"], ["Sina"])
         self.assertEqual(fx, {"US": {}, "HK": {}})
 
     def test_retry_and_breaker(self):

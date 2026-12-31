@@ -11,6 +11,7 @@ import sys
 from copy import deepcopy
 
 from tide_account import replay
+from tide_research import research
 from tide_feed import fetch
 from tide_model import universe, select
 
@@ -134,7 +135,7 @@ def grade(issues, bars, asof, ledger):
     return dict(matrix=summary,days=days,calendar=upcoming,overdue=overdue,
                 total=len(issues)*30,verified=len(ledger),correct=sum(int(r['hit']) for r in ledger.values()))
 
-def sync(root, now, bars, fx, run, choose=select):
+def sync(root, now, bars, fx, run, choose=select, *, company=False):
     root = Path(root)
     now=now.astimezone(BEIJING)
     stamp=now.isoformat(timespec='seconds')
@@ -168,7 +169,7 @@ def sync(root, now, bars, fx, run, choose=select):
         status[m]='已发布' if latest[m]['issue']==today else '沿用上期'
         if coverage[m]<10:
             problems.append(m+' 有效收盘价不足 10 只')
-        if latest[m]['baseDate']==base or not window(m,now,base,sessions[m]):
+        if company or latest[m]['baseDate']==base or not window(m,now,base,sessions[m]):
             continue
         if latest[m]['issue']>=today:
             raise ValueError('issue date conflict')
@@ -207,6 +208,16 @@ def sync(root, now, bars, fx, run, choose=select):
         raise ValueError('account mismatch')
     save(folder/'portfolio.json',p)
     db={k:deepcopy(seed[k]) for k in ('id','legacy')}
+    if company:
+        latest,status,detail,notices=research(root,now,bars,asof,sessions,pool,
+                                              (read,save,grade,valid,targets))
+        problems.extend(notices)
+        db.update(id="F10-01",scoreVersion="T10-01",research=detail)
+        if detail["public"]["overdue"]:
+            problems.append(str(detail["public"]["overdue"])+" 项公司研判等待双源核价")
+        if p["settledThrough"]=="2026-12-30" and today>="2026-12-31":
+            # Asia only. Never book this mark or merge it with US positions.
+            db["asiaEstimate"]=dict(date="2026-12-31",a=76.70,hk=385.08,fx=0.85417)
     # The original one-day cohort is intentionally separate from all T10 data.
     for m in MARKETS:
         rows=[x for x in read(docs/'scoreboard.json',{}).get('rows',[])
@@ -244,28 +255,18 @@ def main():
     _,bounds=calendar(now)
     pool=universe(seed['stocks'])
     bars,fx=fetch(pool,bounds)
-    # Prove selection on real completed sessions without overwriting a prior call.
-    # The dry candidates are not published and never enter the scoring ledger.
-    if os.getenv('GITHUB_EVENT_NAME') in ('push','workflow_dispatch'):
-        for market in MARKETS:
-            draft=select(market,pool,bars,bounds[market],now.isoformat(),news=False)
-            if not valid(draft,market):
-                raise RuntimeError('Live screening failed: '+market+' '+bounds[market])
-            encode(draft)
-            print('Live selection check:',market,bounds[market],len(draft),'stocks, 30 targets')
-        if not all(fx.get(m) for m in ('HK','US')):
-            raise RuntimeError('No CNY exchange rates returned')
-        print('FX observations: HKD',len(fx['HK']),'USD',len(fx['US']))
+    # The live ranking comes only from locked company calls. Feed failures
+    # delay grading and marks instead of forcing an unrelated fallback forecast.
     # Re-check after network I/O, especially if a scheduled job ran late.
     at=datetime.now(BEIJING)
     if calendar(at)[1]!=bounds:
         raise RuntimeError('A new session has closed. Retry with fresh data.')
     run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
-    db=sync(Path.cwd(),at,bars,fx,run)
-    score=db['score']
+    db=sync(Path.cwd(),at,bars,fx,run,company=True)
+    score=db['research']['public']
     lines=['## 潮汐研究室 · '+db['cutoff'], '',
            ' | '.join(m+': '+db['issued'][m]+' (10)' for m in MARKETS),
-           '',f"已核验 {score['verified']} / {score['total']}，命中 {score['correct']}，待补价 {score['overdue']}",
+           '',f"公司研判已核验 {score['verified']} / {score['total']}，命中 {score['correct']}，待补价 {score['overdue']}",
            '',f"模拟净值 ¥{db['portfolio']['net']:,.2f}",'','、'.join(db['alerts'])]
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as out:
         out.write('\n'.join(lines)+'\n')

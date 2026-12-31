@@ -4,6 +4,9 @@
 @media(max-width:720px){header>div.row{display:block}.brand{padding:15px 0 3px;font-size:16px}nav{justify-content:space-between;gap:0}nav button{padding:12px 0 10px;font-size:13px}#content{padding-top:17px}.head{margin-bottom:12px}.head small{font-size:11px}h1{font-size:21px}h2{font-size:16px}.grid2{grid-template-columns:1fr}.leaders strong{font-size:17px}.leaders>button{padding:14px 12px}.leaders b{font-size:22px}.leaders .land{width:70%;opacity:.82}.summary>div{padding:15px 11px}.summary b{font-size:21px}.summary small{font-size:11px}.pad{padding:17px}.bar{margin:18px 0 10px}.stamp{font-size:11px;padding:5px 7px}.score th:first-child{width:26%}.costItems .donut{width:141px;height:141px;margin:10px auto 15px}.donut>div{width:111px;height:111px}.donut b{font-size:19px}.head .primary{font-size:12px}.tabs button{padding:6px 13px}td:first-child,th:first-child{padding-left:14px}td:last-child,th:last-child{padding-right:14px}.wide>h2{padding:16px 14px}.sumtable th:first-child{width:30%}}
 @media(max-width:545px){header>div,main,footer{padding-inline:12px}.leaders{border-radius:12px}.leaders strong{font-size:14px;margin-top:9px}.leaders b{font-size:19px}.leaders>button{padding:12px 8px 28px}.leaders .land{width:98%;opacity:.58}.leaders small{display:none}.leaders .sign{font-size:12px}.number{display:none}.security{max-width:100%}.security b,td>b{font-size:13px}td,th{font-size:12px;padding:10px 3px}td small{font-size:11px}.security small{font-size:10px}td:first-child,th:first-child{padding-left:9px}td:last-child,th:last-child{padding-right:9px}th:first-child{width:34%}.base,.desktopOnly{display:none}.narrowOnly{display:block}.summary b{font-size:18px}.summary small{font-size:10px}.summary>div{padding:13px 8px}.summary{grid-template-columns:1.35fr 1fr 1fr}.sumtable td{font-size:12px}.bar .tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.tag,.state{font-size:11px}.head h1{font-size:19px}.head .stamp{display:none}.grid2,.wide{margin-top:12px}.score td{font-size:12px}.pad{padding:14px}.label{font-size:13px}.breakdown>div{padding:11px 0}.historyLine{padding:10px}.timeline small{font-size:11px}}
 @media(max-width:370px){header>div,main,footer{padding-inline:8px}nav button{font-size:11px}.leaders strong{font-size:12px}.leaders b{font-size:16px}.leaders .sign{font-size:11px}.tabs button{padding:5px}.summary b{font-size:16px}.summary>div{padding:10px 6px}td,th,.security b,td>b{font-size:11px}.security small,td small{font-size:10px}.head small{font-size:10px}}
+.quick{display:grid;grid-template-columns:1fr 1fr 1.15fr;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px;overflow:hidden}.quick button{line-height:1.45;padding:12px 6px;font-size:13px;color:var(--muted);border-left:1px solid var(--line)}.quick button:hover{background:#f2f9fb}.quick b{color:var(--ink);font-size:16px;margin-left:8px}.quick b.up,.partial b.up{color:var(--gain)}.quick b.down{color:var(--loss)}.quick button:first-child{border:0}.leaderNote{font-size:13px;line-height:1.68;color:#425c70;margin:6px 1px 11px}.leaderNote b{font-weight:650;color:var(--sea)}.summary small{line-height:1.5}.partial{border-left:3px solid #4b97c9}.partial h2{padding:0}.pnl{margin-bottom:0}.timeline li{gap:8px}.leaders .land{opacity:.35}.bar{margin-top:19px}button:focus-visible{outline:2px solid #249aab;outline-offset:-2px}.summary{grid-template-columns:1.12fr 1fr 1fr}
+@media(max-width:850px){.quick b{display:block;margin:3px 0 0;font-size:15px}.quick button{font-size:12px}.partial h2{font-size:15px}.leaderNote{font-size:12px}.summary small{overflow-wrap:anywhere}.summary b{font-size:22px}}
+@media(max-width:545px){.summary b{font-size:19px}.quick button{font-size:11px;padding:9px 4px}.quick b{font-size:14px}.partial .row{flex-wrap:wrap}.score th:first-child{width:23%}.score td{font-size:11px}.score td>b{font-size:12px}.security b{overflow-wrap:anywhere}.desktopOnly{display:none}nav button{font-size:12px;white-space:nowrap}nav{gap:5px;justify-content:space-between;width:100%}.bar{margin-top:13px}.bar .tabs button{padding:6px}.head .primary{white-space:nowrap;padding:7px 10px}.leaders>button{padding-bottom:20px}.leaders strong{font-size:14px}.summary>div{padding-inline:7px}}@media(max-width:390px){nav button{font-size:11px}.summary small,.quick button{font-size:10px}.summary b{font-size:16px}.quick b{font-size:13px}.leaders strong{font-size:13px}}
 </style></head>
 <body><header><div class="row"><div class="brand"><svg width="30" height="26" viewBox="0 0 36 28" fill="none" stroke-width="3.3" stroke-linecap="round"><path d="M2 8Q9 -1 18 5T34 3" stroke="#75eed5"/><path d="M2 16Q9 7 18 13T34 11" stroke="#3ad1c4"/><path d="M2 24Q9 15 18 21T34 19" stroke="#1da9c2"/></svg>潮汐研究室</div><nav id="nav"></nav></div></header>
 <main id="content"></main><footer><div class="foot"><span id="stamp"></span>　·　科技股研究预测，模拟账户不进行真实交易，可能亏损。</div></footer>
@@ -31,42 +34,76 @@ function home(){
  const top=M.map((m,i)=>{
  const r=inMarket(m).sort((a,b)=>change(b,2)-change(a,2))[0];
  if(!r)return `<button style="--mark:${ink[m]}" disabled><span class="sign">${names[m]}</span><strong>本期未发布</strong></button>`;
- return `<button data-market="${m}" data-lead style="--mark:${ink[m]}" title="${html(r.name)} · 15日预计涨幅最高"><span class="sign">${names[m]}<span class="desc">15 日预期领涨</span></span><strong>${html(r.name)}</strong><b>${pct(change(r,2))}</b><small>${ccy[m]}${money(r.base)} → ${money(r.targets[2])}</small><img alt="" class="land" src="${art[i]}"></button>`;
+ return `<button data-market="${m}" data-lead style="--mark:${ink[m]}" title="${html(r.name)} · 15日预计涨幅最高"><span class="sign">${names[m]}<span class="desc">${db.issued[m].slice(5).replace("-","/")} 研判</span></span><strong>${html(r.name)}</strong><b>${pct(change(r,2))}</b><small>${ccy[m]}${money(r.base)} → ${money(r.targets[2])}</small><img alt="" class="land" src="${art[i]}"></button>`;
  }).join('');
  const arr=inMarket(market).sort((a,b)=>dir*(change(a,sort)-change(b,sort)));
- return heading('市场研判',`${db.date}　·　各市场 15 日预期涨幅最高的科技股`,`<button data-go="4" class="primary">模拟组合　→</button>`)+
- `<section class="leaders">${top}</section>${db.alerts.length?'<div class="note">'+db.alerts.map(html).join(' · ')+'</div>':''}<div class="bar"><div class="tabs">${M.map(m=>`<button aria-pressed="${m===market}" data-market="${m}">${names[m]}<span>${inMarket(m).length}</span></button>`).join('')}</div><small class="desktopOnly">${db.issued[market]} 发布　·　${db.baseDate[market]} 收盘基准</small></div>
- <div class="card"><table><thead><tr><th>公司</th><th class="base">基准价</th>${h.map((t,i)=>`<th class="${i===sort?'active':''}"><button data-sort="${i}">${t} 日<span class="desktopOnly">预测</span> ${i===sort?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('')}<th class="past">近 20 日走势</th></tr></thead>
+ return heading('市场研判',`${db.date}　·　公司研判 · 各市场 15 日预期领涨`,`<button data-go="4" class="primary">模拟组合　→</button>`)+
+ `<section class="leaders">${top}</section>${mini()}${db.alerts.length?'<div class="note">'+db.alerts.map(html).join(' · ')+'</div>':''}<div class="bar"><div class="tabs">${M.map(m=>`<button aria-pressed="${m===market}" data-market="${m}">${names[m]}<span>${inMarket(m).length}</span></button>`).join('')}</div><small class="desktopOnly">${db.issued[market]} 研判　·　${db.baseDate[market]} 收盘基准</small></div>
+ ${leaderNote(inMarket(market).sort((a,b)=>change(b,2)-change(a,2))[0])}<div class="card"><table><thead><tr><th>公司</th><th class="base">基准价</th>${h.map((t,i)=>`<th class="${i===sort?'active':''}"><button data-sort="${i}">${t} 日<span class="desktopOnly">预测</span> ${i===sort?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('')}<th class="past">近 20 日走势</th></tr></thead>
  <tbody>${arr.map((r,i)=>`<tr><td><span class="number ${!i?'num1':''}">${String(i+1).padStart(2,'0')}</span><span class="security"><b>${html(r.name)}</b><small>${html(r.code)} <span class="desktopOnly">· ${html(r.sector)}</span><span class="narrowOnly">${ccy[market]}${money(r.base)}</span></small></span></td>
  <td class="base">${ccy[market]}${money(r.base)}</td>${h.map((t,j)=>`<td title="${db.due[market][j]}"><b>${dif(change(r,j))}</b><small>${money(r.targets[j])}</small></td>`).join('')}<td class="past">${spark(db.prices[r.code])}</td></tr>`).join('')}</tbody></table></div>
- <div class="note">${arr.length?`<span class="narrowOnly">${names[market]} · ${db.issued[market]} 发布 · ${db.baseDate[market]} 收盘基准</span>目标日　${db.due[market].map((d,i)=>h[i]+' 日 '+d.slice(5).replace('-','/')).join('　·　')}　　预测涨跌幅相对基准收盘价。`:'本期没有此市场预测。'}</div>`
+ <div class="note">${arr.length?`目标日　${db.due[market].map((d,i)=>h[i]+' 日 '+d.slice(5).replace('-','/')).join('　·　')}　　预测涨跌幅相对基准收盘价。`:'本期没有此市场预测。'}</div>`
 }
+function liveScores(){return db.research?.public||db.score}
+function showRate(s){return s.verified?rate(s.correct,s.verified):'待核验'}
+function showCount(s){return s.verified?s.correct+' / '+s.verified+' 项命中':s.total+' 项待核'}
 function banner(){
- const [a,n]=dayStats(),remaining=db.score.total-n;
- return summary([['方向准确率',rate(a,n),n?a+' 对 · '+(n-a)+' 错':'新版尚无成绩'],['已核验',n+' 项','共 '+db.score.total+' 项预测'],['待核验',remaining+' 项',db.score.overdue?db.score.overdue+' 项待补价':'仅计到期结果']])
+ const a=liveScores(),t=db.research?.trial;
+ return summary([['公司研判 · 公开',showRate(a),showCount(a)],['原公开榜',showRate(db.score),showCount(db.score)],t?['早期试验 · 美股',showRate(t),showCount(t)]:['待核验',a.total-a.verified+' 项','仅计算到期结果']])
 }
-function matrix(){
- return `<section class="card wide"><h2>十只版 · 分市场准确率</h2><table class="score"><thead><tr><th>市场</th>${h.map(t=>`<th>${t} 日</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${label(m)}</td>${h.map(t=>{const [v,n]=db.score.matrix[m][t];return `<td><b>${n?rate(v,n):'—'}</b><small>${n?v+' / '+n :'待核验'}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></section>`;
+function mini(){
+ const a=liveScores(),p=db.portfolio;
+ return '<div class="quick"><button data-go="1">公司研判 · 公开<b>'+showRate(a)+'</b></button><button data-go="3">原公开榜<b>'+showRate(db.score)+'</b></button><button data-go="4">累计至 '+p.marks.at(-1).date.slice(5,10).replace('-','/')+'<b class="'+(p.net>=p.capital?'up':'down')+'">'+gain(p.net-p.capital)+' 元</b></button></div>'
+}
+function leaderNote(r){
+ const n={'002384':'前三季度归母净利润增长 332%。光电业务支撑中期预期，财务费用上升带来风险。','00522':'三季度订单同比增长 138%。先进封装需求强劲，部分客户提前采购可能削弱后续增长。','MU':'下季收入指引约 680 亿美元。服务器用存储需求有支撑，消费级闪存价格仍有下行压力。'};
+ const copy=db.issued[market]==='2026-12-31'?n[r?.code]:'';
+ const meta=db.issued[market]+' 研判 · '+db.baseDate[market].slice(5).replace('-','/')+' 收盘基准';
+ const flag=db.research?.eligible[market]===false?' · 延迟公开，不计入公开准确率':'';
+ return '<div class="leaderNote"><span class="narrowOnly">'+meta+'</span>'+(copy?'<b>'+html(r.name)+' · 15 日</b>　'+copy:'')+flag+'</div>'
+}
+function explain(){
+ let s=liveScores(),t=db.research?.trial;
+ return '<p class="note">按收盘价相对基准的涨跌方向计分。公司研判、原公开榜及早期试验分别统计，未到期或缺少收盘依据的项目不计分。'+(s.overdue?' 有 '+s.overdue+' 项已到期待核价。':'')+(t?' 早期试验只有一期美股，不能证明长期准确率达到 80%。':'')+'</p>'
+}
+function matrix(s,title){
+ return '<section class="card wide"><h2>'+title+'</h2><table class="score"><thead><tr><th>市场</th>'+h.map(t=>'<th>'+t+' 日</th>').join('')+'</tr></thead><tbody>'+M.map(m=>'<tr><td>'+label(m)+'</td>'+h.map(t=>{const [v,n]=s.matrix[m][t];return '<td><b>'+(n?rate(v,n):'—')+'</b><small>'+(n?v+' / '+n:Object.values(s.days).some(day=>day[m])?'待核验':'未登记')+'</small></td>'}).join('')+'</tr>').join('')+'</tbody></table></section>'
+}
+function breakdownTables(render){
+ const s=db.research;
+ return (s?render(s.public,'公司研判 · 公开'):'')+render(db.score,'原公开榜')+(s?render(s.trial,'早期试验 · 仅美股'):'')+(s?.late.total?render(s.late,'延迟公开 · 仅观察'):'')
+}
+function review(){
+ return heading('到期复盘','各市场按 1、3、15 个交易日独立核验')+banner()+explain()+breakdownTables(matrix)
+}
+function estimate(){
+ const e=db.asiaEstimate;
+ if(!e)return '';
+ return '<section class="card pad wide partial"><div class="row"><h2>12 月 31 日 · 亚洲市场暂估</h2><b class="up">'+gain(e.a+e.hk)+' 元</b></div><ul class="pnl"><li>A 股<b>'+gain(e.a)+' 元</b></li><li>港股<b>'+gain(e.hk)+' 元</b></li></ul><p class="note">按开盘价模拟成交，含 0.30% 买入费。每港元按 '+e.fx+' 元折算。金蝶报价有分歧，采用两家一致的开盘 8.36、收盘 8.75 港元。不含美股和美元汇率变动，未计入结算净值。</p></section>'
+}
+function historyTable(s,title){
+ const rows=Object.entries(s.days).reverse().map(([d,day])=>{
+   const sum=Object.values(day).reduce(([a,n],[b,t])=>[a+b,n+t],[0,0]);
+   const cell=pair=>!pair?'<td>—</td>':pair[1]?'<td><b>'+rate(...pair)+'</b><small>'+pair.join(' / ')+'</small></td>':'<td>待核</td>';
+   return '<tr><td>'+d.slice(5).replace('-','/')+'<small>'+d.slice(0,4)+'</small></td>'+M.map(m=>cell(day[m])).join('')+cell(sum)+'</tr>'
+ }).join('');
+ return '<section class="card wide"><h2>'+title+'</h2><table class="score"><thead><tr><th>预测日</th><th>A 股</th><th>港股</th><th>美股</th><th>合计</th></tr></thead><tbody>'+rows+'</tbody></table></section>'
+}
+function track(){
+ return heading('历史准确率','按预测日期汇总各期限已核验结果，横线表示未登记。')+banner()+explain()+breakdownTables(historyTable)+old()+earliest()
 }
 function old(){
  return `<section class="card wide"><h2>旧单日榜 · ${db.legacy.date}</h2><table class="score"><thead><tr><th>市场</th><th>命中</th><th>已核验</th><th>准确率</th></tr></thead><tbody>${M.map(m=>{let [v,n]=db.legacy[m];return `<tr><td>${label(m)}</td><td>${n?v:'—'}</td><td>${n}</td><td><b>${rate(v,n)}</b></td></tr>`}).join('')}</tbody></table></section>`
 }
-function review(){
- const [v,n]=dayStats();
- return heading('到期复盘','按涨跌方向判定，未到期不计分')+banner()+`<p class="note">${n?((v*2<n?'看错的更多。':v*2>n?'看对的更多。':'对错各半。')):'等待第一批结果。'}</p>`+matrix()+old()
-}
 function daily(){
- const due=Object.fromEntries(Object.entries(db.score.calendar).slice(0,7).map(([date,entries])=>[date,entries.map(([m,t,n])=>[names[m],t,n])]));
+ const due=Object.fromEntries(Object.entries(liveScores().calendar).slice(0,7).map(([date,entries])=>[date,entries.map(([m,t,n])=>[names[m],t,n])]));
  const p=db.portfolio;
- return heading('每日进度','云端同步　'+db.cutoff.slice(0,10)+'　·　北京时间 '+db.cutoff.slice(11,16))+banner()+
- `<div class="grid2"><section class="card pad"><div class="row"><h2>最新预测</h2><span class="tag">${db.stocks.length*3} 项</span></div><div class="breakdown">${M.map(m=>{const n=db.stocks.filter(s=>s.m===m).length;return `<div>${label(m)}<small>${n} 只 · ${db.issued[m].slice(5)} 发布</small><button class="state" data-market="${m}">查看 →</button></div>`}).join('')}</div></section>
- <section class="card pad"><div class="row"><h2>最近核验日</h2><small>当地收盘日</small></div><ol class="timeline">${Object.entries(due).sort().filter(([,arr])=>arr.length).map(([d,arr])=>`<li><b>${d.slice(5).replace('-','/')}</b><small>${[...new Set(arr.map(x=>x[0]))].join(' · ')}　${[...new Set(arr.map(x=>x[1]))].join('/')} 日</small><b>${arr.reduce((s,x)=>s+x[2],0)} 项</b></li>`).join('')||'本期已核验'}</ol></section></div>
- <div class="card pad wide"><div class="row"><h2>模拟组合</h2><button class="tag" data-go="4">本金预测 →</button></div><ul class="pnl"><li>当前净值<b>¥${money(p.net)}</b></li><li>累计净损益<b>${gain(p.net-p.capital)} 元</b></li></ul></div>`
+ return heading('每日进度','云端同步　'+db.cutoff.slice(0,10)+'　·　北京时间 '+db.cutoff.slice(11,16))+banner()+explain()+
+ `<div class="grid2"><section class="card pad"><div class="row"><h2>最新预测</h2><span class="tag">${db.stocks.length*3} 项</span></div><div class="breakdown">${M.map(m=>{const n=db.stocks.filter(s=>s.m===m).length;return `<div>${label(m)}<small>${n} 只 · ${db.issued[m].slice(5)} 研判</small><button class="state" data-market="${m}">查看 →</button></div>`}).join('')}</div></section>
+ <section class="card pad"><div class="row"><h2>公开研判待核日</h2><small>当地收盘日</small></div><ol class="timeline">${Object.entries(due).sort().filter(([,arr])=>arr.length).map(([d,arr])=>`<li><b>${d.slice(5).replace('-','/')}</b><small>${[...new Set(arr.map(x=>x[0]))].join(' · ')}　${[...new Set(arr.map(x=>x[1]))].join('/')} 日</small><b>${arr.reduce((s,x)=>s+x[2],0)} 项</b></li>`).join('')||'本期已核验'}</ol></section></div>
+ <div class="card pad wide"><div class="row"><h2>模拟组合 · ${p.marks.at(-1).date.slice(0,10)}</h2><button class="tag" data-go="4">本金预测 →</button></div><ul class="pnl"><li>已结算净值<b>¥${money(p.net)}</b></li><li>累计净损益<b>${gain(p.net-p.capital)} 元</b></li></ul></div>${estimate()}`
 }
-function track(){
- const dates=Object.keys(db.score.days).sort().reverse();
- return heading('历史准确率','按预测发布日查看，旧版分开统计')+banner()+`<div class="card wide"><h2>逐日成绩 · 十只版</h2><table class="score"><thead><tr><th>发布日</th>${M.map(m=>`<th>${names[m]}</th>`).join('')}<th>合计</th></tr></thead><tbody>${dates.map(d=>`<tr><td>${(d.slice(0,4)===db.date.slice(0,4)?d.slice(5):d)}</td>${[...M,null].map(m=>{let [v,n]=pair(d,m);return `<td><b>${n?rate(v,n):'—'}</b><small>${n?v+'/'+n:'待核验'}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`+old()+
- `<div class="card wide"><h2>早期 A 股 · 各版独立结算</h2><table class="score"><tbody>${[['12-28','方向版 V3','3 / 5','60%'],['12-28','量价版 V2','3 / 5','60%'],['12-25','量价版','0 / 5','0%']].map(a=>`<tr>${a.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+function earliest(){return `<div class="card wide"><h2>早期 A 股 · 各版独立结算</h2><table class="score"><tbody>${[['12-28','方向版 V3','3 / 5','60%'],['12-28','量价版 V2','3 / 5','60%'],['12-25','量价版','0 / 5','0%']].map(a=>`<tr>${a.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 }
 
 function capital(){
@@ -81,16 +118,16 @@ function capital(){
  const est=Number.isFinite(p.estFirst)?gain(p.estFirst):'—';
  const title=p.pending.length?'等待补价':first?'等待首日结算':p.closed?'已结算':p.positions.length?'模拟持有中':'现金持有';
  return heading('本金预测','2026.12.29 — 2027.01.29　·　人民币模拟账户',`<span class="tag">${title}</span>`)+
- summary([['当前净值',money(p.net),'初始本金 50,000 元'],['累计净损益',gain(profit),pct(100*profit/p.capital)],first?['首批首日预估',est,'元 · 含买入费']:['当日净损益',gain(last.profit),last.date+' · 元']])+
+ summary([['已结算净值',money(p.net),'初始本金 50,000 元'],['累计净损益',gain(profit),pct(100*profit/p.capital)],first?['首批首日预估',est,'元 · 含买入费']:['上一结算日损益',gain(last.profit),last.date+' · 元']])+
  `<p class="note">${first?'尚未结算。预估合计美股 12 月 29 日和 A 股 12 月 30 日的首批模拟盈亏，按基准价开盘、目标价收盘、汇率不变计算，仅扣买入费。':p.closed?'本期模拟已结束。':'按同一当地交易日合并，各市场收盘后记账。'} 预估不计入净值。</p>
- <div class="grid2"><section class="card pad costItems"><div class="row"><h2>${first?'计划分配':'当前分配'}</h2><small>人民币</small></div><div class="donut" style="background:conic-gradient(${stops})"><div><small>${first?'计划投入':'持仓市值'}</small><b>${money(all)}</b></div></div><div class="breakdown">${parts.map(([n,v,c])=>`<div><span class="label" style="--mark:${c}">${n}</span><small>${(100*v/total).toFixed(1)}%</small><b>${money(v)}</b></div>`).join('')}</div></section>
+ ${estimate()}<div class="grid2"><section class="card pad costItems"><div class="row"><h2>${first?'计划分配':'已结算分配'}</h2><small>人民币</small></div><div class="donut" style="background:conic-gradient(${stops})"><div><small>${first?'计划投入':'持仓市值'}</small><b>${money(all)}</b></div></div><div class="breakdown">${parts.map(([n,v,c])=>`<div><span class="label" style="--mark:${c}">${n}</span><small>${(100*v/total).toFixed(1)}%</small><b>${money(v)}</b></div>`).join('')}</div></section>
  <section class="card"><div class="row pad"><h2>${first?'分批建仓计划':'模拟持仓'}</h2><small>${base.length} 只</small></div>
  <table class="sumtable"><thead><tr><th>股票</th><th>股数</th><th>${first?'批次':'盈亏'}</th><th>折合人民币</th></tr></thead><tbody>${[...base].sort((a,b)=>a.batch-b.batch).map(r=>`<tr><td><b>${html(r.name)}</b><small>${html(r.code)}</small></td><td>${r.units}</td><td>${first?(r.batch===1?'首批':'次批'):gain(r.profit)}</td><td>${money(r.value)}</td></tr>`).join('')}</tbody></table>
  <div class="pad"><small>${first?'首批在各市场下次开盘模拟买入，次批顺延一个交易日。高开超过 3% 或低开超过 7% 则放弃该笔。':'减去模拟费用，含汇率变化。'}</small></div></section></div>
  <section class="card wide"><h2>每天赚了多少</h2>${p.marks.length>1?`<div class="historyLine">${spark(p.marks.map(t=>t.net))}</div>`:''}
  <table class="score"><thead><tr><th>日期</th><th>当日盈亏</th><th>累计盈亏</th><th>净值</th></tr></thead><tbody>${[...p.marks].reverse().map(r=>`<tr><td>${html(r.date.slice(5,10))}<small>${html(r.label)}</small></td><td>${gain(r.profit)}</td><td>${gain(r.net-p.capital)}</td><td>${money(r.net)}</td></tr>`).join('')}</tbody></table></section>
  <p class="note">每次买入、卖出各扣 0.30% 模拟综合费用。收盘较买入价下跌 8% 或更多，次日开盘模拟卖出。其余持仓在 1 月 29 日当地收盘结算。以美股收盘后的人民币净值判断盈亏。</p>
- <p class="note">参考汇率　1 美元 = ${p.fx.US.toFixed(4)} 元（${p.fxDate.US}） · 1 港元 = ${p.fx.HK.toFixed(4)} 元（${p.fxDate.HK}）</p>`;
+ <p class="note">结算汇率　1 美元 = ${p.fx.US.toFixed(4)} 元（${p.fxDate.US}） · 1 港元 = ${p.fx.HK.toFixed(4)} 元（${p.fxDate.HK}）</p>`;
 }
 const routes=['overview','results','daily','history','capital'];
 function route(){
@@ -136,7 +173,7 @@ if(window.fetch && window.setInterval){
    const r=await window.fetch('./tide-live.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'});
    if(!r.ok)return;
    const fresh=await r.json();
-   if(fresh.schema===2&&fresh.cutoff>db.cutoff&&fresh.stocks?.length===30&&fresh.score&&fresh.portfolio){
+   if(fresh.schema===2&&fresh.research&&fresh.cutoff>db.cutoff&&fresh.stocks?.length===30&&fresh.score&&fresh.portfolio){
     Object.assign(db,fresh);render();
    }
   }catch{}finally{active=false}

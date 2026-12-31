@@ -193,7 +193,9 @@ def _agree(a, b):
 def _history(client, m, code, end):
     symbol, ticker = _symbols(m, code)
     feeds = []
+    tried = set()
     def add(name, rows):
+        tried.add(name)
         try:
             feed = _clean(rows, end, name)
             if feed:
@@ -224,12 +226,37 @@ def _history(client, m, code, end):
     # conflicting open/close prices without a majority of independent feeds.
     main = max(feeds, key=lambda f: (key in f, min(len(f), 90), max(f)))
     out = {}
+    places = 3 if m == 'HK' else 2
     for d, b in main.items():
         other = [f[d] for f in feeds if f is not main and d in f]
         if other and 1 + sum(_agree(b, r) for r in other) <= (1 + len(other)) // 2:
             continue
-        places = 3 if m == 'HK' else 2
         out[d] = {**b, 'close':round(b['close'],places), 'open':round(b['open'],places)}
+
+    # Preserve the original OHLC selection for the paper account and older
+    # forecasts. Extra feeds are evidence only, never replacements for a bar.
+    # _agree's relative tolerance is too broad for research settlement.
+    def sources(day, bar):
+        names = [bar["source"]]
+        for feed in feeds:
+            row = feed.get(day)
+            if (row and row["source"] not in names and
+                    round(row["close"], places) == bar["close"]):
+                names.append(row["source"])
+        return names
+
+    # Also cover a late retry of a previously missed close. Each extra query
+    # retrieves a whole series once, subject to the shared timeout and breaker.
+    recent = list(out)[-30:]
+    for name, provider in (("Sina", lambda: _sina(client, ticker)),
+                           ("Stock Analysis", lambda: _stockanalysis(client, m, code))):
+        if name in tried or (name == "Sina" and m != "A"):
+            continue
+        if not any(len(sources(d, out[d])) < 2 for d in recent):
+            break
+        add(name, provider())
+    for d, bar in out.items():
+        bar["closeSources"] = sources(d, bar)
     if key not in out:
         LOG.warning("%s %s: no reliable close for %s", m, code, key)
     return out
