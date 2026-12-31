@@ -496,7 +496,10 @@
    "target": "2026-12-30",
    "estimate": 407,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 393.69,
+   "actualPct": -2.5809,
+   "hit": false
   },
   {
    "issue": "2026-12-29",
@@ -541,7 +544,10 @@
    "target": "2026-12-30",
    "estimate": 610,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 606.58,
+   "actualPct": 0.0115,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -586,7 +592,10 @@
    "target": "2026-12-30",
    "estimate": 233,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 233.24,
+   "actualPct": -0.6178,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -631,7 +640,10 @@
    "target": "2026-12-30",
    "estimate": 262,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 272.1,
+   "actualPct": 4.9445,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -676,7 +688,10 @@
    "target": "2026-12-30",
    "estimate": 284,
    "d5": null,
-   "status": "pending"
+   "status": "verified",
+   "actual": 285.37,
+   "actualPct": 1.1448,
+   "hit": true
   },
   {
    "issue": "2026-12-29",
@@ -1362,19 +1377,19 @@
    "group": "snapshot",
    "market": "US",
    "horizon": 1,
-   "n": 0,
-   "hits": 0,
-   "accuracy": null,
-   "up": 0,
-   "mae": null,
-   "pending": 5,
+   "n": 5,
+   "hits": 4,
+   "accuracy": 80.0,
+   "up": 3,
+   "mae": 1.668,
+   "pending": 0,
    "missing": 0,
    "recent": {
-    "n": 0,
-    "hits": 0,
-    "accuracy": null,
-    "up": 0,
-    "mae": null,
+    "n": 5,
+    "hits": 4,
+    "accuracy": 80.0,
+    "up": 3,
+    "mae": 1.668,
     "pending": 0,
     "missing": 0
    }
@@ -1522,6 +1537,26 @@
   "HK/00268/2026-12-30": {
    "close": 8.47,
    "checked": "2026-12-31T02:30+08:00"
+  },
+  "US/AVGO/2026-12-30": {
+   "close": 393.69,
+   "checked": "2026-12-31T10:49+08:00"
+  },
+  "US/STX/2026-12-30": {
+   "close": 606.58,
+   "checked": "2026-12-31T10:49+08:00"
+  },
+  "US/ANET/2026-12-30": {
+   "close": 233.24,
+   "checked": "2026-12-31T10:49+08:00"
+  },
+  "US/CRWD/2026-12-30": {
+   "close": 272.1,
+   "checked": "2026-12-31T10:49+08:00"
+  },
+  "US/MDB/2026-12-30": {
+   "close": 285.37,
+   "checked": "2026-12-31T10:49+08:00"
   }
  },
  "adjustments": [],
@@ -1529,5 +1564,5 @@
   "forecast-2026-12-29.json": "d49c051ff7f2a92d61e6fde643c4841c71909b25e12412893a47f80b0922fe03"
  },
  "checkedDate": "2026-12-31",
- "updated": "2026-12-31T02:30+08:00"
+ "updated": "2026-12-31T10:49+08:00"
 }
