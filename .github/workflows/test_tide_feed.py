@@ -73,6 +73,35 @@ class Tests(unittest.TestCase):
                 patch.object(tf, "_stockanalysis", return_value=[]):
             self.assertNotIn(D, tf._history(Mock(), "US", "NVDA", END))
 
+    def test_exact_secondary_pair_can_fill_missing_paper_bar(self):
+        stale = (D, 10, 10, 10, 10, 5)
+        with patch.object(tf, "_chart", return_value=[stale]), \
+                patch.object(tf, "_tencent", return_value=[ROW]), \
+                patch.object(tf, "_stockanalysis", return_value=[ROW]):
+            account = tf._history(Mock(), "US", "NVDA", END)
+        self.assertEqual(account[D]["close"], 11)
+        self.assertEqual(account[D]["open"], 10)
+        self.assertEqual(account[D]["closeSources"], ["Tencent", "Stock Analysis"])
+
+    def test_disputed_open_does_not_erase_verified_close(self):
+        evidence = {}
+        with patch.object(tf, "_chart", return_value=[ROW]), \
+                patch.object(tf, "_tencent", return_value=[(D, 10.5, 12, 9, 11, 600)]), \
+                patch.object(tf, "_stockanalysis", return_value=[]):
+            account = tf._history(Mock(), "US", "NVDA", END, evidence)
+        self.assertNotIn(D, account)
+        self.assertEqual(evidence[D], dict(close=11, closeSources=["Tencent", "Yahoo"]))
+
+    def test_research_dispute_needs_independent_majority(self):
+        def source(name, price):
+            return tf._clean([(*ROW[:-2], price, 500)], END, name)
+        feeds = [source("a", 10), source("b", 11)]
+        self.assertFalse(dict(tf._company_closes(feeds, 2)))
+        feeds.append(source("c", 11))
+        self.assertEqual(dict(tf._company_closes(feeds, 2))[D]["closeSources"], ["b", "c"])
+        feeds.append(source("d", 10))
+        self.assertFalse(dict(tf._company_closes(feeds, 2)))
+
     def test_close_sources_exact_currency_precision(self):
         # A one-cent disagreement at $600 passes the old relative comparison
         # but cannot count as independent verification of the close.

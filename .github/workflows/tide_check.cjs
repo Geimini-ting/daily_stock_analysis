@@ -28,4 +28,19 @@ for(const i of [1,2,3,4,0]){
  }
  if(i===4)assert.ok(current().includes(db.portfolio.net.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})));
 }
+// Check a partial next release in an isolated rendering. Production data stays untouched.
+const preview = JSON.parse(embedded);
+preview.cutoff = "2099-01-05T17:00:00+08:00";
+preview.issued.A = "2099-01-05";
+preview.research.eligible.A = true;
+preview.status.US = "待发布";
+preview.status.HK = "休市";
+preview.portfolio.settledThrough = "2099-01-04";
+preview.asiaEstimate = {date:"2099-01-04", a:1, hk:1};
+nodes.data.textContent=JSON.stringify(preview);
+vm.runInNewContext(body.split('<script>').at(-1).split('</script>')[0],{document:doc,window:win},{timeout:3000});
+click({go:"2"});
+assert.ok(current().includes("30 项</span>"));
+assert.ok(current().includes("休市") && current().includes("待发布"));
+assert.ok(!current().includes("亚洲市场暂估"));
 console.log('Dashboard verified: 30 stocks, 90 targets, 5 tabs, grades, CNY balance and both entry points.');

@@ -135,7 +135,7 @@ def grade(issues, bars, asof, ledger):
     return dict(matrix=summary,days=days,calendar=upcoming,overdue=overdue,
                 total=len(issues)*30,verified=len(ledger),correct=sum(int(r['hit']) for r in ledger.values()))
 
-def sync(root, now, bars, fx, run, choose=select, *, company=False):
+def sync(root, now, bars, fx, run, choose=select, *, company=False, company_closes=None):
     root = Path(root)
     now=now.astimezone(BEIJING)
     stamp=now.isoformat(timespec='seconds')
@@ -209,9 +209,20 @@ def sync(root, now, bars, fx, run, choose=select, *, company=False):
     save(folder/'portfolio.json',p)
     db={k:deepcopy(seed[k]) for k in ('id','legacy')}
     if company:
-        latest,status,detail,notices=research(root,now,bars,asof,sessions,pool,
+        closing = bars if company_closes is None else company_closes
+        latest,status,detail,notices=research(root,now,closing,asof,sessions,pool,
                                               (read,save,grade,valid,targets))
         problems.extend(notices)
+        for m in MARKETS:
+            if latest[m]["issue"] == today:
+                continue
+            if today not in sessions[m]:
+                status[m] = "休市"
+            elif (now.hour, now.minute) < (20, 40):
+                status[m] = "待发布"
+            else:
+                status[m] = "未更新"
+                problems.append(m+" 当日研判未发布")
         db.update(id="F10-01",scoreVersion="T10-01",research=detail)
         if detail["public"]["overdue"]:
             problems.append(str(detail["public"]["overdue"])+" 项公司研判等待双源核价")
@@ -254,15 +265,19 @@ def main():
     seed=read(HERE/'tide_seed.json')
     _,bounds=calendar(now)
     pool=universe(seed['stocks'])
-    bars,fx=fetch(pool,bounds)
-    # The live ranking comes only from locked company calls. Feed failures
-    # delay grading and marks instead of forcing an unrelated fallback forecast.
-    # Re-check after network I/O, especially if a scheduled job ran late.
-    at=datetime.now(BEIJING)
-    if calendar(at)[1]!=bounds:
-        raise RuntimeError('A new session has closed. Retry with fresh data.')
+    # If the session changes during network I/O, discard that snapshot and retry once.
+    for _ in range(2):
+        company_closes = {}
+        bars,fx=fetch(pool,bounds,company_closes=company_closes)
+        at=datetime.now(BEIJING)
+        fresh_bounds = calendar(at)[1]
+        if fresh_bounds == bounds:
+            break
+        bounds = fresh_bounds
+    else:
+        raise RuntimeError('Trading session changed twice during quote retrieval')
     run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
-    db=sync(Path.cwd(),at,bars,fx,run,company=True)
+    db=sync(Path.cwd(),at,bars,fx,run,company=True,company_closes=company_closes)
     score=db['research']['public']
     lines=['## 潮汐研究室 · '+db['cutoff'], '',
            ' | '.join(m+': '+db['issued'][m]+' (10)' for m in MARKETS),

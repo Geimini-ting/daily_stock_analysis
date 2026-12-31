@@ -190,7 +190,22 @@ def _agree(a, b):
     return all(math.isclose(a[k], b[k], rel_tol=0.0005, abs_tol=0.0051) for k in ("open", "close"))
 
 
-def _history(client, m, code, end):
+def _company_closes(feeds, places):
+    """Yield close-only evidence. An opening discrepancy cannot disprove a close."""
+    votes = defaultdict(lambda: defaultdict(set))
+    for feed in feeds:
+        for day, bar in feed.items():
+            votes[day][round(bar["close"], places)].add(bar["source"])
+    for day, groups in sorted(votes.items()):
+        total = sum(len(names) for names in groups.values())
+        for price, names in groups.items():
+            # One feed may corroborate a submitted base, but can never grade it.
+            if len(names) * 2 > total:
+                yield day, dict(close=price, closeSources=sorted(names))
+                break
+
+
+def _history(client, m, code, end, company_closes=None):
     symbol, ticker = _symbols(m, code)
     feeds = []
     tried = set()
@@ -247,16 +262,39 @@ def _history(client, m, code, end):
 
     # Also cover a late retry of a previously missed close. Each extra query
     # retrieves a whole series once, subject to the shared timeout and breaker.
-    recent = list(out)[-30:]
+    recent = sorted({key}.union(*(f.keys() for f in feeds)))[-30:]
     for name, provider in (("Sina", lambda: _sina(client, ticker)),
                            ("Stock Analysis", lambda: _stockanalysis(client, m, code))):
         if name in tried or (name == "Sina" and m != "A"):
             continue
-        if not any(len(sources(d, out[d])) < 2 for d in recent):
+        if not any(d not in out or len(sources(d, out[d])) < 2 for d in recent):
             break
         add(name, provider())
+    # A lagging primary can be outvoted by two matching secondary daily bars.
+    # Require an exact majority for BOTH prices before filling any paper-account gap.
+    for d in recent:
+        if d in out:
+            continue
+        rows = [f[d] for f in feeds if d in f]
+        pairs = defaultdict(list)
+        for row in rows:
+            pair = (round(row["open"], places), round(row["close"], places))
+            pairs[pair].append(row)
+        for (op, cl), group in pairs.items():
+            if len({r["source"] for r in group}) >= 2 and len(group)*2 > len(rows):
+                out[d] = {**group[0], "open": op, "close": cl}
+                break
+        if d == key and d not in out:
+            LOG.warning("%s %s: disputed %s open/close %s", m, code, d,
+                        [(row["source"], round(row["open"], places),
+                          round(row["close"], places)) for row in rows])
+    out = dict(sorted(out.items()))
     for d, bar in out.items():
         bar["closeSources"] = sources(d, bar)
+    if company_closes is not None:
+        company_closes.update(_company_closes(feeds, places))
+        if len(company_closes.get(key, {}).get("closeSources", [])) < 2:
+            LOG.warning("%s %s: research close needs verification for %s", m, code, key)
     if key not in out:
         LOG.warning("%s %s: no reliable close for %s", m, code, key)
     return out
@@ -306,7 +344,7 @@ def _rates(client, ends, now):
     return {m: dict(sorted(v.items())) for m, v in out.items()}
 
 
-def fetch(stocks, asof):
+def fetch(stocks, asof, *, company_closes=None):
     """Return (bars keyed by code and date, CNY rates keyed by US/HK and date)."""
     now = datetime.now(timezone.utc)
     ends = {m: _limit(m, date.fromisoformat(asof[m]), now) for m in ZONE}
@@ -319,5 +357,7 @@ def fetch(stocks, asof):
         jobs[code] = m
     with ThreadPoolExecutor(max_workers=6) as pool:
         fx = pool.submit(_rates, client, ends, now)
-        pending = {c: pool.submit(_history, client, m, c, ends[m]) for c, m in jobs.items()}
+        pending = {c: pool.submit(_history, client, m, c, ends[m],
+                                  company_closes.setdefault(c, {}) if company_closes is not None else None)
+                   for c, m in jobs.items()}
         return {c: task.result() for c, task in pending.items()}, fx.result()

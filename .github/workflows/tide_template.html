@@ -29,15 +29,23 @@ function spark(v){
  const path=v.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join(' ');
  return `<svg viewBox="0 0 120 38" role="img" preserveAspectRatio="none" aria-label="过去收盘走势" style="color:${v.at(-1)>=v[0]?'#df6658':'#14937a'}"><path d="${path} V38H0Z" fill="currentColor" opacity=".08"/><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
+function todayCalls(){
+ return db.stocks.filter(s=>db.issued[s.m]===db.cutoff.slice(0,10)&&db.research?.eligible?.[s.m]!==false).length*3;
+}
+function issueSummary(m){
+ const day=db.issued[m].slice(5).replace('-','/');
+ if(db.issued[m]!==db.cutoff.slice(0,10))return (db.status[m]||'上期')+' · '+day+' 榜';
+ return day+' · '+(db.research?.eligible?.[m]===false?'延迟公开':'10 只');
+}
 function home(){
  const inMarket=m=>db.stocks.filter(r=>r.m===m);
  const top=M.map((m,i)=>{
  const r=inMarket(m).sort((a,b)=>change(b,2)-change(a,2))[0];
  if(!r)return `<button style="--mark:${ink[m]}" disabled><span class="sign">${names[m]}</span><strong>本期未发布</strong></button>`;
- return `<button data-market="${m}" data-lead style="--mark:${ink[m]}" title="${html(r.name)} · 15日预计涨幅最高"><span class="sign">${names[m]}<span class="desc">${db.issued[m].slice(5).replace("-","/")} 研判</span></span><strong>${html(r.name)}</strong><b>${pct(change(r,2))}</b><small>${ccy[m]}${money(r.base)} → ${money(r.targets[2])}</small><img alt="" class="land" src="${art[i]}"></button>`;
+ return `<button data-market="${m}" data-lead style="--mark:${ink[m]}" title="${html(r.name)} · 15日预计涨幅最高"><span class="sign">${names[m]}<span class="desc">${html(issueSummary(m))}</span></span><strong>${html(r.name)}</strong><b>${pct(change(r,2))}</b><small>${ccy[m]}${money(r.base)} → ${money(r.targets[2])}</small><img alt="" class="land" src="${art[i]}"></button>`;
  }).join('');
  const arr=inMarket(market).sort((a,b)=>dir*(change(a,sort)-change(b,sort)));
- return heading('市场研判',`${db.date}　·　公司研判 · 各市场 15 日预期领涨`,`<button data-go="4" class="primary">模拟组合　→</button>`)+
+ return heading('市场研判',`${db.cutoff.slice(0,10)}　·　当日新增 ${todayCalls()} 项 · 各市场 15 日预期领涨`,`<button data-go="4" class="primary">模拟组合　→</button>`)+
  `<section class="leaders">${top}</section>${mini()}${db.alerts.length?'<div class="note">'+db.alerts.map(html).join(' · ')+'</div>':''}<div class="bar"><div class="tabs">${M.map(m=>`<button aria-pressed="${m===market}" data-market="${m}">${names[m]}<span>${inMarket(m).length}</span></button>`).join('')}</div><small class="desktopOnly">${db.issued[market]} 研判　·　${db.baseDate[market]} 收盘基准</small></div>
  ${leaderNote(inMarket(market).sort((a,b)=>change(b,2)-change(a,2))[0])}<div class="card"><table><thead><tr><th>公司</th><th class="base">基准价</th>${h.map((t,i)=>`<th class="${i===sort?'active':''}"><button data-sort="${i}">${t} 日<span class="desktopOnly">预测</span> ${i===sort?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('')}<th class="past">近 20 日走势</th></tr></thead>
  <tbody>${arr.map((r,i)=>`<tr><td><span class="number ${!i?'num1':''}">${String(i+1).padStart(2,'0')}</span><span class="security"><b>${html(r.name)}</b><small>${html(r.code)} <span class="desktopOnly">· ${html(r.sector)}</span><span class="narrowOnly">${ccy[market]}${money(r.base)}</span></small></span></td>
@@ -78,7 +86,7 @@ function review(){
 }
 function estimate(){
  const e=db.asiaEstimate;
- if(!e)return '';
+ if(!e||e.date<=db.portfolio.settledThrough)return '';
  return '<section class="card pad wide partial"><div class="row"><h2>12 月 31 日 · 亚洲市场暂估</h2><b class="up">'+gain(e.a+e.hk)+' 元</b></div><ul class="pnl"><li>A 股<b>'+gain(e.a)+' 元</b></li><li>港股<b>'+gain(e.hk)+' 元</b></li></ul><p class="note">按开盘价模拟成交，含 0.30% 买入费。每港元按 '+e.fx+' 元折算。金蝶报价有分歧，采用两家一致的开盘 8.36、收盘 8.75 港元。不含美股和美元汇率变动，未计入结算净值。</p></section>'
 }
 function historyTable(s,title){
@@ -99,7 +107,7 @@ function daily(){
  const due=Object.fromEntries(Object.entries(liveScores().calendar).slice(0,7).map(([date,entries])=>[date,entries.map(([m,t,n])=>[names[m],t,n])]));
  const p=db.portfolio;
  return heading('每日进度','云端同步　'+db.cutoff.slice(0,10)+'　·　北京时间 '+db.cutoff.slice(11,16))+banner()+explain()+
- `<div class="grid2"><section class="card pad"><div class="row"><h2>最新预测</h2><span class="tag">${db.stocks.length*3} 项</span></div><div class="breakdown">${M.map(m=>{const n=db.stocks.filter(s=>s.m===m).length;return `<div>${label(m)}<small>${n} 只 · ${db.issued[m].slice(5)} 研判</small><button class="state" data-market="${m}">查看 →</button></div>`}).join('')}</div></section>
+ `<div class="grid2"><section class="card pad"><div class="row"><h2>当日新增预测</h2><span class="tag">${todayCalls()} 项</span></div><div class="breakdown">${M.map(m=>{return `<div>${label(m)}<small>${html(issueSummary(m))}</small><button class="state" data-market="${m}">查看 →</button></div>`}).join('')}</div></section>
  <section class="card pad"><div class="row"><h2>公开研判待核日</h2><small>当地收盘日</small></div><ol class="timeline">${Object.entries(due).sort().filter(([,arr])=>arr.length).map(([d,arr])=>`<li><b>${d.slice(5).replace('-','/')}</b><small>${[...new Set(arr.map(x=>x[0]))].join(' · ')}　${[...new Set(arr.map(x=>x[1]))].join('/')} 日</small><b>${arr.reduce((s,x)=>s+x[2],0)} 项</b></li>`).join('')||'本期已核验'}</ol></section></div>
  <div class="card pad wide"><div class="row"><h2>模拟组合 · ${p.marks.at(-1).date.slice(0,10)}</h2><button class="tag" data-go="4">本金预测 →</button></div><ul class="pnl"><li>已结算净值<b>¥${money(p.net)}</b></li><li>累计净损益<b>${gain(p.net-p.capital)} 元</b></li></ul></div>${estimate()}`
 }
@@ -119,7 +127,7 @@ function capital(){
  const title=p.pending.length?'等待补价':first?'等待首日结算':p.closed?'已结算':p.positions.length?'模拟持有中':'现金持有';
  return heading('本金预测','2026.12.29 — 2027.01.29　·　人民币模拟账户',`<span class="tag">${title}</span>`)+
  summary([['已结算净值',money(p.net),'初始本金 50,000 元'],['累计净损益',gain(profit),pct(100*profit/p.capital)],first?['首批首日预估',est,'元 · 含买入费']:['上一结算日损益',gain(last.profit),last.date+' · 元']])+
- `<p class="note">${first?'尚未结算。预估合计美股 12 月 29 日和 A 股 12 月 30 日的首批模拟盈亏，按基准价开盘、目标价收盘、汇率不变计算，仅扣买入费。':p.closed?'本期模拟已结束。':'按同一当地交易日合并，各市场收盘后记账。'} 预估不计入净值。</p>
+ `<p class="note">${first?'尚未结算。预估合计美股 12 月 29 日和 A 股 12 月 30 日的首批模拟盈亏，按基准价开盘、目标价收盘、汇率不变计算，仅扣买入费。':p.closed?'本期模拟已结束。':'按首期计划持仓，不随每日榜单换仓。各市场同一交易日收盘后合并记账。'} 预估不计入净值。</p>
  ${estimate()}<div class="grid2"><section class="card pad costItems"><div class="row"><h2>${first?'计划分配':'已结算分配'}</h2><small>人民币</small></div><div class="donut" style="background:conic-gradient(${stops})"><div><small>${first?'计划投入':'持仓市值'}</small><b>${money(all)}</b></div></div><div class="breakdown">${parts.map(([n,v,c])=>`<div><span class="label" style="--mark:${c}">${n}</span><small>${(100*v/total).toFixed(1)}%</small><b>${money(v)}</b></div>`).join('')}</div></section>
  <section class="card"><div class="row pad"><h2>${first?'分批建仓计划':'模拟持仓'}</h2><small>${base.length} 只</small></div>
  <table class="sumtable"><thead><tr><th>股票</th><th>股数</th><th>${first?'批次':'盈亏'}</th><th>折合人民币</th></tr></thead><tbody>${[...base].sort((a,b)=>a.batch-b.batch).map(r=>`<tr><td><b>${html(r.name)}</b><small>${html(r.code)}</small></td><td>${r.units}</td><td>${first?(r.batch===1?'首批':'次批'):gain(r.profit)}</td><td>${money(r.value)}</td></tr>`).join('')}</tbody></table>
@@ -174,6 +182,7 @@ if(window.fetch && window.setInterval){
    if(!r.ok)return;
    const fresh=await r.json();
    if(fresh.schema===2&&fresh.research&&fresh.cutoff>db.cutoff&&fresh.stocks?.length===30&&fresh.score&&fresh.portfolio){
+    delete db.asiaEstimate;
     Object.assign(db,fresh);render();
    }
   }catch{}finally{active=false}
